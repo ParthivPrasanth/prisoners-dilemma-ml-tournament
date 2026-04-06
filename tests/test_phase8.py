@@ -7,7 +7,7 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 from core.engine import TournamentEngine
 from bots.strategies import BUILT_IN_BOTS
 from sandbox.loader import load_agent_filepaths
-from sandbox.runner import run_agent_in_sandbox
+from sandbox.runner import PersistentAgentRunner
 from utils.logger import TournamentLogger
 
 def setup_phase8_agents():
@@ -15,7 +15,9 @@ def setup_phase8_agents():
     os.makedirs(agents_dir, exist_ok=True)
     # create 10 simple agents
     for i in range(10):
-        with open(os.path.join(agents_dir, f"sandbox_participant_{i}.py"), "w") as f:
+        team_dir = os.path.join(agents_dir, f"sandbox_participant_{i}")
+        os.makedirs(team_dir, exist_ok=True)
+        with open(os.path.join(team_dir, "my_agent.py"), "w") as f:
             f.write("def decide(state):\n    return 'COOPERATE'\n")
     return agents_dir
 
@@ -47,9 +49,12 @@ def main():
     
     # Register 10 external agents
     custom_agents_paths = load_agent_filepaths(agents_dir)
+    runners = []
     for agent_id, filepath in custom_agents_paths.items():
         def make_sandbox_runner(path=filepath, a_id=agent_id):
-            return lambda state: run_agent_in_sandbox(path, a_id, state, timeout=0.1)
+            p_runner = PersistentAgentRunner(path, a_id, timeout=0.1)
+            runners.append(p_runner)
+            return p_runner
             
         engine.register_agent(
             agent_id=agent_id,
@@ -62,6 +67,8 @@ def main():
         engine.register_agent(f"Bot_{name}", True, bot_class().decide, name)
         
     engine.run_tournament()
+    for r in runners:
+        r.close()
     
     logger.export_leaderboard(engine.state)
     logger.export_summary(engine.state)

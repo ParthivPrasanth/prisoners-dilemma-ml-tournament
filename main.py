@@ -5,7 +5,7 @@ import argparse
 from core.engine import TournamentEngine
 from bots.strategies import BUILT_IN_BOTS
 from sandbox.loader import load_agent_filepaths
-from sandbox.runner import run_agent_in_sandbox
+from sandbox.runner import PersistentAgentRunner
 from server.app import start_server_thread, emit_leaderboard, emit_event
 from utils.logger import TournamentLogger
 
@@ -92,42 +92,32 @@ def main():
             )
 
         custom_agents = load_agent_filepaths(args.agents_dir)
+        persistent_runners = []  # Keep track to close them later
+        
         for team_id, team_dir in custom_agents.items():
             def make_sandbox_runner(t_dir=team_dir, a_id=team_id):
+                # Ensure we instantiate a persistent runner only once per run
+                p_runner = PersistentAgentRunner(t_dir, a_id, timeout=args.timeout, max_memory_mb=512, reset_interval=50)
+                persistent_runners.append(p_runner)
                 tracker = {"strikes": 0}
 
                 def runner(state):
                     current_round = state.get("round", 0)
-                    # Warmup calls use round == -1, never count as strikes
                     is_warmup = (current_round == -1)
-                    # Grace period: early-round variance is high, don't penalize
                     in_grace = (current_round < args.grace_period)
 
                     if tracker["strikes"] >= 5:
                         return "COOPERATE"
                     try:
-                        return run_agent_in_sandbox(
-                            t_dir,
-                            a_id,
-                            state,
-                            timeout=args.timeout,
-                            raise_on_error=is_warmup,
-                        )
+                        return p_runner(state, raise_on_error=is_warmup)
                     except TimeoutError:
                         if not is_warmup and not in_grace:
-                            # Only accumulate strikes after the grace period
                             tracker["strikes"] += 1
                             if tracker["strikes"] == 5:
-                                print(
-                                    f"  [Engine] {a_id} HIT 5 TIMEOUT STRIKES! "
-                                    f"Perma-banned to COOPERATE for rest of tournament."
-                                )
+                                print(f"  [Engine] {a_id} HIT 5 TIMEOUT STRIKES! Perma-banned to COOPERATE.")
                         elif in_grace and not is_warmup:
-                            print(
-                                f"  [Engine] {a_id} timed out in grace period "
-                                f"(round {current_round}) — no strike counted."
-                            )
-                        raise  # Let engine/warmup catch it and print [FAILED]
+                            print(f"  [Engine] {a_id} timed out in grace period (round {current_round}) — no strike counted.")
+                        raise
 
                 return runner
 
@@ -174,6 +164,10 @@ def main():
         for a_id, a in engine.state.agents.items():
             aggregate_scores[a_id] = aggregate_scores.get(a_id, 0) + a.resource_score
             aggregate_elo[a_id] = aggregate_elo.get(a_id, 0) + a.elo_rating
+            
+        # Clean up processes for this run
+        for p_runner in persistent_runners:
+            p_runner.close()
 
     print("\n Tournament Complete!")
     if args.runs > 1:

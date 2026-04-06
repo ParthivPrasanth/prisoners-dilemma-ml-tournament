@@ -5,7 +5,7 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from core.engine import TournamentEngine
 from sandbox.loader import load_agent_filepaths
-from sandbox.runner import run_agent_in_sandbox
+from sandbox.runner import PersistentAgentRunner
 
 def main():
     print("--- PHASE 1: MINIMAL SANITY TESTING ---")
@@ -14,10 +14,12 @@ def main():
     agents_dir = os.path.join(os.path.dirname(__file__), "phase1_agents")
     custom_agents_paths = load_agent_filepaths(agents_dir)
     
+    runners = []
     for agent_id, filepath in custom_agents_paths.items():
-        # Late binding using default argument
         def make_sandbox_runner(path=filepath, a_id=agent_id):
-            return lambda state: run_agent_in_sandbox(path, a_id, state, timeout=2.0)
+            p_runner = PersistentAgentRunner(path, a_id, timeout=2.0)
+            runners.append(p_runner)
+            return p_runner
             
         engine.register_agent(
             agent_id=agent_id,
@@ -27,6 +29,9 @@ def main():
         )
         
     engine.run_tournament()
+    
+    for r in runners:
+        r.close()
     
     print("\n[PHASE 1 RESULTS]")
     for a in engine.state.agents.values():

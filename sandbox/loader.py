@@ -2,6 +2,30 @@ import os
 import shutil
 from typing import Dict
 
+def validate_directory(path: str, max_dir_size: int, max_file_size: int, allowed_exts: set) -> tuple:
+    """
+    Validates a directory returning (is_valid, error_reason).
+    Checks total size, individual file sizes, and file extensions.
+    """
+    total_size = 0
+    for dirpath, _, filenames in os.walk(path):
+        for f in filenames:
+            ext = os.path.splitext(f)[1].lower()
+            if ext not in allowed_exts:
+                return False, f"Disallowed file type: {f}"
+                
+            fp = os.path.join(dirpath, f)
+            if not os.path.islink(fp):
+                f_size = os.path.getsize(fp)
+                if f_size > max_file_size:
+                    return False, f"File {f} exceeds {max_file_size // 1_000_000}MB limit"
+                total_size += f_size
+                
+    if total_size > max_dir_size:
+        return False, f"Directory exceeds {max_dir_size // 1_000_000}MB limit (is {total_size // 1_000_000}MB)"
+        
+    return True, ""
+
 # FIX 6: Extended list of suspicious patterns for static pre-screening
 _SUSPICIOUS_PATTERNS = [
     # Path traversal
@@ -16,7 +40,9 @@ _SUSPICIOUS_PATTERNS = [
     "__subclasses__", "__globals__", "__builtins__",
 ]
 
-_MAX_AGENT_SIZE_BYTES = 50_000  # 50 KB — prevents huge files slowing the scanner
+_MAX_DIR_SIZE_BYTES = 100_000_000   # 100 MB per team directory
+_MAX_FILE_SIZE_BYTES = 50_000_000   # 50 MB per individual file
+_ALLOWED_EXTENSIONS = {".py", ".pkl", ".json", ".npz", ".pt", ".h5"}
 
 
 def load_agent_filepaths(submissions_dir: str) -> Dict[str, str]:
@@ -45,21 +71,23 @@ def load_agent_filepaths(submissions_dir: str) -> Dict[str, str]:
         if not os.path.exists(agent_file):
             continue
 
-        # File size guard
-        file_size = os.path.getsize(agent_file)
-        if file_size > _MAX_AGENT_SIZE_BYTES:
-            print(f"  [Loader] WARNING: Skipping {team_id} - agent file exceeds "
-                  f"{_MAX_AGENT_SIZE_BYTES // 1000}KB size limit ({file_size} bytes).")
-
+        # Deep validation guard (total size, file size, extensions)
+        is_valid, reason = validate_directory(
+            team_dir, 
+            _MAX_DIR_SIZE_BYTES, 
+            _MAX_FILE_SIZE_BYTES, 
+            _ALLOWED_EXTENSIONS
+        )
+        if not is_valid:
+            print(f"  [Loader] ❌ REJECTED {team_id}: {reason}")
             continue
-
         # Static source screening for known bypass patterns
         with open(agent_file, "r", encoding="utf-8", errors="ignore") as f:
             content = f.read()
 
         flagged = [p for p in _SUSPICIOUS_PATTERNS if p in content]
         if flagged:
-            print(f"  [Loader] WARNING: Skipping {team_id} - suspicious patterns detected: "
+            print(f"  [Loader] WARNING: Flagging {team_id} - suspicious patterns detected: "
                   f"{flagged}\n"
                   f"           (These are blocked at runtime anyway, but removing "
                   f"them makes your agent cleaner.)")

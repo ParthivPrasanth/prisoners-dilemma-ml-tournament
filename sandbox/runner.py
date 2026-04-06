@@ -5,123 +5,154 @@ import sys
 import threading
 import time
 
-
 class AgentLoadError(RuntimeError):
-    """Raised when an agent's subprocess fails to load or produce a valid action."""
     pass
 
+class PersistentAgentRunner:
+    def __init__(self, team_dir: str, agent_id: str, timeout: float = 5.0, max_memory_mb: int = 512, reset_interval: int = 50):
+        self.team_dir = team_dir
+        self.agent_id = agent_id
+        self.timeout = timeout
+        self.max_memory_mb = max_memory_mb
+        self.reset_interval = reset_interval
+        self.process = None
+        self.calls_since_reset = 0
+        self._start_process()
 
-def run_agent_in_sandbox(team_dir: str, agent_id: str, state: dict,
-                         timeout: float = 5.0, max_memory_mb: int = 256,
-                         raise_on_error: bool = False) -> str:
-    """
-    Executes an agent completely isolated inside its static folder.
+    def _start_process(self):
+        if self.process:
+            self.close()
 
-    FIX 3: Uses sys.executable to guarantee the same Python interpreter as the engine.
-    FIX 2: Enforces a memory limit via a psutil watchdog thread.
+        runner_path = "agent_runner.py"
+        if not os.path.exists(os.path.join(self.team_dir, runner_path)):
+            self.process = None
+            return
 
-    Args:
-        raise_on_error: If True, raises AgentLoadError instead of returning COOPERATE
-                        when the subprocess produces an error. Used during warmup so
-                        broken agents can be detected and excluded.
-    """
-    runner_path = "agent_runner.py"
+        # Enforce CPU execution to ensure fairness
+        env = os.environ.copy()
+        env["CUDA_VISIBLE_DEVICES"] = "-1"
+        env["TF_CPP_MIN_LOG_LEVEL"] = "3"
+        env["OMP_NUM_THREADS"] = "1"
 
-    if not os.path.exists(os.path.join(team_dir, runner_path)):
-        return "COOPERATE"
-
-    try:
-        input_data = json.dumps(state) + "\n"
-
-        # FIX 3: sys.executable pins the exact interpreter — no PATH ambiguity
-        proc = subprocess.Popen(
+        self.process = subprocess.Popen(
             [sys.executable, "-u", runner_path],
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             text=True,
-            cwd=team_dir,
+            cwd=self.team_dir,
+            env=env,
+            bufsize=1
         )
-
-        # FIX 2: Memory watchdog — kills the subprocess if it exceeds the limit
-        _memory_killed = [False]
-        _stop_guard = threading.Event()
-
-        def _memory_guard():
-            try:
-                import psutil
-                ps = psutil.Process(proc.pid)
-                while not _stop_guard.is_set() and proc.poll() is None:
-                    try:
-                        mem_mb = ps.memory_info().rss / 1_048_576
-                        if mem_mb > max_memory_mb:
-                            proc.kill()
-                            _memory_killed[0] = True
-                            return
-                    except (psutil.NoSuchProcess, psutil.AccessDenied):
-                        return
-                    time.sleep(0.05)
-            except ImportError:
-                pass  # psutil unavailable — install via: pip install psutil
-
-        guard = threading.Thread(target=_memory_guard, daemon=True)
-        guard.start()
+        self.calls_since_reset = 0
 
         try:
-            stdout, stderr = proc.communicate(input=input_data, timeout=timeout)
-        except subprocess.TimeoutExpired:
-            proc.kill()
-            proc.communicate()  # drain pipes to avoid OS-level deadlock
-            raise TimeoutError("Agent timed out")
-        finally:
-            _stop_guard.set()  # always stop the memory guard
+            ready_line = self._read_with_timeout(self.timeout * 2.0)
+            if not ready_line or "READY" not in ready_line:
+                stdout_data, stderr_data = "", ""
+                try:
+                    stdout_data, stderr_data = self.process.communicate(timeout=0.5)
+                except subprocess.TimeoutExpired:
+                    self.process.kill()
+                    stdout_data, stderr_data = self.process.communicate()
+                raise AgentLoadError(f"Agent '{self.agent_id}' failed to initialize. stdout: {ready_line} stderr: {stderr_data}")
+        except TimeoutError:
+            self.close()
+            raise AgentLoadError(f"Agent '{self.agent_id}' timed out during initialization.")
 
-        if _memory_killed[0]:
-            msg = f"Agent '{agent_id}' exceeded {max_memory_mb}MB memory limit."
-            print(f"  [Sandbox] !! {msg}")
-            if raise_on_error:
-                raise AgentLoadError(msg)
+    def _read_with_timeout(self, timeout: float) -> str:
+        result = [None]
+        err = [None]
+
+        def worker():
+            try:
+                result[0] = self.process.stdout.readline()
+            except Exception as e:
+                err[0] = e
+
+        t = threading.Thread(target=worker, daemon=True)
+        t.start()
+        t.join(timeout)
+
+        if t.is_alive():
+            raise TimeoutError()
+        if err[0]:
+            raise err[0]
+        return result[0]
+
+    def _check_memory(self):
+        if not self.process or self.process.poll() is not None:
+            return False
+            
+        try:
+            import psutil
+            ps = psutil.Process(self.process.pid)
+            mem_mb = ps.memory_info().rss / 1_048_576
+            if mem_mb > self.max_memory_mb:
+                return True
+        except Exception:
+            pass
+        return False
+
+    def close(self):
+        if self.process:
+            try:
+                self.process.kill()
+                self.process.communicate(timeout=0.5)
+            except Exception:
+                pass
+            self.process = None
+
+    def __call__(self, state: dict, raise_on_error: bool = False) -> str:
+        if not self.process:
             return "COOPERATE"
 
-        # Truncate output to prevent stdout-flooding memory attacks
-        raw_output = stdout[:200].strip()
-        stderr_output = stderr.strip() if stderr else ""
+        self.calls_since_reset += 1
+        if self.calls_since_reset > self.reset_interval:
+            self._start_process()
 
-        if raise_on_error and stderr_output:
-            # Warmup should reject agents that failed to load/parse even if stdout fell back.
-            first_line = stderr_output.splitlines()[0] if stderr_output.splitlines() else stderr_output
-            if first_line.startswith(("JSON_ERR", "LOAD_ERR", "NO_DECIDE_ERR")):
-                raise AgentLoadError(f"Agent '{agent_id}' failed: {first_line}")
+        input_data = json.dumps(state) + "\n"
+        
+        try:
+            self.process.stdin.write(input_data)
+            self.process.stdin.flush()
+        except Exception as e:
+            if raise_on_error:
+                raise AgentLoadError(f"Agent '{self.agent_id}' pipe broken: {e}")
+            self._start_process()
+            return "COOPERATE"
 
-        # Extract the last non-empty line as the intended action token
-        lines = [line.strip() for line in raw_output.split("\n") if line.strip()]
-        if lines:
-            action = lines[-1].upper()
+        try:
+            raw_output = self._read_with_timeout(self.timeout)
+            
+            if not raw_output:
+                if raise_on_error:
+                    _, stderr_data = "", ""
+                    if self.process.poll() is not None:
+                        _, stderr_data = self.process.communicate(timeout=0.5)
+                    raise AgentLoadError(f"Agent '{self.agent_id}' died unexpectedly: {stderr_data}")
+                self._start_process()
+                return "COOPERATE"
+                
+            if self._check_memory():
+                msg = f"Agent '{self.agent_id}' exceeded {self.max_memory_mb}MB memory limit."
+                print(f"  [Sandbox] !! {msg}")
+                self.close()
+                if raise_on_error:
+                    raise AgentLoadError(msg)
+                self._start_process()
+                return "COOPERATE"
+
+            action = raw_output.strip().upper()
             if action in ("COOPERATE", "DEFECT", "IGNORE"):
                 return action
+                
+            if raise_on_error:
+                raise AgentLoadError(f"Agent '{self.agent_id}' produced invalid output: {raw_output.strip()}")
+            return "COOPERATE"
 
-        # Subprocess produced no valid action — collect the error reason
-        if stderr_output:
-            # Surface the first meaningful error line from the subprocess
-            error_line = next(
-                (l for l in stderr_output.splitlines() if l.strip()
-                 and not l.startswith("Exception ignored")),
-                stderr_output.splitlines()[0] if stderr_output.splitlines() else "unknown error"
-            )
-        else:
-            error_line = f"no valid action returned (stdout={raw_output!r})"
-
-        if raise_on_error:
-            raise AgentLoadError(f"Agent '{agent_id}' failed: {error_line}")
-
-    except TimeoutError:
-        msg = f"Agent '{agent_id}' timed out during warmup."
-        print(f"  [Sandbox] !! {msg}")
-        raise
-    except AgentLoadError:
-        raise  # Always propagate load errors
-    except Exception as e:
-        if raise_on_error:
-            raise AgentLoadError(f"Agent '{agent_id}' runner exception: {e}")
-
-    return "COOPERATE"
+        except TimeoutError:
+            msg = f"Agent '{self.agent_id}' timed out during execution."
+            print(f"  [Sandbox] !! {msg}")
+            self.close()
+            raise TimeoutError("Agent timed out")

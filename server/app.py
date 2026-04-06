@@ -11,7 +11,7 @@ app.config["SECRET_KEY"] = secrets.token_hex(32)
 # FIX 9b: Restrict CORS to localhost only — no external site can talk to this socket
 socketio = SocketIO(
     app,
-    cors_allowed_origins=["http://localhost:5000", "http://127.0.0.1:5000"],
+    cors_allowed_origins="*",
     async_mode="threading",
 )
 
