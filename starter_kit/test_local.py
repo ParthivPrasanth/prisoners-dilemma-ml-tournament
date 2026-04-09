@@ -20,7 +20,7 @@ import time
 import importlib.util
 import statistics
 
-VALID_ACTIONS = {"COOPERATE", "DEFECT", "IGNORE"}
+VALID_ACTIONS = {"COOPERATE", "DEFECT"}   # IGNORE is not a valid action
 REPEAT_CALLS = 20  # Number of times to call decide() per test case
 
 # Standard libraries with guaranteed availability
@@ -31,60 +31,85 @@ SUPPORTED_LIBRARIES = [
 ]
 
 # ── Mock states that simulate different tournament scenarios ──
+# All 8 keys exactly match what compute_features() returns in the live engine.
+# opponent_energy is capped at realistic values (max ~1600 after 500 rounds of C/C).
 TEST_STATES = [
     {
-        "name": "Early round — neutral opponent",
+        "name": "Warmup — engine pre-flight check (round -1)",
         "state": {
-            "round": 5,
-            "max_rounds": 500,
-            "opponent_energy": 100,
-            "my_energy": 100,
-            "noisy_reputation": 0.5,
-            "aggression_score": 0.5,
+            "aggression_score":    0.5,
+            "cooperation_trend":   0.5,
+            "volatility":          0.5,
+            "noisy_reputation":    0.5,
+            "opponent_energy":     100,
+            "round":               -1,
+            "rounds_remaining":    500,
+            "resource_percentile": 0.5,
         },
     },
     {
-        "name": "Mid game — aggressive opponent",
+        "name": "Early game — neutral opponent (round 5)",
         "state": {
-            "round": 250,
-            "max_rounds": 500,
-            "opponent_energy": 3500,
-            "my_energy": 2100,
-            "noisy_reputation": 0.2,
-            "aggression_score": 0.85,
+            "aggression_score":    0.5,
+            "cooperation_trend":   0.5,
+            "volatility":          0.3,
+            "noisy_reputation":    0.5,
+            "opponent_energy":     112,
+            "round":               5,
+            "rounds_remaining":    495,
+            "resource_percentile": 0.5,
         },
     },
     {
-        "name": "Late game — cooperative opponent",
+        "name": "Mid game — aggressive opponent (round 250)",
         "state": {
-            "round": 480,
-            "max_rounds": 500,
-            "opponent_energy": 4200,
-            "my_energy": 4100,
-            "noisy_reputation": 0.9,
-            "aggression_score": 0.1,
+            "aggression_score":    0.85,
+            "cooperation_trend":   0.1,
+            "volatility":          0.2,
+            "noisy_reputation":    0.15,
+            "opponent_energy":     780,
+            "round":               250,
+            "rounds_remaining":    250,
+            "resource_percentile": 0.3,
         },
     },
     {
-        "name": "Edge case — round 1",
+        "name": "Mid game — cooperative opponent (round 250)",
         "state": {
-            "round": 1,
-            "max_rounds": 500,
-            "opponent_energy": 0,
-            "my_energy": 0,
-            "noisy_reputation": 0.5,
-            "aggression_score": 0.5,
+            "aggression_score":    0.05,
+            "cooperation_trend":   0.92,
+            "volatility":          0.1,
+            "noisy_reputation":    0.88,
+            "opponent_energy":     870,
+            "round":               250,
+            "rounds_remaining":    250,
+            "resource_percentile": 0.7,
         },
     },
     {
-        "name": "Edge case — final round",
+        "name": "Late game — end-game cliff (rounds_remaining < 50)",
         "state": {
-            "round": 500,
-            "max_rounds": 500,
-            "opponent_energy": 5000,
-            "my_energy": 1000,
-            "noisy_reputation": 0.0,
-            "aggression_score": 1.0,
+            "aggression_score":    0.3,
+            "cooperation_trend":   0.6,
+            "volatility":          0.25,
+            "noisy_reputation":    0.65,
+            "opponent_energy":     1280,
+            "round":               465,
+            "rounds_remaining":    35,
+            "resource_percentile": 0.55,
+        },
+    },
+    {
+        "name": "Final round — pure defector opponent",
+        "state": {
+            "aggression_score":    1.0,
+            "cooperation_trend":   0.0,
+            "volatility":          0.05,
+            "noisy_reputation":    0.0,
+            "opponent_energy":     600,
+            "round":               500,
+            "rounds_remaining":    0,
+            "resource_percentile": 0.2,
         },
     },
 ]
@@ -176,8 +201,8 @@ def run_stability_test(agent, state, name, test_num):
             warnings.append("Latency increased over repeated calls")
 
     # Check soft timeout (warn if exceeds 3.0s, but don't fail)
-    if max_time > 3.0:
-        warnings.append(f"High latency detected ({format_time(max_time)} ms)")
+    if max_time > 5.0:   # matches live engine timeout (--timeout default is 5.0s)
+        warnings.append(f"High latency detected ({format_time(max_time)} ms) — engine timeout is 5.0s")
 
     return True, {
         "times": times,
@@ -225,9 +250,20 @@ def main():
 
     print("[OK] Agent loaded successfully.")
 
-    # Generic guidance for model loading
-    print("[INFO] For better performance, load models/data at module level")
-    print("       rather than inside decide() to avoid per-call overhead.")
+    # Call initialize() if defined — mirrors what the live engine does before round 1
+    if hasattr(agent, "initialize"):
+        print("[OK] initialize() found — calling it now (as the engine will)...")
+        try:
+            agent.initialize()
+            print("[OK] initialize() completed successfully.")
+        except Exception as e:
+            print(f"[FAIL] initialize() raised an exception: {e}")
+            sys.exit(1)
+    else:
+        print("[INFO] No initialize() function found — that's fine if you have no model to load.")
+
+    print("[INFO] Tip: load models inside initialize() rather than inside decide()")
+    print("      to avoid paying the load cost every single round.")
 
     print()
 

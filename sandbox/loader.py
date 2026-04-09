@@ -79,7 +79,7 @@ def load_agent_filepaths(submissions_dir: str) -> Dict[str, str]:
             _ALLOWED_EXTENSIONS
         )
         if not is_valid:
-            print(f"  [Loader] ❌ REJECTED {team_id}: {reason}")
+            print(f"  [Loader] [REJECTED] {team_id}: {reason}")
             continue
         # Static source screening for known bypass patterns
         with open(agent_file, "r", encoding="utf-8", errors="ignore") as f:

@@ -61,22 +61,16 @@ def compute_features(
     else:
         resource_percentile = 0.5
 
-    # 7. tournament_phase
-    progress = state.current_round / state.max_rounds
-    if progress < 0.33:
-        phase = "early"
-    elif progress < 0.66:
-        phase = "mid"
-    else:
-        phase = "late"
+    # 7. rounds_remaining — exact, unnoised; lets agents reason about end-game
+    rounds_remaining = state.max_rounds - state.current_round
 
     return {
-        "aggression_score": inject_noise(aggression_score),
-        "cooperation_trend": inject_noise(cooperation_trend),
-        "volatility": inject_noise(volatility),
-        "noisy_reputation": inject_noise(noisy_reputation),
-        "opponent_energy": opponent_energy,       # exact
-        "round": state.current_round,             # exact
-        "tournament_phase": phase,                # exact
-        "resource_percentile": inject_noise(resource_percentile),
+        "aggression_score":    inject_noise(aggression_score),   # noisy float [0–1]
+        "cooperation_trend":   inject_noise(cooperation_trend),  # noisy float [0–1]
+        "volatility":          inject_noise(volatility),         # noisy float [0–1]
+        "noisy_reputation":    inject_noise(noisy_reputation),   # noisy float [0–1]
+        "opponent_energy":     opponent_energy,                  # exact int
+        "round":               state.current_round,              # exact int
+        "rounds_remaining":    rounds_remaining,                 # exact int (NEW)
+        "resource_percentile": inject_noise(resource_percentile),# noisy float [0–1]
     }

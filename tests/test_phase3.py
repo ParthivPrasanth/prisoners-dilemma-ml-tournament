@@ -28,22 +28,30 @@ def main():
         defects = a.action_history.count("DEFECT")
         ignores = a.action_history.count("IGNORE")
         total = max(1, len(a.action_history))
-        
+
         c_rate = coops / total
         d_rate = defects / total
         i_rate = ignores / total
-        print(f"Agent: {a.agent_id} | C-Rate: {c_rate:.2f} | D-Rate: {d_rate:.2f} | I-Rate: {i_rate:.2f}")
-        
-        # Verify Behaviors
-        if "Aggressor" in a.agent_id:
-            assert d_rate == 1.0, "Aggressor did not always defect!"
-        elif "Cooperator" in a.agent_id:
-            assert c_rate == 1.0, "Cooperator did not always cooperate!"
-        elif "Random" in a.agent_id:
-            assert 0.1 <= c_rate <= 0.6
-            assert 0.1 <= d_rate <= 0.6
-            assert 0.1 <= i_rate <= 0.6
-            
+        print(f"Agent: {a.agent_id} | Strategy: {a.strategy_type} | C-Rate: {c_rate:.2f} | D-Rate: {d_rate:.2f} | I-Rate: {i_rate:.2f}")
+
+        # HARD RULE: no bot should EVER produce IGNORE (removed from the game)
+        assert i_rate == 0.0, f"{a.agent_id} produced IGNORE actions — IGNORE is not valid"
+
+        # Soft behavioural checks use the CURRENT strategy_type (post-drift)
+        # Drift can change an Aggressor to Cooperator mid-tournament, so we check
+        # what the bot actually IS now, not what it started as.
+        current = a.strategy_type
+
+        if current == "Aggressor":
+            assert d_rate > 0.5, f"Aggressor (post-drift) should still defect majority: {d_rate:.2f}"
+        elif current == "Cooperator":
+            assert c_rate > 0.5, f"Cooperator (post-drift) should still cooperate majority: {c_rate:.2f}"
+        elif current == "Random":
+            assert c_rate + d_rate == 1.0, "RandomBot should only produce COOPERATE or DEFECT"
+        elif current == "GrimTrigger":
+            # GrimTrigger cooperates until triggered — some C is expected early
+            assert c_rate + d_rate == 1.0, "GrimTrigger should only produce COOPERATE or DEFECT"
+
     print("\nPhase 3: BOT BEHAVIOR VERIFICATION PASSED.")
 
 if __name__ == "__main__":

@@ -1,13 +1,13 @@
 """
-Trust Fall — Starter Agent Template
-====================================
-This is your entry point. The engine will call decide(state) every round.
+my_agent.py — Starter Agent Template
+======================================
+This is your entry point. The engine calls decide(state) every round.
 
 RULES:
-  - You MUST return one of: "COOPERATE", "DEFECT", or "IGNORE"
-  - You receive a 'state' dictionary with current-round information
+  - You MUST return one of: "COOPERATE" or "DEFECT"
+  - Do NOT use "IGNORE" — it is not a valid action
   - Do NOT rely on memory between calls — each call is independent
-  - Keep execution fast (under 7 seconds per call)
+  - Keep execution fast (under 5 seconds per call)
 
 OPTIONAL:
   - Define an initialize() function to load models or data once at startup.
@@ -38,24 +38,37 @@ def decide(state: dict) -> str:
     Called every round by the tournament engine.
 
     Args:
-        state: A dictionary containing current-round information.
-            Available keys may include:
-                - round (int):             Current round number
-                - max_rounds (int):        Total rounds in the tournament
-                - opponent_energy (float): Opponent's current resource score
-                - my_energy (float):       Your current resource score
-                - noisy_reputation (float): Opponent's estimated cooperation rate (noisy)
-                - aggression_score (float): Opponent's estimated aggression (noisy)
+        state: A dictionary with the following keys:
+
+            Feature            Type    Noisy?  Description
+            ─────────────────────────────────────────────────────────────────
+            aggression_score   float   yes     Opponent lifetime defect rate [0–1]
+            cooperation_trend  float   yes     Opponent's last-10-round coop rate [0–1]
+            volatility         float   yes     How often opponent switches action [0–1]
+            noisy_reputation   float   yes     Opponent lifetime cooperation rate [0–1]
+            opponent_energy    int     no      Opponent's current resource score
+            round              int     no      Current round number
+            rounds_remaining   int     no      Rounds left in this tournament
+            resource_percentile float  yes     Your rank percentile in the field [0–1]
+
+            "Noisy" features have Gaussian noise (σ=0.12) added — they are estimates,
+            not exact values. Use them as signals, not ground truth.
 
     Returns:
-        One of: "COOPERATE", "DEFECT", or "IGNORE"
+        "COOPERATE" or "DEFECT"
     """
 
-    # ── Example: Simple threshold strategy ──
-    # Cooperate if the opponent seems cooperative, otherwise defect.
-    reputation = state.get("noisy_reputation", 0.5)
+    # ── Example strategy: use rounds_remaining for end-game reasoning ──
+    rounds_remaining = state.get("rounds_remaining", 500)
+    aggression       = state.get("aggression_score", 0.5)
+    reputation       = state.get("noisy_reputation", 0.5)
 
-    if reputation > 0.5:
-        return "COOPERATE"
-    else:
+    # Late game: stop cooperating and secure your score
+    if rounds_remaining < 50:
         return "DEFECT"
+
+    # Early/mid game: cooperate with nice opponents, defect against aggressive ones
+    if aggression > 0.6 or reputation < 0.3:
+        return "DEFECT"
+
+    return "COOPERATE"

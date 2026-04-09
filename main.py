@@ -28,6 +28,12 @@ def main():
                              "Early-round variance shouldn't perma-ban agents.")
     args = parser.parse_args()
 
+    # Randomize total rounds ±50 around the base (done BEFORE seeding so it's truly
+    # random each run, not deterministic from seed 42). Prevents end-game timing exploits
+    # where a bot knows exactly when the tournament will end.
+    max_rounds = random.randint(args.rounds - 50, args.rounds + 50)
+    print(f"  [Config] Tournament length: {max_rounds} rounds (base {args.rounds} \u00b150)")
+
     # SECTION 6: FAIRNESS — deterministic engine shuffle seed
     random.seed(42)
 
@@ -78,7 +84,7 @@ def main():
         is_first_run = (run == 1)
 
         engine = TournamentEngine(
-            max_rounds=args.rounds,
+            max_rounds=max_rounds,
             on_round_end=handle_round_end,
             on_event=handle_event,
         )

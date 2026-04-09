@@ -15,6 +15,11 @@ class TournamentEngine:
         self.agent_runners: Dict[str, Callable] = {}
         self.on_round_end = on_round_end
         self.on_event = on_event
+        # Randomize drift to a tight window around the midpoint (±40 rounds for 500-round game)
+        # Prevents predictable timing exploits (e.g. a bot hardcoded to betray at round 250)
+        lower = int(max_rounds * 0.42)   # ~210 for 500 rounds
+        upper = int(max_rounds * 0.58)   # ~290 for 500 rounds
+        self._drift_round = random.randint(lower, upper)
 
     def register_agent(
         self,
@@ -93,17 +98,14 @@ class TournamentEngine:
         agent_rank = all_scores.index(a_state_pre.resource_score) if all_scores else 0
         resource_percentile = agent_rank / max(len(all_scores) - 1, 1)
 
-        progress = self.state.current_round / self.state.max_rounds
-        phase = "early" if progress < 0.33 else "mid" if progress < 0.66 else "late"
-
         features = {
-            "aggression_score": round(1.0 - coop_rate, 3),
-            "cooperation_trend": round(coop_rate, 3),
-            "volatility": 0.3,  # neutral assumption for phantom
-            "noisy_reputation": round(coop_rate, 3),
-            "opponent_energy": avg_score,
-            "round": self.state.current_round,
-            "tournament_phase": phase,
+            "aggression_score":    round(1.0 - coop_rate, 3),
+            "cooperation_trend":   round(coop_rate, 3),
+            "volatility":          0.3,   # neutral assumption for phantom
+            "noisy_reputation":    round(coop_rate, 3),
+            "opponent_energy":     avg_score,
+            "round":               self.state.current_round,
+            "rounds_remaining":    self.state.max_rounds - self.state.current_round,
             "resource_percentile": round(resource_percentile, 3),
         }
 
@@ -167,7 +169,7 @@ class TournamentEngine:
         dummy_state = {
             "aggression_score": 0.5, "cooperation_trend": 0.5, "volatility": 0.5,
             "noisy_reputation": 0.5, "opponent_energy": 100, "round": -1,
-            "tournament_phase": "warmup", "resource_percentile": 0.5,
+            "rounds_remaining": self.state.max_rounds, "resource_percentile": 0.5,
         }
         failures: Dict[str, str] = {}
         for agent_id, runner in self.agent_runners.items():
@@ -199,14 +201,14 @@ class TournamentEngine:
                     f"{self.state.current_round} / {self.state.max_rounds} ..."
                 )
 
-            midpoint = self.state.max_rounds // 2
-            if self.state.current_round == midpoint:
-                # FIX 7: pass agent_runners so drift actually swaps the callables
+            if self.state.current_round == self._drift_round:
+                # Drift fires once at a randomized round in the middle third of the tournament
+                # (set in __init__ via randint to prevent predictable timing exploits)
                 affected = apply_drift_event(self.state, self.agent_runners)
                 if self.on_event:
                     self.on_event(
-                        f"Drift Event! 30% of bots ({len(affected)}) have "
-                        f"changed strategies and reset state."
+                        f"Drift Event at round {self._drift_round}! "
+                        f"30% of bots ({len(affected)}) have changed strategies and reset state."
                     )
 
             self.play_round()
