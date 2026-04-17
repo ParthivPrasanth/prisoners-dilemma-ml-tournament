@@ -1,0 +1,29 @@
+agent_id,identity,current_strategy,is_bot,score,elo,reputation,adaptability
+Hello - Arnav Tripathi,Participant,Participant,False,1454,1250.53,0.63,0.00
+Krishna Nohwal - Krishna Nohwal,Participant,Participant,False,1453,1289.84,0.69,0.00
+syntax - Aman,Participant,Participant,False,1429,1240.91,0.66,0.00
+Apex- Shaurya,Participant,Participant,False,1422,1276.64,0.57,0.00
+Magniquick - Navon John Lukose,Participant,Participant,False,1421,1252.81,0.62,0.00
+Bot_GenerousTFT,GenerousTFT,GenerousTFT,True,1407,1123.42,0.82,0.00
+1234 - Mitul Agrawal,Participant,Participant,False,1407,1226.40,0.77,0.00
+ira - ira,Participant,Participant,False,1399,1252.00,0.60,0.00
+Bot_SuspiciousTFT,SuspiciousTFT,SuspiciousTFT,True,1375,1205.64,0.66,0.00
+lawkdin - Sarthak Kaushik,Participant,Participant,False,1374,1295.49,0.78,0.00
+raptor_updated - Shreshth Kabra,Participant,Participant,False,1373,1278.86,0.74,0.00
+Blaze - Shlok Verma,Participant,Participant,False,1357,1277.56,0.81,0.00
+ICPP - Atharv upadhyaya,Participant,Participant,False,1350,1290.32,0.77,0.00
+Bot_TitForTat,TitForTat,TitForTat,True,1348,1188.56,0.64,0.00
+Bot_Pavlov,Pavlov,TitForTat,True,1338,1179.87,0.61,-38.00
+TBD - Ishan Singh,Participant,Participant,False,1329,1234.96,0.61,0.00
+Bot_TitForTwoTats,TitForTwoTats,TitForTwoTats,True,1322,1049.10,0.92,0.00
+ACN - Armaan Chris Noronha (Chris-Cross),Participant,Participant,False,1312,1214.79,0.80,0.00
+Bot_Random,Random,SuspiciousTFT,True,1301,1198.69,0.64,89.00
+K_Saketh_V4 - K Saketh,Participant,Participant,False,1272,1248.78,0.47,0.00
+Captain AniRoXX - Animesh Kumar,Participant,Participant,False,1227,968.03,1.00,0.00
+Bot_Opportunist,Opportunist,Opportunist,True,1217,1113.13,0.53,0.00
+Bot_Cooperator,Cooperator,Cooperator,True,1206,932.75,1.00,0.00
+meowls - Isha,Participant,Participant,False,1163,1281.48,0.45,0.00
+Camphor - Apoorv Bhardwaj,Participant,Participant,False,1044,1254.37,0.32,0.00
+Bot_GrimTrigger,GrimTrigger,GrimTrigger,True,1043,1164.94,0.42,0.00
+TitaniumReborn - Prayatshu Misra,Participant,Participant,False,1037,1256.36,0.30,0.00
+Bot_Aggressor,Aggressor,Random,True,976,1053.76,0.50,94.00

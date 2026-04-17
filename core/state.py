@@ -7,6 +7,7 @@ from collections import defaultdict
 class AgentState:
     agent_id: str
     is_bot: bool
+    original_strategy: Optional[str] = None
     strategy_type: Optional[str] = None
 
     # Scoring tracking

@@ -1,0 +1,29 @@
+agent_id,identity,current_strategy,is_bot,score,elo,reputation,adaptability
+syntax - Aman,Participant,Participant,False,1351,1254.67,0.52,0.00
+ICPP - Atharv upadhyaya,Participant,Participant,False,1341,1301.48,0.75,0.00
+raptor_updated - Shreshth Kabra,Participant,Participant,False,1322,1258.55,0.71,0.00
+lawkdin - Sarthak Kaushik,Participant,Participant,False,1310,1271.80,0.76,0.00
+Krishna Nohwal - Krishna Nohwal,Participant,Participant,False,1295,1282.89,0.55,0.00
+Blaze - Shlok Verma,Participant,Participant,False,1270,1277.64,0.82,0.00
+ACN - Armaan Chris Noronha (Chris-Cross),Participant,Participant,False,1260,1204.06,0.76,0.00
+Bot_TitForTwoTats,TitForTwoTats,Aggressor,True,1258,1249.33,0.00,-430.00
+Bot_Cooperator,Cooperator,Cooperator,True,1182,865.17,1.00,0.00
+Bot_GenerousTFT,GenerousTFT,GenerousTFT,True,1169,1142.04,0.55,0.00
+Magniquick - Navon John Lukose,Participant,Participant,False,1161,1263.46,0.47,0.00
+Captain AniRoXX - Animesh Kumar,Participant,Participant,False,1146,898.75,1.00,0.00
+Apex- Shaurya,Participant,Participant,False,1130,1262.25,0.38,0.00
+Bot_Random,Random,Random,True,1124,1103.68,0.51,0.00
+Bot_Pavlov,Pavlov,TitForTwoTats,True,1105,1159.46,0.64,-75.00
+1234 - Mitul Agrawal,Participant,Participant,False,1095,1212.92,0.39,0.00
+Bot_Opportunist,Opportunist,Opportunist,True,1077,1059.67,0.55,0.00
+Bot_TitForTat,TitForTat,TitForTat,True,1052,1198.39,0.40,0.00
+K_Saketh_V4 - K Saketh,Participant,Participant,False,1043,1221.74,0.26,0.00
+Camphor - Apoorv Bhardwaj,Participant,Participant,False,1041,1249.05,0.24,0.00
+TBD - Ishan Singh,Participant,Participant,False,1031,1270.65,0.32,0.00
+Bot_GrimTrigger,GrimTrigger,Random,True,1026,1133.36,0.50,-58.00
+meowls - Isha,Participant,Participant,False,1020,1266.17,0.22,0.00
+TitaniumReborn - Prayatshu Misra,Participant,Participant,False,1002,1235.58,0.25,0.00
+Hello - Arnav Tripathi,Participant,Participant,False,1000,1238.78,0.30,0.00
+Bot_SuspiciousTFT,SuspiciousTFT,SuspiciousTFT,True,987,1230.02,0.38,0.00
+ira - ira,Participant,Participant,False,925,1262.72,0.34,0.00
+Bot_Aggressor,Aggressor,Aggressor,True,841,1225.72,0.00,0.00

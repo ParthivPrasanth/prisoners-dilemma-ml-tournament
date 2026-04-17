@@ -1,0 +1,29 @@
+agent_id,identity,current_strategy,is_bot,score,elo,reputation,adaptability
+syntax - Aman,Participant,Participant,False,1462,1255.12,0.63,0.00
+Krishna Nohwal - Krishna Nohwal,Participant,Participant,False,1428,1279.45,0.66,0.00
+Apex- Shaurya,Participant,Participant,False,1425,1278.37,0.60,0.00
+Hello - Arnav Tripathi,Participant,Participant,False,1425,1258.80,0.61,0.00
+1234 - Mitul Agrawal,Participant,Participant,False,1400,1261.98,0.68,0.00
+TBD - Ishan Singh,Participant,Participant,False,1398,1290.13,0.63,0.00
+Bot_GenerousTFT,GenerousTFT,GenerousTFT,True,1392,1020.57,0.80,0.00
+lawkdin - Sarthak Kaushik,Participant,Participant,False,1391,1284.73,0.76,0.00
+Magniquick - Navon John Lukose,Participant,Participant,False,1375,1276.23,0.62,0.00
+ACN - Armaan Chris Noronha (Chris-Cross),Participant,Participant,False,1351,1215.64,0.80,0.00
+Blaze - Shlok Verma,Participant,Participant,False,1346,1292.72,0.78,0.00
+raptor_updated - Shreshth Kabra,Participant,Participant,False,1338,1274.23,0.72,0.00
+ICPP - Atharv upadhyaya,Participant,Participant,False,1332,1284.49,0.74,0.00
+Bot_Pavlov,Pavlov,Pavlov,True,1321,1221.91,0.61,0.00
+Bot_TitForTat,TitForTat,TitForTat,True,1281,1231.60,0.61,0.00
+K_Saketh_V4 - K Saketh,Participant,Participant,False,1264,1277.32,0.47,0.00
+ira - ira,Participant,Participant,False,1234,1285.20,0.54,0.00
+meowls - Isha,Participant,Participant,False,1231,1271.47,0.42,0.00
+Bot_SuspiciousTFT,SuspiciousTFT,Cooperator,True,1194,863.82,1.00,-48.00
+Bot_Cooperator,Cooperator,Cooperator,True,1170,938.83,1.00,0.00
+Captain AniRoXX - Animesh Kumar,Participant,Participant,False,1167,930.87,1.00,0.00
+Bot_TitForTwoTats,TitForTwoTats,Opportunist,True,1151,1006.07,0.56,-81.00
+Camphor - Apoorv Bhardwaj,Participant,Participant,False,1086,1264.27,0.33,0.00
+Bot_GrimTrigger,GrimTrigger,GrimTrigger,True,1068,1126.96,0.40,0.00
+TitaniumReborn - Prayatshu Misra,Participant,Participant,False,1067,1257.15,0.30,0.00
+Bot_Random,Random,Random,True,1018,1123.11,0.47,0.00
+Bot_Opportunist,Opportunist,Aggressor,True,982,1272.25,0.00,54.00
+Bot_Aggressor,Aggressor,Aggressor,True,873,1256.73,0.00,0.00

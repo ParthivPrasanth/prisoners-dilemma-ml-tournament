@@ -9,17 +9,22 @@ from .events import apply_drift_event
 
 
 class TournamentEngine:
-    def __init__(self, max_rounds: int = 500, on_round_end=None, on_event=None):
+    def __init__(self, max_rounds: int = 500, on_round_end=None, on_event=None, no_drift: bool = False, logger=None):
         self.state = TournamentState(max_rounds=max_rounds)
         # Function dispatcher for agents: id -> callable(state_dict) -> str
         self.agent_runners: Dict[str, Callable] = {}
         self.on_round_end = on_round_end
         self.on_event = on_event
-        # Randomize drift to a tight window around the midpoint (±40 rounds for 500-round game)
-        # Prevents predictable timing exploits (e.g. a bot hardcoded to betray at round 250)
-        lower = int(max_rounds * 0.42)   # ~210 for 500 rounds
-        upper = int(max_rounds * 0.58)   # ~290 for 500 rounds
-        self._drift_round = random.randint(lower, upper)
+        self.logger = logger
+        
+        if no_drift:
+            self._drift_round = -1
+        else:
+            # Randomize drift to a tight window around the midpoint (±40 rounds for 500-round game)
+            # Prevents predictable timing exploits (e.g. a bot hardcoded to betray at round 250)
+            lower = int(max_rounds * 0.42)   # ~210 for 500 rounds
+            upper = int(max_rounds * 0.58)   # ~290 for 500 rounds
+            self._drift_round = random.randint(lower, upper)
 
     def register_agent(
         self,
@@ -32,6 +37,7 @@ class TournamentEngine:
         self.state.agents[agent_id] = AgentState(
             agent_id=agent_id,
             is_bot=is_bot,
+            original_strategy=strategy_type,
             strategy_type=strategy_type,
         )
         self.agent_runners[agent_id] = runner_func
@@ -64,11 +70,23 @@ class TournamentEngine:
 
         a1_state = self.state.agents[agent1_id]
         a2_state = self.state.agents[agent2_id]
+        
+        elo_before1 = a1_state.elo_rating
+        elo_before2 = a2_state.elo_rating
+
         new_elo1, new_elo2 = update_elo(a1_state.elo_rating, a2_state.elo_rating, p1, p2)
         a1_state.elo_rating = new_elo1
         a2_state.elo_rating = new_elo2
 
         self.state.add_interaction(agent1_id, a1_action, p1, agent2_id, a2_action, p2)
+
+        if self.logger:
+            self.logger.log_interaction(
+                self.state.current_round,
+                agent1_id, a1_action, p1, elo_before1, new_elo1,
+                agent2_id, a2_action, p2, elo_before2, new_elo2,
+                interaction_type="real"
+            )
 
     def _run_phantom_interaction(self, agent_id: str, cached_scores: list = None):
         """
@@ -122,6 +140,8 @@ class TournamentEngine:
 
         # Update real agent's score, history, and elo vs phantom baseline (1200)
         a_state = self.state.agents[agent_id]
+        elo_before = a_state.elo_rating
+        
         a_state.action_history.append(agent_action)
         a_state.resource_score += agent_payoff
 
@@ -134,6 +154,14 @@ class TournamentEngine:
         # Elo: treat phantom as an average 1200-rated opponent
         new_elo, _phantom_elo = update_elo(a_state.elo_rating, 1200.0, agent_payoff, 0)
         a_state.elo_rating = new_elo
+
+        if self.logger:
+            self.logger.log_interaction(
+                self.state.current_round,
+                agent_id, agent_action, agent_payoff, elo_before, new_elo,
+                "__PHANTOM__", phantom_action, 0, 1200.0, 1200.0,
+                interaction_type="phantom"
+            )
 
     def play_round(self):
 
@@ -159,6 +187,9 @@ class TournamentEngine:
 
 
         self.state.current_round += 1
+
+        if self.logger:
+            self.logger.log_round_snapshot(self.state.current_round, self.state.agents)
 
         if self.on_round_end:
             self.on_round_end(self.state)

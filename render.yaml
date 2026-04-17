@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: trustfall-dashboard
+    runtime: python
+    buildCommand: pip install -r requirements-deploy.txt
+    startCommand: gunicorn --worker-class eventlet -w 1 server.app:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0

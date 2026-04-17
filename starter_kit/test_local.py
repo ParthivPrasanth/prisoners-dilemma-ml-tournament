@@ -28,6 +28,9 @@ SUPPORTED_LIBRARIES = [
     "numpy",
     "pandas",
     "sklearn",
+    "xgboost",
+    "lightgbm",
+    "torch",
 ]
 
 # ── Mock states that simulate different tournament scenarios ──

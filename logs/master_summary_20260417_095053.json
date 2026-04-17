@@ -1,0 +1,258 @@
+{
+  "total_runs": 50,
+  "timestamp": "20260417_095053",
+  "rankings": [
+    {
+      "agent_id": "raptor_updated - Shreshth Kabra",
+      "original_strategy": "Participant",
+      "score": 1363.92,
+      "elo": 1275.8777685341984,
+      "is_bot": false,
+      "coop_pct": 73.4,
+      "stability": 88.7
+    },
+    {
+      "agent_id": "Krishna Nohwal - Krishna Nohwal",
+      "original_strategy": "Participant",
+      "score": 1353.64,
+      "elo": 1270.9455050165245,
+      "is_bot": false,
+      "coop_pct": 61.1,
+      "stability": 80.8
+    },
+    {
+      "agent_id": "syntax - Aman",
+      "original_strategy": "Participant",
+      "score": 1346.26,
+      "elo": 1246.3086061748127,
+      "is_bot": false,
+      "coop_pct": 56.5,
+      "stability": 55.0
+    },
+    {
+      "agent_id": "lawkdin - Sarthak Kaushik",
+      "original_strategy": "Participant",
+      "score": 1343.82,
+      "elo": 1279.0441081783079,
+      "is_bot": false,
+      "coop_pct": 74.6,
+      "stability": 84.4
+    },
+    {
+      "agent_id": "ICPP - Atharv upadhyaya",
+      "original_strategy": "Participant",
+      "score": 1338.38,
+      "elo": 1276.3058441190822,
+      "is_bot": false,
+      "coop_pct": 74.6,
+      "stability": 89.7
+    },
+    {
+      "agent_id": "Blaze - Shlok Verma",
+      "original_strategy": "Participant",
+      "score": 1312.24,
+      "elo": 1271.9831655797288,
+      "is_bot": false,
+      "coop_pct": 82.0,
+      "stability": 90.0
+    },
+    {
+      "agent_id": "Bot_TitForTwoTats",
+      "original_strategy": "TitForTwoTats",
+      "score": 1308.38,
+      "elo": 1097.1543388527216,
+      "is_bot": true,
+      "coop_pct": 73.8,
+      "stability": 67.4
+    },
+    {
+      "agent_id": "Bot_GenerousTFT",
+      "original_strategy": "GenerousTFT",
+      "score": 1288.9,
+      "elo": 1129.7548299055677,
+      "is_bot": true,
+      "coop_pct": 64.8,
+      "stability": 62.4
+    },
+    {
+      "agent_id": "Apex- Shaurya",
+      "original_strategy": "Participant",
+      "score": 1267.38,
+      "elo": 1259.2537828865675,
+      "is_bot": false,
+      "coop_pct": 47.6,
+      "stability": 64.1
+    },
+    {
+      "agent_id": "Magniquick - Navon John Lukose",
+      "original_strategy": "Participant",
+      "score": 1263.42,
+      "elo": 1257.7994214263372,
+      "is_bot": false,
+      "coop_pct": 54.0,
+      "stability": 63.7
+    },
+    {
+      "agent_id": "1234 - Mitul Agrawal",
+      "original_strategy": "Participant",
+      "score": 1257.48,
+      "elo": 1229.35154177175,
+      "is_bot": false,
+      "coop_pct": 56.2,
+      "stability": 60.7
+    },
+    {
+      "agent_id": "Hello - Arnav Tripathi",
+      "original_strategy": "Participant",
+      "score": 1227.64,
+      "elo": 1253.1660509261062,
+      "is_bot": false,
+      "coop_pct": 46.0,
+      "stability": 56.7
+    },
+    {
+      "agent_id": "ACN - Armaan Chris Noronha (Chris-Cross)",
+      "original_strategy": "Participant",
+      "score": 1212.98,
+      "elo": 1208.7397430691385,
+      "is_bot": false,
+      "coop_pct": 66.3,
+      "stability": 59.4
+    },
+    {
+      "agent_id": "Captain AniRoXX - Animesh Kumar",
+      "original_strategy": "Participant",
+      "score": 1198.02,
+      "elo": 945.5377519608884,
+      "is_bot": false,
+      "coop_pct": 100.0,
+      "stability": 88.2
+    },
+    {
+      "agent_id": "Bot_Pavlov",
+      "original_strategy": "Pavlov",
+      "score": 1185.04,
+      "elo": 1191.601798606949,
+      "is_bot": true,
+      "coop_pct": 52.4,
+      "stability": 53.8
+    },
+    {
+      "agent_id": "TBD - Ishan Singh",
+      "original_strategy": "Participant",
+      "score": 1176.96,
+      "elo": 1262.1441416215805,
+      "is_bot": false,
+      "coop_pct": 45.9,
+      "stability": 55.1
+    },
+    {
+      "agent_id": "Bot_Cooperator",
+      "original_strategy": "Cooperator",
+      "score": 1176.58,
+      "elo": 988.624809737648,
+      "is_bot": true,
+      "coop_pct": 91.2,
+      "stability": 73.1
+    },
+    {
+      "agent_id": "Bot_TitForTat",
+      "original_strategy": "TitForTat",
+      "score": 1165.84,
+      "elo": 1180.0241858214215,
+      "is_bot": true,
+      "coop_pct": 52.4,
+      "stability": 52.1
+    },
+    {
+      "agent_id": "Bot_SuspiciousTFT",
+      "original_strategy": "SuspiciousTFT",
+      "score": 1158.96,
+      "elo": 1182.7491561591214,
+      "is_bot": true,
+      "coop_pct": 50.6,
+      "stability": 56.8
+    },
+    {
+      "agent_id": "ira - ira",
+      "original_strategy": "Participant",
+      "score": 1144.7,
+      "elo": 1251.6233779715908,
+      "is_bot": false,
+      "coop_pct": 45.7,
+      "stability": 53.0
+    },
+    {
+      "agent_id": "K_Saketh_V4 - K Saketh",
+      "original_strategy": "Participant",
+      "score": 1129.1,
+      "elo": 1252.7355493240655,
+      "is_bot": false,
+      "coop_pct": 37.0,
+      "stability": 58.4
+    },
+    {
+      "agent_id": "Bot_Opportunist",
+      "original_strategy": "Opportunist",
+      "score": 1125.64,
+      "elo": 1101.2087599585775,
+      "is_bot": true,
+      "coop_pct": 53.9,
+      "stability": 70.1
+    },
+    {
+      "agent_id": "Bot_Random",
+      "original_strategy": "Random",
+      "score": 1122.1,
+      "elo": 1107.7926813740576,
+      "is_bot": true,
+      "coop_pct": 52.5,
+      "stability": 60.3
+    },
+    {
+      "agent_id": "meowls - Isha",
+      "original_strategy": "Participant",
+      "score": 1091.88,
+      "elo": 1253.4544332732237,
+      "is_bot": false,
+      "coop_pct": 31.8,
+      "stability": 64.5
+    },
+    {
+      "agent_id": "TitaniumReborn - Prayatshu Misra",
+      "original_strategy": "Participant",
+      "score": 1052.18,
+      "elo": 1245.5978684409556,
+      "is_bot": false,
+      "coop_pct": 27.0,
+      "stability": 76.0
+    },
+    {
+      "agent_id": "Camphor - Apoorv Bhardwaj",
+      "original_strategy": "Participant",
+      "score": 1032.74,
+      "elo": 1248.4712636215802,
+      "is_bot": false,
+      "coop_pct": 26.8,
+      "stability": 77.2
+    },
+    {
+      "agent_id": "Bot_GrimTrigger",
+      "original_strategy": "GrimTrigger",
+      "score": 1024.9,
+      "elo": 1148.6280537047778,
+      "is_bot": true,
+      "coop_pct": 37.6,
+      "stability": 62.3
+    },
+    {
+      "agent_id": "Bot_Aggressor",
+      "original_strategy": "Aggressor",
+      "score": 884.78,
+      "elo": 1184.1214619827185,
+      "is_bot": true,
+      "coop_pct": 12.3,
+      "stability": 54.0
+    }
+  ]
+}

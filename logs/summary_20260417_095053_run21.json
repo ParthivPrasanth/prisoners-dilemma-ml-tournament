@@ -1,0 +1,4880 @@
+{
+  "max_rounds": 537,
+  "final_round": 537,
+  "agents": [
+    {
+      "agent_id": "Bot_Aggressor",
+      "original_strategy": "Aggressor",
+      "current_strategy": "Aggressor",
+      "is_bot": true,
+      "final_score": 825,
+      "elo_rating": 1251.9492480996742,
+      "total_coops": 0,
+      "total_defects": 537,
+      "total_ignores": 0,
+      "adaptability_score": 0.0
+    },
+    {
+      "agent_id": "Bot_Cooperator",
+      "original_strategy": "Cooperator",
+      "current_strategy": "Cooperator",
+      "is_bot": true,
+      "final_score": 1233,
+      "elo_rating": 955.6343024544757,
+      "total_coops": 537,
+      "total_defects": 0,
+      "total_ignores": 0,
+      "adaptability_score": 0.0
+    },
+    {
+      "agent_id": "Bot_Random",
+      "original_strategy": "Random",
+      "current_strategy": "Random",
+      "is_bot": true,
+      "final_score": 1124,
+      "elo_rating": 1100.6168085098957,
+      "total_coops": 272,
+      "total_defects": 265,
+      "total_ignores": 0,
+      "adaptability_score": 0.0
+    },
+    {
+      "agent_id": "Bot_TitForTat",
+      "original_strategy": "TitForTat",
+      "current_strategy": "TitForTat",
+      "is_bot": true,
+      "final_score": 1194,
+      "elo_rating": 1215.9896885867267,
+      "total_coops": 296,
+      "total_defects": 241,
+      "total_ignores": 0,
+      "adaptability_score": 0.0
+    },
+    {
+      "agent_id": "Bot_Opportunist",
+      "original_strategy": "Opportunist",
+      "current_strategy": "SuspiciousTFT",
+      "is_bot": true,
+      "final_score": 1238,
+      "elo_rating": 1219.9472963758367,
+      "total_coops": 166,
+      "total_defects": 141,
+      "total_ignores": 0,
+      "adaptability_score": 248
+    },
+    {
+      "agent_id": "Bot_TitForTwoTats",
+      "original_strategy": "TitForTwoTats",
+      "current_strategy": "Random",
+      "is_bot": true,
+      "final_score": 1216,
+      "elo_rating": 1054.8518315408257,
+      "total_coops": 168,
+      "total_defects": 139,
+      "total_ignores": 0,
+      "adaptability_score": 24
+    },
+    {
+      "agent_id": "Bot_SuspiciousTFT",
+      "original_strategy": "SuspiciousTFT",
+      "current_strategy": "SuspiciousTFT",
+      "is_bot": true,
+      "final_score": 1242,
+      "elo_rating": 1210.3015320807033,
+      "total_coops": 311,
+      "total_defects": 226,
+      "total_ignores": 0,
+      "adaptability_score": 0.0
+    },
+    {
+      "agent_id": "Bot_Pavlov",
+      "original_strategy": "Pavlov",
+      "current_strategy": "Pavlov",
+      "is_bot": true,
+      "final_score": 1403,
+      "elo_rating": 1219.6698658328273,
+      "total_coops": 328,
+      "total_defects": 209,
+      "total_ignores": 0,
+      "adaptability_score": 0.0
+    },
+    {
+      "agent_id": "Bot_GenerousTFT",
+      "original_strategy": "GenerousTFT",
+      "current_strategy": "Random",
+      "is_bot": true,
+      "final_score": 1157,
+      "elo_rating": 1071.365920456013,
+      "total_coops": 144,
+      "total_defects": 163,
+      "total_ignores": 0,
+      "adaptability_score": -111
+    },
+    {
+      "agent_id": "Bot_GrimTrigger",
+      "original_strategy": "GrimTrigger",
+      "current_strategy": "GrimTrigger",
+      "is_bot": true,
+      "final_score": 1022,
+      "elo_rating": 1171.0356094808355,
+      "total_coops": 176,
+      "total_defects": 361,
+      "total_ignores": 0,
+      "adaptability_score": 0.0
+    },
+    {
+      "agent_id": "1234 - Mitul Agrawal",
+      "original_strategy": "Participant",
+      "current_strategy": "Participant",
+      "is_bot": false,
+      "final_score": 1369,
+      "elo_rating": 1213.1682081132706,
+      "total_coops": 347,
+      "total_defects": 190,
+      "total_ignores": 0,
+      "adaptability_score": 0.0
+    },
+    {
+      "agent_id": "ACN - Armaan Chris Noronha (Chris-Cross)",
+      "original_strategy": "Participant",
+      "current_strategy": "Participant",
+      "is_bot": false,
+      "final_score": 1316,
+      "elo_rating": 1214.2435865848531,
+      "total_coops": 428,
+      "total_defects": 109,
+      "total_ignores": 0,
+      "adaptability_score": 0.0
+    },
+    {
+      "agent_id": "Apex- Shaurya",
+      "original_strategy": "Participant",
+      "current_strategy": "Participant",
+      "is_bot": false,
+      "final_score": 1347,
+      "elo_rating": 1253.195153496301,
+      "total_coops": 281,
+      "total_defects": 256,
+      "total_ignores": 0,
+      "adaptability_score": 0.0
+    },
+    {
+      "agent_id": "Blaze - Shlok Verma",
+      "original_strategy": "Participant",
+      "current_strategy": "Participant",
+      "is_bot": false,
+      "final_score": 1264,
+      "elo_rating": 1244.3517120066522,
+      "total_coops": 435,
+      "total_defects": 102,
+      "total_ignores": 0,
+      "adaptability_score": 0.0
+    },
+    {
+      "agent_id": "Camphor - Apoorv Bhardwaj",
+      "original_strategy": "Participant",
+      "current_strategy": "Participant",
+      "is_bot": false,
+      "final_score": 1075,
+      "elo_rating": 1225.6488121453135,
+      "total_coops": 160,
+      "total_defects": 377,
+      "total_ignores": 0,
+      "adaptability_score": 0.0
+    },
+    {
+      "agent_id": "Captain AniRoXX - Animesh Kumar",
+      "original_strategy": "Participant",
+      "current_strategy": "Participant",
+      "is_bot": false,
+      "final_score": 1209,
+      "elo_rating": 958.0411326678415,
+      "total_coops": 537,
+      "total_defects": 0,
+      "total_ignores": 0,
+      "adaptability_score": 0.0
+    },
+    {
+      "agent_id": "Hello - Arnav Tripathi",
+      "original_strategy": "Participant",
+      "current_strategy": "Participant",
+      "is_bot": false,
+      "final_score": 1441,
+      "elo_rating": 1253.1761781498342,
+      "total_coops": 310,
+      "total_defects": 227,
+      "total_ignores": 0,
+      "adaptability_score": 0.0
+    },
+    {
+      "agent_id": "ICPP - Atharv upadhyaya",
+      "original_strategy": "Participant",
+      "current_strategy": "Participant",
+      "is_bot": false,
+      "final_score": 1355,
+      "elo_rating": 1234.4705590528636,
+      "total_coops": 414,
+      "total_defects": 123,
+      "total_ignores": 0,
+      "adaptability_score": 0.0
+    },
+    {
+      "agent_id": "ira - ira",
+      "original_strategy": "Participant",
+      "current_strategy": "Participant",
+      "is_bot": false,
+      "final_score": 1224,
+      "elo_rating": 1241.1703212490256,
+      "total_coops": 293,
+      "total_defects": 244,
+      "total_ignores": 0,
+      "adaptability_score": 0.0
+    },
+    {
+      "agent_id": "Krishna Nohwal - Krishna Nohwal",
+      "original_strategy": "Participant",
+      "current_strategy": "Participant",
+      "is_bot": false,
+      "final_score": 1374,
+      "elo_rating": 1244.188203945532,
+      "total_coops": 347,
+      "total_defects": 190,
+      "total_ignores": 0,
+      "adaptability_score": 0.0
+    },
+    {
+      "agent_id": "K_Saketh_V4 - K Saketh",
+      "original_strategy": "Participant",
+      "current_strategy": "Participant",
+      "is_bot": false,
+      "final_score": 1136,
+      "elo_rating": 1268.4119341974356,
+      "total_coops": 231,
+      "total_defects": 306,
+      "total_ignores": 0,
+      "adaptability_score": 0.0
+    },
+    {
+      "agent_id": "lawkdin - Sarthak Kaushik",
+      "original_strategy": "Participant",
+      "current_strategy": "Participant",
+      "is_bot": false,
+      "final_score": 1333,
+      "elo_rating": 1252.7156558289716,
+      "total_coops": 408,
+      "total_defects": 129,
+      "total_ignores": 0,
+      "adaptability_score": 0.0
+    },
+    {
+      "agent_id": "Magniquick - Navon John Lukose",
+      "original_strategy": "Participant",
+      "current_strategy": "Participant",
+      "is_bot": false,
+      "final_score": 1240,
+      "elo_rating": 1226.811703137747,
+      "total_coops": 313,
+      "total_defects": 224,
+      "total_ignores": 0,
+      "adaptability_score": 0.0
+    },
+    {
+      "agent_id": "meowls - Isha",
+      "original_strategy": "Participant",
+      "current_strategy": "Participant",
+      "is_bot": false,
+      "final_score": 1059,
+      "elo_rating": 1252.8461548170476,
+      "total_coops": 201,
+      "total_defects": 336,
+      "total_ignores": 0,
+      "adaptability_score": 0.0
+    },
+    {
+      "agent_id": "raptor_updated - Shreshth Kabra",
+      "original_strategy": "Participant",
+      "current_strategy": "Participant",
+      "is_bot": false,
+      "final_score": 1390,
+      "elo_rating": 1306.7192410982998,
+      "total_coops": 400,
+      "total_defects": 137,
+      "total_ignores": 0,
+      "adaptability_score": 0.0
+    },
+    {
+      "agent_id": "syntax - Aman",
+      "original_strategy": "Participant",
+      "current_strategy": "Participant",
+      "is_bot": false,
+      "final_score": 1397,
+      "elo_rating": 1246.958306301805,
+      "total_coops": 316,
+      "total_defects": 221,
+      "total_ignores": 0,
+      "adaptability_score": 0.0
+    },
+    {
+      "agent_id": "TBD - Ishan Singh",
+      "original_strategy": "Participant",
+      "current_strategy": "Participant",
+      "is_bot": false,
+      "final_score": 1185,
+      "elo_rating": 1247.5000986972705,
+      "total_coops": 278,
+      "total_defects": 259,
+      "total_ignores": 0,
+      "adaptability_score": 0.0
+    },
+    {
+      "agent_id": "TitaniumReborn - Prayatshu Misra",
+      "original_strategy": "Participant",
+      "current_strategy": "Participant",
+      "is_bot": false,
+      "final_score": 1068,
+      "elo_rating": 1245.0209350921227,
+      "total_coops": 151,
+      "total_defects": 386,
+      "total_ignores": 0,
+      "adaptability_score": 0.0
+    }
+  ],
+  "pairwise": {
+    "ACN - Armaan Chris Noronha (Chris-Cross) vs ICPP - Atharv upadhyaya": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 23,
+      "net_payoff": 55
+    },
+    "ICPP - Atharv upadhyaya vs ACN - Armaan Chris Noronha (Chris-Cross)": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 23,
+      "net_payoff": 55
+    },
+    "Blaze - Shlok Verma vs ira - ira": {
+      "wins": 0,
+      "losses": 5,
+      "draws": 21,
+      "net_payoff": 59
+    },
+    "ira - ira vs Blaze - Shlok Verma": {
+      "wins": 5,
+      "losses": 0,
+      "draws": 21,
+      "net_payoff": 84
+    },
+    "Bot_GrimTrigger vs Camphor - Apoorv Bhardwaj": {
+      "wins": 1,
+      "losses": 0,
+      "draws": 14,
+      "net_payoff": 21
+    },
+    "Camphor - Apoorv Bhardwaj vs Bot_GrimTrigger": {
+      "wins": 0,
+      "losses": 1,
+      "draws": 14,
+      "net_payoff": 16
+    },
+    "Apex- Shaurya vs Bot_TitForTwoTats": {
+      "wins": 3,
+      "losses": 0,
+      "draws": 15,
+      "net_payoff": 50
+    },
+    "Bot_TitForTwoTats vs Apex- Shaurya": {
+      "wins": 0,
+      "losses": 3,
+      "draws": 15,
+      "net_payoff": 35
+    },
+    "Bot_Aggressor vs Bot_GenerousTFT": {
+      "wins": 4,
+      "losses": 0,
+      "draws": 15,
+      "net_payoff": 35
+    },
+    "Bot_GenerousTFT vs Bot_Aggressor": {
+      "wins": 0,
+      "losses": 4,
+      "draws": 15,
+      "net_payoff": 15
+    },
+    "Bot_Cooperator vs lawkdin - Sarthak Kaushik": {
+      "wins": 0,
+      "losses": 2,
+      "draws": 20,
+      "net_payoff": 60
+    },
+    "lawkdin - Sarthak Kaushik vs Bot_Cooperator": {
+      "wins": 2,
+      "losses": 0,
+      "draws": 20,
+      "net_payoff": 70
+    },
+    "Bot_Pavlov vs Hello - Arnav Tripathi": {
+      "wins": 3,
+      "losses": 1,
+      "draws": 20,
+      "net_payoff": 65
+    },
+    "Hello - Arnav Tripathi vs Bot_Pavlov": {
+      "wins": 1,
+      "losses": 3,
+      "draws": 20,
+      "net_payoff": 55
+    },
+    "Magniquick - Navon John Lukose vs meowls - Isha": {
+      "wins": 6,
+      "losses": 1,
+      "draws": 12,
+      "net_payoff": 44
+    },
+    "meowls - Isha vs Magniquick - Navon John Lukose": {
+      "wins": 1,
+      "losses": 6,
+      "draws": 12,
+      "net_payoff": 19
+    },
+    "Bot_Opportunist vs Bot_SuspiciousTFT": {
+      "wins": 2,
+      "losses": 6,
+      "draws": 22,
+      "net_payoff": 56
+    },
+    "Bot_SuspiciousTFT vs Bot_Opportunist": {
+      "wins": 6,
+      "losses": 2,
+      "draws": 22,
+      "net_payoff": 76
+    },
+    "Bot_TitForTat vs TBD - Ishan Singh": {
+      "wins": 5,
+      "losses": 3,
+      "draws": 10,
+      "net_payoff": 45
+    },
+    "TBD - Ishan Singh vs Bot_TitForTat": {
+      "wins": 3,
+      "losses": 5,
+      "draws": 10,
+      "net_payoff": 35
+    },
+    "Bot_Random vs K_Saketh_V4 - K Saketh": {
+      "wins": 3,
+      "losses": 7,
+      "draws": 10,
+      "net_payoff": 29
+    },
+    "K_Saketh_V4 - K Saketh vs Bot_Random": {
+      "wins": 7,
+      "losses": 3,
+      "draws": 10,
+      "net_payoff": 49
+    },
+    "raptor_updated - Shreshth Kabra vs syntax - Aman": {
+      "wins": 1,
+      "losses": 1,
+      "draws": 23,
+      "net_payoff": 66
+    },
+    "syntax - Aman vs raptor_updated - Shreshth Kabra": {
+      "wins": 1,
+      "losses": 1,
+      "draws": 23,
+      "net_payoff": 66
+    },
+    "1234 - Mitul Agrawal vs Krishna Nohwal - Krishna Nohwal": {
+      "wins": 0,
+      "losses": 3,
+      "draws": 16,
+      "net_payoff": 44
+    },
+    "Krishna Nohwal - Krishna Nohwal vs 1234 - Mitul Agrawal": {
+      "wins": 3,
+      "losses": 0,
+      "draws": 16,
+      "net_payoff": 59
+    },
+    "Captain AniRoXX - Animesh Kumar vs TitaniumReborn - Prayatshu Misra": {
+      "wins": 0,
+      "losses": 12,
+      "draws": 15,
+      "net_payoff": 45
+    },
+    "TitaniumReborn - Prayatshu Misra vs Captain AniRoXX - Animesh Kumar": {
+      "wins": 12,
+      "losses": 0,
+      "draws": 15,
+      "net_payoff": 105
+    },
+    "Bot_Pavlov vs ICPP - Atharv upadhyaya": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 18,
+      "net_payoff": 44
+    },
+    "ICPP - Atharv upadhyaya vs Bot_Pavlov": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 18,
+      "net_payoff": 44
+    },
+    "Bot_TitForTwoTats vs lawkdin - Sarthak Kaushik": {
+      "wins": 8,
+      "losses": 2,
+      "draws": 17,
+      "net_payoff": 85
+    },
+    "lawkdin - Sarthak Kaushik vs Bot_TitForTwoTats": {
+      "wins": 2,
+      "losses": 8,
+      "draws": 17,
+      "net_payoff": 55
+    },
+    "Hello - Arnav Tripathi vs ira - ira": {
+      "wins": 7,
+      "losses": 2,
+      "draws": 8,
+      "net_payoff": 49
+    },
+    "ira - ira vs Hello - Arnav Tripathi": {
+      "wins": 2,
+      "losses": 7,
+      "draws": 8,
+      "net_payoff": 24
+    },
+    "Bot_Random vs TBD - Ishan Singh": {
+      "wins": 1,
+      "losses": 5,
+      "draws": 12,
+      "net_payoff": 21
+    },
+    "TBD - Ishan Singh vs Bot_Random": {
+      "wins": 5,
+      "losses": 1,
+      "draws": 12,
+      "net_payoff": 41
+    },
+    "Bot_Aggressor vs meowls - Isha": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 29,
+      "net_payoff": 29
+    },
+    "meowls - Isha vs Bot_Aggressor": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 29,
+      "net_payoff": 29
+    },
+    "Apex- Shaurya vs Bot_TitForTat": {
+      "wins": 5,
+      "losses": 6,
+      "draws": 11,
+      "net_payoff": 52
+    },
+    "Bot_TitForTat vs Apex- Shaurya": {
+      "wins": 6,
+      "losses": 5,
+      "draws": 11,
+      "net_payoff": 57
+    },
+    "ACN - Armaan Chris Noronha (Chris-Cross) vs Camphor - Apoorv Bhardwaj": {
+      "wins": 0,
+      "losses": 7,
+      "draws": 14,
+      "net_payoff": 34
+    },
+    "Camphor - Apoorv Bhardwaj vs ACN - Armaan Chris Noronha (Chris-Cross)": {
+      "wins": 7,
+      "losses": 0,
+      "draws": 14,
+      "net_payoff": 69
+    },
+    "Bot_Opportunist vs TitaniumReborn - Prayatshu Misra": {
+      "wins": 4,
+      "losses": 4,
+      "draws": 14,
+      "net_payoff": 36
+    },
+    "TitaniumReborn - Prayatshu Misra vs Bot_Opportunist": {
+      "wins": 4,
+      "losses": 4,
+      "draws": 14,
+      "net_payoff": 36
+    },
+    "Bot_Cooperator vs Bot_SuspiciousTFT": {
+      "wins": 0,
+      "losses": 1,
+      "draws": 18,
+      "net_payoff": 54
+    },
+    "Bot_SuspiciousTFT vs Bot_Cooperator": {
+      "wins": 1,
+      "losses": 0,
+      "draws": 18,
+      "net_payoff": 59
+    },
+    "Blaze - Shlok Verma vs Bot_GenerousTFT": {
+      "wins": 0,
+      "losses": 3,
+      "draws": 18,
+      "net_payoff": 46
+    },
+    "Bot_GenerousTFT vs Blaze - Shlok Verma": {
+      "wins": 3,
+      "losses": 0,
+      "draws": 18,
+      "net_payoff": 61
+    },
+    "K_Saketh_V4 - K Saketh vs raptor_updated - Shreshth Kabra": {
+      "wins": 2,
+      "losses": 1,
+      "draws": 17,
+      "net_payoff": 53
+    },
+    "raptor_updated - Shreshth Kabra vs K_Saketh_V4 - K Saketh": {
+      "wins": 1,
+      "losses": 2,
+      "draws": 17,
+      "net_payoff": 48
+    },
+    "Bot_GrimTrigger vs Krishna Nohwal - Krishna Nohwal": {
+      "wins": 6,
+      "losses": 7,
+      "draws": 14,
+      "net_payoff": 56
+    },
+    "Krishna Nohwal - Krishna Nohwal vs Bot_GrimTrigger": {
+      "wins": 7,
+      "losses": 6,
+      "draws": 14,
+      "net_payoff": 61
+    },
+    "1234 - Mitul Agrawal vs Magniquick - Navon John Lukose": {
+      "wins": 1,
+      "losses": 1,
+      "draws": 14,
+      "net_payoff": 45
+    },
+    "Magniquick - Navon John Lukose vs 1234 - Mitul Agrawal": {
+      "wins": 1,
+      "losses": 1,
+      "draws": 14,
+      "net_payoff": 45
+    },
+    "Captain AniRoXX - Animesh Kumar vs syntax - Aman": {
+      "wins": 0,
+      "losses": 2,
+      "draws": 19,
+      "net_payoff": 57
+    },
+    "syntax - Aman vs Captain AniRoXX - Animesh Kumar": {
+      "wins": 2,
+      "losses": 0,
+      "draws": 19,
+      "net_payoff": 67
+    },
+    "Bot_Cooperator vs ICPP - Atharv upadhyaya": {
+      "wins": 0,
+      "losses": 5,
+      "draws": 13,
+      "net_payoff": 39
+    },
+    "ICPP - Atharv upadhyaya vs Bot_Cooperator": {
+      "wins": 5,
+      "losses": 0,
+      "draws": 13,
+      "net_payoff": 64
+    },
+    "Bot_TitForTwoTats vs meowls - Isha": {
+      "wins": 3,
+      "losses": 8,
+      "draws": 9,
+      "net_payoff": 36
+    },
+    "meowls - Isha vs Bot_TitForTwoTats": {
+      "wins": 8,
+      "losses": 3,
+      "draws": 9,
+      "net_payoff": 61
+    },
+    "Bot_Opportunist vs Krishna Nohwal - Krishna Nohwal": {
+      "wins": 3,
+      "losses": 2,
+      "draws": 16,
+      "net_payoff": 47
+    },
+    "Krishna Nohwal - Krishna Nohwal vs Bot_Opportunist": {
+      "wins": 2,
+      "losses": 3,
+      "draws": 16,
+      "net_payoff": 42
+    },
+    "Bot_GrimTrigger vs Captain AniRoXX - Animesh Kumar": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 25,
+      "net_payoff": 75
+    },
+    "Captain AniRoXX - Animesh Kumar vs Bot_GrimTrigger": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 25,
+      "net_payoff": 75
+    },
+    "Bot_SuspiciousTFT vs K_Saketh_V4 - K Saketh": {
+      "wins": 6,
+      "losses": 2,
+      "draws": 9,
+      "net_payoff": 47
+    },
+    "K_Saketh_V4 - K Saketh vs Bot_SuspiciousTFT": {
+      "wins": 2,
+      "losses": 6,
+      "draws": 9,
+      "net_payoff": 27
+    },
+    "ira - ira vs syntax - Aman": {
+      "wins": 2,
+      "losses": 6,
+      "draws": 11,
+      "net_payoff": 33
+    },
+    "syntax - Aman vs ira - ira": {
+      "wins": 6,
+      "losses": 2,
+      "draws": 11,
+      "net_payoff": 53
+    },
+    "ACN - Armaan Chris Noronha (Chris-Cross) vs Blaze - Shlok Verma": {
+      "wins": 1,
+      "losses": 1,
+      "draws": 27,
+      "net_payoff": 84
+    },
+    "Blaze - Shlok Verma vs ACN - Armaan Chris Noronha (Chris-Cross)": {
+      "wins": 1,
+      "losses": 1,
+      "draws": 27,
+      "net_payoff": 84
+    },
+    "Bot_GenerousTFT vs TitaniumReborn - Prayatshu Misra": {
+      "wins": 4,
+      "losses": 10,
+      "draws": 8,
+      "net_payoff": 28
+    },
+    "TitaniumReborn - Prayatshu Misra vs Bot_GenerousTFT": {
+      "wins": 10,
+      "losses": 4,
+      "draws": 8,
+      "net_payoff": 58
+    },
+    "Camphor - Apoorv Bhardwaj vs Magniquick - Navon John Lukose": {
+      "wins": 3,
+      "losses": 3,
+      "draws": 20,
+      "net_payoff": 39
+    },
+    "Magniquick - Navon John Lukose vs Camphor - Apoorv Bhardwaj": {
+      "wins": 3,
+      "losses": 3,
+      "draws": 20,
+      "net_payoff": 39
+    },
+    "1234 - Mitul Agrawal vs Bot_Aggressor": {
+      "wins": 0,
+      "losses": 1,
+      "draws": 21,
+      "net_payoff": 21
+    },
+    "Bot_Aggressor vs 1234 - Mitul Agrawal": {
+      "wins": 1,
+      "losses": 0,
+      "draws": 21,
+      "net_payoff": 26
+    },
+    "lawkdin - Sarthak Kaushik vs raptor_updated - Shreshth Kabra": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 20,
+      "net_payoff": 56
+    },
+    "raptor_updated - Shreshth Kabra vs lawkdin - Sarthak Kaushik": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 20,
+      "net_payoff": 56
+    },
+    "Bot_Pavlov vs raptor_updated - Shreshth Kabra": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 20,
+      "net_payoff": 46
+    },
+    "raptor_updated - Shreshth Kabra vs Bot_Pavlov": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 20,
+      "net_payoff": 46
+    },
+    "Bot_Opportunist vs Magniquick - Navon John Lukose": {
+      "wins": 1,
+      "losses": 2,
+      "draws": 19,
+      "net_payoff": 46
+    },
+    "Magniquick - Navon John Lukose vs Bot_Opportunist": {
+      "wins": 2,
+      "losses": 1,
+      "draws": 19,
+      "net_payoff": 51
+    },
+    "ACN - Armaan Chris Noronha (Chris-Cross) vs Bot_SuspiciousTFT": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 13,
+      "net_payoff": 35
+    },
+    "Bot_SuspiciousTFT vs ACN - Armaan Chris Noronha (Chris-Cross)": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 13,
+      "net_payoff": 35
+    },
+    "Bot_Cooperator vs TBD - Ishan Singh": {
+      "wins": 0,
+      "losses": 3,
+      "draws": 17,
+      "net_payoff": 51
+    },
+    "TBD - Ishan Singh vs Bot_Cooperator": {
+      "wins": 3,
+      "losses": 0,
+      "draws": 17,
+      "net_payoff": 66
+    },
+    "Krishna Nohwal - Krishna Nohwal vs lawkdin - Sarthak Kaushik": {
+      "wins": 2,
+      "losses": 0,
+      "draws": 24,
+      "net_payoff": 76
+    },
+    "lawkdin - Sarthak Kaushik vs Krishna Nohwal - Krishna Nohwal": {
+      "wins": 0,
+      "losses": 2,
+      "draws": 24,
+      "net_payoff": 66
+    },
+    "K_Saketh_V4 - K Saketh vs ira - ira": {
+      "wins": 3,
+      "losses": 4,
+      "draws": 18,
+      "net_payoff": 45
+    },
+    "ira - ira vs K_Saketh_V4 - K Saketh": {
+      "wins": 4,
+      "losses": 3,
+      "draws": 18,
+      "net_payoff": 50
+    },
+    "Bot_GenerousTFT vs meowls - Isha": {
+      "wins": 2,
+      "losses": 6,
+      "draws": 15,
+      "net_payoff": 37
+    },
+    "meowls - Isha vs Bot_GenerousTFT": {
+      "wins": 6,
+      "losses": 2,
+      "draws": 15,
+      "net_payoff": 57
+    },
+    "Camphor - Apoorv Bhardwaj vs ICPP - Atharv upadhyaya": {
+      "wins": 4,
+      "losses": 1,
+      "draws": 22,
+      "net_payoff": 74
+    },
+    "ICPP - Atharv upadhyaya vs Camphor - Apoorv Bhardwaj": {
+      "wins": 1,
+      "losses": 4,
+      "draws": 22,
+      "net_payoff": 59
+    },
+    "1234 - Mitul Agrawal vs Hello - Arnav Tripathi": {
+      "wins": 3,
+      "losses": 0,
+      "draws": 20,
+      "net_payoff": 73
+    },
+    "Hello - Arnav Tripathi vs 1234 - Mitul Agrawal": {
+      "wins": 0,
+      "losses": 3,
+      "draws": 20,
+      "net_payoff": 58
+    },
+    "Bot_TitForTwoTats vs syntax - Aman": {
+      "wins": 4,
+      "losses": 2,
+      "draws": 12,
+      "net_payoff": 52
+    },
+    "syntax - Aman vs Bot_TitForTwoTats": {
+      "wins": 2,
+      "losses": 4,
+      "draws": 12,
+      "net_payoff": 42
+    },
+    "Bot_GrimTrigger vs TitaniumReborn - Prayatshu Misra": {
+      "wins": 2,
+      "losses": 0,
+      "draws": 18,
+      "net_payoff": 28
+    },
+    "TitaniumReborn - Prayatshu Misra vs Bot_GrimTrigger": {
+      "wins": 0,
+      "losses": 2,
+      "draws": 18,
+      "net_payoff": 18
+    },
+    "Bot_Aggressor vs Captain AniRoXX - Animesh Kumar": {
+      "wins": 16,
+      "losses": 0,
+      "draws": 0,
+      "net_payoff": 80
+    },
+    "Captain AniRoXX - Animesh Kumar vs Bot_Aggressor": {
+      "wins": 0,
+      "losses": 16,
+      "draws": 0,
+      "net_payoff": 0
+    },
+    "Blaze - Shlok Verma vs Bot_Random": {
+      "wins": 1,
+      "losses": 16,
+      "draws": 14,
+      "net_payoff": 45
+    },
+    "Bot_Random vs Blaze - Shlok Verma": {
+      "wins": 16,
+      "losses": 1,
+      "draws": 14,
+      "net_payoff": 120
+    },
+    "ACN - Armaan Chris Noronha (Chris-Cross) vs Hello - Arnav Tripathi": {
+      "wins": 2,
+      "losses": 0,
+      "draws": 21,
+      "net_payoff": 69
+    },
+    "Hello - Arnav Tripathi vs ACN - Armaan Chris Noronha (Chris-Cross)": {
+      "wins": 0,
+      "losses": 2,
+      "draws": 21,
+      "net_payoff": 59
+    },
+    "Apex- Shaurya vs Bot_Cooperator": {
+      "wins": 9,
+      "losses": 0,
+      "draws": 14,
+      "net_payoff": 87
+    },
+    "Bot_Cooperator vs Apex- Shaurya": {
+      "wins": 0,
+      "losses": 9,
+      "draws": 14,
+      "net_payoff": 42
+    },
+    "Blaze - Shlok Verma vs raptor_updated - Shreshth Kabra": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 18,
+      "net_payoff": 46
+    },
+    "raptor_updated - Shreshth Kabra vs Blaze - Shlok Verma": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 18,
+      "net_payoff": 46
+    },
+    "1234 - Mitul Agrawal vs K_Saketh_V4 - K Saketh": {
+      "wins": 7,
+      "losses": 1,
+      "draws": 16,
+      "net_payoff": 77
+    },
+    "K_Saketh_V4 - K Saketh vs 1234 - Mitul Agrawal": {
+      "wins": 1,
+      "losses": 7,
+      "draws": 16,
+      "net_payoff": 47
+    },
+    "Bot_GenerousTFT vs Bot_Pavlov": {
+      "wins": 1,
+      "losses": 3,
+      "draws": 12,
+      "net_payoff": 35
+    },
+    "Bot_Pavlov vs Bot_GenerousTFT": {
+      "wins": 3,
+      "losses": 1,
+      "draws": 12,
+      "net_payoff": 45
+    },
+    "TitaniumReborn - Prayatshu Misra vs ira - ira": {
+      "wins": 2,
+      "losses": 1,
+      "draws": 17,
+      "net_payoff": 27
+    },
+    "ira - ira vs TitaniumReborn - Prayatshu Misra": {
+      "wins": 1,
+      "losses": 2,
+      "draws": 17,
+      "net_payoff": 22
+    },
+    "Bot_Aggressor vs Bot_TitForTwoTats": {
+      "wins": 5,
+      "losses": 0,
+      "draws": 18,
+      "net_payoff": 43
+    },
+    "Bot_TitForTwoTats vs Bot_Aggressor": {
+      "wins": 0,
+      "losses": 5,
+      "draws": 18,
+      "net_payoff": 18
+    },
+    "Bot_GrimTrigger vs Bot_Random": {
+      "wins": 11,
+      "losses": 0,
+      "draws": 13,
+      "net_payoff": 68
+    },
+    "Bot_Random vs Bot_GrimTrigger": {
+      "wins": 0,
+      "losses": 11,
+      "draws": 13,
+      "net_payoff": 13
+    },
+    "Bot_SuspiciousTFT vs lawkdin - Sarthak Kaushik": {
+      "wins": 1,
+      "losses": 0,
+      "draws": 26,
+      "net_payoff": 63
+    },
+    "lawkdin - Sarthak Kaushik vs Bot_SuspiciousTFT": {
+      "wins": 0,
+      "losses": 1,
+      "draws": 26,
+      "net_payoff": 58
+    },
+    "K_Saketh_V4 - K Saketh vs meowls - Isha": {
+      "wins": 2,
+      "losses": 1,
+      "draws": 20,
+      "net_payoff": 32
+    },
+    "meowls - Isha vs K_Saketh_V4 - K Saketh": {
+      "wins": 1,
+      "losses": 2,
+      "draws": 20,
+      "net_payoff": 27
+    },
+    "Apex- Shaurya vs syntax - Aman": {
+      "wins": 2,
+      "losses": 1,
+      "draws": 16,
+      "net_payoff": 52
+    },
+    "syntax - Aman vs Apex- Shaurya": {
+      "wins": 1,
+      "losses": 2,
+      "draws": 16,
+      "net_payoff": 47
+    },
+    "Bot_TitForTwoTats vs Hello - Arnav Tripathi": {
+      "wins": 0,
+      "losses": 7,
+      "draws": 17,
+      "net_payoff": 47
+    },
+    "Hello - Arnav Tripathi vs Bot_TitForTwoTats": {
+      "wins": 7,
+      "losses": 0,
+      "draws": 17,
+      "net_payoff": 82
+    },
+    "Blaze - Shlok Verma vs Bot_Opportunist": {
+      "wins": 0,
+      "losses": 10,
+      "draws": 11,
+      "net_payoff": 25
+    },
+    "Bot_Opportunist vs Blaze - Shlok Verma": {
+      "wins": 10,
+      "losses": 0,
+      "draws": 11,
+      "net_payoff": 75
+    },
+    "Bot_Random vs ICPP - Atharv upadhyaya": {
+      "wins": 5,
+      "losses": 6,
+      "draws": 7,
+      "net_payoff": 38
+    },
+    "ICPP - Atharv upadhyaya vs Bot_Random": {
+      "wins": 6,
+      "losses": 5,
+      "draws": 7,
+      "net_payoff": 43
+    },
+    "Bot_Aggressor vs TBD - Ishan Singh": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 26,
+      "net_payoff": 26
+    },
+    "TBD - Ishan Singh vs Bot_Aggressor": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 26,
+      "net_payoff": 26
+    },
+    "ACN - Armaan Chris Noronha (Chris-Cross) vs Bot_Pavlov": {
+      "wins": 1,
+      "losses": 1,
+      "draws": 20,
+      "net_payoff": 61
+    },
+    "Bot_Pavlov vs ACN - Armaan Chris Noronha (Chris-Cross)": {
+      "wins": 1,
+      "losses": 1,
+      "draws": 20,
+      "net_payoff": 61
+    },
+    "Magniquick - Navon John Lukose vs ira - ira": {
+      "wins": 2,
+      "losses": 3,
+      "draws": 15,
+      "net_payoff": 55
+    },
+    "ira - ira vs Magniquick - Navon John Lukose": {
+      "wins": 3,
+      "losses": 2,
+      "draws": 15,
+      "net_payoff": 60
+    },
+    "1234 - Mitul Agrawal vs raptor_updated - Shreshth Kabra": {
+      "wins": 0,
+      "losses": 3,
+      "draws": 16,
+      "net_payoff": 40
+    },
+    "raptor_updated - Shreshth Kabra vs 1234 - Mitul Agrawal": {
+      "wins": 3,
+      "losses": 0,
+      "draws": 16,
+      "net_payoff": 55
+    },
+    "Bot_SuspiciousTFT vs Camphor - Apoorv Bhardwaj": {
+      "wins": 5,
+      "losses": 0,
+      "draws": 14,
+      "net_payoff": 39
+    },
+    "Camphor - Apoorv Bhardwaj vs Bot_SuspiciousTFT": {
+      "wins": 0,
+      "losses": 5,
+      "draws": 14,
+      "net_payoff": 14
+    },
+    "Bot_TitForTat vs Captain AniRoXX - Animesh Kumar": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 29,
+      "net_payoff": 87
+    },
+    "Captain AniRoXX - Animesh Kumar vs Bot_TitForTat": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 29,
+      "net_payoff": 87
+    },
+    "Bot_GenerousTFT vs Krishna Nohwal - Krishna Nohwal": {
+      "wins": 3,
+      "losses": 2,
+      "draws": 17,
+      "net_payoff": 62
+    },
+    "Krishna Nohwal - Krishna Nohwal vs Bot_GenerousTFT": {
+      "wins": 2,
+      "losses": 3,
+      "draws": 17,
+      "net_payoff": 57
+    },
+    "1234 - Mitul Agrawal vs Bot_TitForTwoTats": {
+      "wins": 1,
+      "losses": 4,
+      "draws": 13,
+      "net_payoff": 42
+    },
+    "Bot_TitForTwoTats vs 1234 - Mitul Agrawal": {
+      "wins": 4,
+      "losses": 1,
+      "draws": 13,
+      "net_payoff": 57
+    },
+    "Apex- Shaurya vs Blaze - Shlok Verma": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 25,
+      "net_payoff": 65
+    },
+    "Blaze - Shlok Verma vs Apex- Shaurya": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 25,
+      "net_payoff": 65
+    },
+    "Bot_Cooperator vs Bot_TitForTat": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 21,
+      "net_payoff": 63
+    },
+    "Bot_TitForTat vs Bot_Cooperator": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 21,
+      "net_payoff": 63
+    },
+    "Bot_Random vs syntax - Aman": {
+      "wins": 2,
+      "losses": 9,
+      "draws": 5,
+      "net_payoff": 21
+    },
+    "syntax - Aman vs Bot_Random": {
+      "wins": 9,
+      "losses": 2,
+      "draws": 5,
+      "net_payoff": 56
+    },
+    "Hello - Arnav Tripathi vs lawkdin - Sarthak Kaushik": {
+      "wins": 0,
+      "losses": 6,
+      "draws": 24,
+      "net_payoff": 62
+    },
+    "lawkdin - Sarthak Kaushik vs Hello - Arnav Tripathi": {
+      "wins": 6,
+      "losses": 0,
+      "draws": 24,
+      "net_payoff": 92
+    },
+    "Camphor - Apoorv Bhardwaj vs meowls - Isha": {
+      "wins": 0,
+      "losses": 2,
+      "draws": 13,
+      "net_payoff": 13
+    },
+    "meowls - Isha vs Camphor - Apoorv Bhardwaj": {
+      "wins": 2,
+      "losses": 0,
+      "draws": 13,
+      "net_payoff": 23
+    },
+    "K_Saketh_V4 - K Saketh vs TitaniumReborn - Prayatshu Misra": {
+      "wins": 0,
+      "losses": 1,
+      "draws": 21,
+      "net_payoff": 21
+    },
+    "TitaniumReborn - Prayatshu Misra vs K_Saketh_V4 - K Saketh": {
+      "wins": 1,
+      "losses": 0,
+      "draws": 21,
+      "net_payoff": 26
+    },
+    "ICPP - Atharv upadhyaya vs ira - ira": {
+      "wins": 2,
+      "losses": 1,
+      "draws": 22,
+      "net_payoff": 68
+    },
+    "ira - ira vs ICPP - Atharv upadhyaya": {
+      "wins": 1,
+      "losses": 2,
+      "draws": 22,
+      "net_payoff": 63
+    },
+    "Bot_Aggressor vs raptor_updated - Shreshth Kabra": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 25,
+      "net_payoff": 25
+    },
+    "raptor_updated - Shreshth Kabra vs Bot_Aggressor": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 25,
+      "net_payoff": 25
+    },
+    "Bot_GrimTrigger vs Bot_SuspiciousTFT": {
+      "wins": 1,
+      "losses": 1,
+      "draws": 18,
+      "net_payoff": 23
+    },
+    "Bot_SuspiciousTFT vs Bot_GrimTrigger": {
+      "wins": 1,
+      "losses": 1,
+      "draws": 18,
+      "net_payoff": 23
+    },
+    "Captain AniRoXX - Animesh Kumar vs TBD - Ishan Singh": {
+      "wins": 0,
+      "losses": 6,
+      "draws": 14,
+      "net_payoff": 42
+    },
+    "TBD - Ishan Singh vs Captain AniRoXX - Animesh Kumar": {
+      "wins": 6,
+      "losses": 0,
+      "draws": 14,
+      "net_payoff": 72
+    },
+    "ICPP - Atharv upadhyaya vs Magniquick - Navon John Lukose": {
+      "wins": 0,
+      "losses": 3,
+      "draws": 22,
+      "net_payoff": 60
+    },
+    "Magniquick - Navon John Lukose vs ICPP - Atharv upadhyaya": {
+      "wins": 3,
+      "losses": 0,
+      "draws": 22,
+      "net_payoff": 75
+    },
+    "Apex- Shaurya vs Hello - Arnav Tripathi": {
+      "wins": 3,
+      "losses": 7,
+      "draws": 12,
+      "net_payoff": 45
+    },
+    "Hello - Arnav Tripathi vs Apex- Shaurya": {
+      "wins": 7,
+      "losses": 3,
+      "draws": 12,
+      "net_payoff": 65
+    },
+    "Camphor - Apoorv Bhardwaj vs TitaniumReborn - Prayatshu Misra": {
+      "wins": 0,
+      "losses": 1,
+      "draws": 19,
+      "net_payoff": 19
+    },
+    "TitaniumReborn - Prayatshu Misra vs Camphor - Apoorv Bhardwaj": {
+      "wins": 1,
+      "losses": 0,
+      "draws": 19,
+      "net_payoff": 24
+    },
+    "Bot_Opportunist vs syntax - Aman": {
+      "wins": 2,
+      "losses": 1,
+      "draws": 9,
+      "net_payoff": 29
+    },
+    "syntax - Aman vs Bot_Opportunist": {
+      "wins": 1,
+      "losses": 2,
+      "draws": 9,
+      "net_payoff": 24
+    },
+    "Bot_GenerousTFT vs Bot_Random": {
+      "wins": 10,
+      "losses": 4,
+      "draws": 9,
+      "net_payoff": 71
+    },
+    "Bot_Random vs Bot_GenerousTFT": {
+      "wins": 4,
+      "losses": 10,
+      "draws": 9,
+      "net_payoff": 41
+    },
+    "1234 - Mitul Agrawal vs Bot_SuspiciousTFT": {
+      "wins": 3,
+      "losses": 2,
+      "draws": 14,
+      "net_payoff": 53
+    },
+    "Bot_SuspiciousTFT vs 1234 - Mitul Agrawal": {
+      "wins": 2,
+      "losses": 3,
+      "draws": 14,
+      "net_payoff": 48
+    },
+    "Bot_TitForTat vs K_Saketh_V4 - K Saketh": {
+      "wins": 7,
+      "losses": 1,
+      "draws": 9,
+      "net_payoff": 48
+    },
+    "K_Saketh_V4 - K Saketh vs Bot_TitForTat": {
+      "wins": 1,
+      "losses": 7,
+      "draws": 9,
+      "net_payoff": 18
+    },
+    "ACN - Armaan Chris Noronha (Chris-Cross) vs ira - ira": {
+      "wins": 2,
+      "losses": 2,
+      "draws": 14,
+      "net_payoff": 46
+    },
+    "ira - ira vs ACN - Armaan Chris Noronha (Chris-Cross)": {
+      "wins": 2,
+      "losses": 2,
+      "draws": 14,
+      "net_payoff": 46
+    },
+    "Blaze - Shlok Verma vs lawkdin - Sarthak Kaushik": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 16,
+      "net_payoff": 40
+    },
+    "lawkdin - Sarthak Kaushik vs Blaze - Shlok Verma": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 16,
+      "net_payoff": 40
+    },
+    "Bot_Pavlov vs Krishna Nohwal - Krishna Nohwal": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 27,
+      "net_payoff": 71
+    },
+    "Krishna Nohwal - Krishna Nohwal vs Bot_Pavlov": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 27,
+      "net_payoff": 71
+    },
+    "Bot_GrimTrigger vs Bot_TitForTwoTats": {
+      "wins": 8,
+      "losses": 2,
+      "draws": 7,
+      "net_payoff": 51
+    },
+    "Bot_TitForTwoTats vs Bot_GrimTrigger": {
+      "wins": 2,
+      "losses": 8,
+      "draws": 7,
+      "net_payoff": 21
+    },
+    "Captain AniRoXX - Animesh Kumar vs raptor_updated - Shreshth Kabra": {
+      "wins": 0,
+      "losses": 5,
+      "draws": 18,
+      "net_payoff": 54
+    },
+    "raptor_updated - Shreshth Kabra vs Captain AniRoXX - Animesh Kumar": {
+      "wins": 5,
+      "losses": 0,
+      "draws": 18,
+      "net_payoff": 79
+    },
+    "TBD - Ishan Singh vs raptor_updated - Shreshth Kabra": {
+      "wins": 0,
+      "losses": 3,
+      "draws": 22,
+      "net_payoff": 62
+    },
+    "raptor_updated - Shreshth Kabra vs TBD - Ishan Singh": {
+      "wins": 3,
+      "losses": 0,
+      "draws": 22,
+      "net_payoff": 77
+    },
+    "Bot_Opportunist vs Bot_TitForTat": {
+      "wins": 2,
+      "losses": 6,
+      "draws": 17,
+      "net_payoff": 45
+    },
+    "Bot_TitForTat vs Bot_Opportunist": {
+      "wins": 6,
+      "losses": 2,
+      "draws": 17,
+      "net_payoff": 65
+    },
+    "Bot_SuspiciousTFT vs Bot_TitForTwoTats": {
+      "wins": 0,
+      "losses": 4,
+      "draws": 11,
+      "net_payoff": 27
+    },
+    "Bot_TitForTwoTats vs Bot_SuspiciousTFT": {
+      "wins": 4,
+      "losses": 0,
+      "draws": 11,
+      "net_payoff": 47
+    },
+    "Bot_Aggressor vs Magniquick - Navon John Lukose": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 24,
+      "net_payoff": 24
+    },
+    "Magniquick - Navon John Lukose vs Bot_Aggressor": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 24,
+      "net_payoff": 24
+    },
+    "Camphor - Apoorv Bhardwaj vs syntax - Aman": {
+      "wins": 2,
+      "losses": 1,
+      "draws": 9,
+      "net_payoff": 23
+    },
+    "syntax - Aman vs Camphor - Apoorv Bhardwaj": {
+      "wins": 1,
+      "losses": 2,
+      "draws": 9,
+      "net_payoff": 18
+    },
+    "ICPP - Atharv upadhyaya vs Krishna Nohwal - Krishna Nohwal": {
+      "wins": 0,
+      "losses": 2,
+      "draws": 14,
+      "net_payoff": 40
+    },
+    "Krishna Nohwal - Krishna Nohwal vs ICPP - Atharv upadhyaya": {
+      "wins": 2,
+      "losses": 0,
+      "draws": 14,
+      "net_payoff": 50
+    },
+    "ACN - Armaan Chris Noronha (Chris-Cross) vs Captain AniRoXX - Animesh Kumar": {
+      "wins": 7,
+      "losses": 0,
+      "draws": 24,
+      "net_payoff": 107
+    },
+    "Captain AniRoXX - Animesh Kumar vs ACN - Armaan Chris Noronha (Chris-Cross)": {
+      "wins": 0,
+      "losses": 7,
+      "draws": 24,
+      "net_payoff": 72
+    },
+    "Bot_Random vs ira - ira": {
+      "wins": 2,
+      "losses": 5,
+      "draws": 16,
+      "net_payoff": 36
+    },
+    "ira - ira vs Bot_Random": {
+      "wins": 5,
+      "losses": 2,
+      "draws": 16,
+      "net_payoff": 51
+    },
+    "Bot_Pavlov vs meowls - Isha": {
+      "wins": 4,
+      "losses": 0,
+      "draws": 5,
+      "net_payoff": 29
+    },
+    "meowls - Isha vs Bot_Pavlov": {
+      "wins": 0,
+      "losses": 4,
+      "draws": 5,
+      "net_payoff": 9
+    },
+    "ACN - Armaan Chris Noronha (Chris-Cross) vs Bot_TitForTwoTats": {
+      "wins": 3,
+      "losses": 4,
+      "draws": 20,
+      "net_payoff": 69
+    },
+    "Bot_TitForTwoTats vs ACN - Armaan Chris Noronha (Chris-Cross)": {
+      "wins": 4,
+      "losses": 3,
+      "draws": 20,
+      "net_payoff": 74
+    },
+    "Bot_GenerousTFT vs syntax - Aman": {
+      "wins": 1,
+      "losses": 7,
+      "draws": 14,
+      "net_payoff": 33
+    },
+    "syntax - Aman vs Bot_GenerousTFT": {
+      "wins": 7,
+      "losses": 1,
+      "draws": 14,
+      "net_payoff": 63
+    },
+    "Captain AniRoXX - Animesh Kumar vs K_Saketh_V4 - K Saketh": {
+      "wins": 0,
+      "losses": 14,
+      "draws": 2,
+      "net_payoff": 6
+    },
+    "K_Saketh_V4 - K Saketh vs Captain AniRoXX - Animesh Kumar": {
+      "wins": 14,
+      "losses": 0,
+      "draws": 2,
+      "net_payoff": 76
+    },
+    "Bot_GrimTrigger vs ira - ira": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 11,
+      "net_payoff": 13
+    },
+    "ira - ira vs Bot_GrimTrigger": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 11,
+      "net_payoff": 13
+    },
+    "1234 - Mitul Agrawal vs Bot_TitForTat": {
+      "wins": 2,
+      "losses": 1,
+      "draws": 9,
+      "net_payoff": 37
+    },
+    "Bot_TitForTat vs 1234 - Mitul Agrawal": {
+      "wins": 1,
+      "losses": 2,
+      "draws": 9,
+      "net_payoff": 32
+    },
+    "Blaze - Shlok Verma vs meowls - Isha": {
+      "wins": 0,
+      "losses": 7,
+      "draws": 16,
+      "net_payoff": 44
+    },
+    "meowls - Isha vs Blaze - Shlok Verma": {
+      "wins": 7,
+      "losses": 0,
+      "draws": 16,
+      "net_payoff": 79
+    },
+    "Bot_Aggressor vs Krishna Nohwal - Krishna Nohwal": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 18,
+      "net_payoff": 18
+    },
+    "Krishna Nohwal - Krishna Nohwal vs Bot_Aggressor": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 18,
+      "net_payoff": 18
+    },
+    "Bot_Pavlov vs Camphor - Apoorv Bhardwaj": {
+      "wins": 3,
+      "losses": 2,
+      "draws": 12,
+      "net_payoff": 29
+    },
+    "Camphor - Apoorv Bhardwaj vs Bot_Pavlov": {
+      "wins": 2,
+      "losses": 3,
+      "draws": 12,
+      "net_payoff": 24
+    },
+    "Magniquick - Navon John Lukose vs TitaniumReborn - Prayatshu Misra": {
+      "wins": 2,
+      "losses": 4,
+      "draws": 14,
+      "net_payoff": 28
+    },
+    "TitaniumReborn - Prayatshu Misra vs Magniquick - Navon John Lukose": {
+      "wins": 4,
+      "losses": 2,
+      "draws": 14,
+      "net_payoff": 38
+    },
+    "Bot_Random vs Bot_SuspiciousTFT": {
+      "wins": 4,
+      "losses": 8,
+      "draws": 10,
+      "net_payoff": 42
+    },
+    "Bot_SuspiciousTFT vs Bot_Random": {
+      "wins": 8,
+      "losses": 4,
+      "draws": 10,
+      "net_payoff": 62
+    },
+    "ICPP - Atharv upadhyaya vs raptor_updated - Shreshth Kabra": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 20,
+      "net_payoff": 52
+    },
+    "raptor_updated - Shreshth Kabra vs ICPP - Atharv upadhyaya": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 20,
+      "net_payoff": 52
+    },
+    "TBD - Ishan Singh vs lawkdin - Sarthak Kaushik": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 18,
+      "net_payoff": 54
+    },
+    "lawkdin - Sarthak Kaushik vs TBD - Ishan Singh": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 18,
+      "net_payoff": 54
+    },
+    "Bot_Opportunist vs Hello - Arnav Tripathi": {
+      "wins": 2,
+      "losses": 1,
+      "draws": 11,
+      "net_payoff": 35
+    },
+    "Hello - Arnav Tripathi vs Bot_Opportunist": {
+      "wins": 1,
+      "losses": 2,
+      "draws": 11,
+      "net_payoff": 30
+    },
+    "Bot_TitForTat vs raptor_updated - Shreshth Kabra": {
+      "wins": 0,
+      "losses": 2,
+      "draws": 16,
+      "net_payoff": 42
+    },
+    "raptor_updated - Shreshth Kabra vs Bot_TitForTat": {
+      "wins": 2,
+      "losses": 0,
+      "draws": 16,
+      "net_payoff": 52
+    },
+    "1234 - Mitul Agrawal vs Bot_GrimTrigger": {
+      "wins": 5,
+      "losses": 3,
+      "draws": 14,
+      "net_payoff": 41
+    },
+    "Bot_GrimTrigger vs 1234 - Mitul Agrawal": {
+      "wins": 3,
+      "losses": 5,
+      "draws": 14,
+      "net_payoff": 31
+    },
+    "Apex- Shaurya vs Bot_Opportunist": {
+      "wins": 8,
+      "losses": 2,
+      "draws": 9,
+      "net_payoff": 61
+    },
+    "Bot_Opportunist vs Apex- Shaurya": {
+      "wins": 2,
+      "losses": 8,
+      "draws": 9,
+      "net_payoff": 31
+    },
+    "Blaze - Shlok Verma vs Bot_Pavlov": {
+      "wins": 1,
+      "losses": 0,
+      "draws": 21,
+      "net_payoff": 56
+    },
+    "Bot_Pavlov vs Blaze - Shlok Verma": {
+      "wins": 0,
+      "losses": 1,
+      "draws": 21,
+      "net_payoff": 51
+    },
+    "Bot_TitForTwoTats vs Magniquick - Navon John Lukose": {
+      "wins": 3,
+      "losses": 4,
+      "draws": 12,
+      "net_payoff": 39
+    },
+    "Magniquick - Navon John Lukose vs Bot_TitForTwoTats": {
+      "wins": 4,
+      "losses": 3,
+      "draws": 12,
+      "net_payoff": 44
+    },
+    "TBD - Ishan Singh vs syntax - Aman": {
+      "wins": 4,
+      "losses": 5,
+      "draws": 14,
+      "net_payoff": 54
+    },
+    "syntax - Aman vs TBD - Ishan Singh": {
+      "wins": 5,
+      "losses": 4,
+      "draws": 14,
+      "net_payoff": 59
+    },
+    "Camphor - Apoorv Bhardwaj vs ira - ira": {
+      "wins": 4,
+      "losses": 0,
+      "draws": 19,
+      "net_payoff": 39
+    },
+    "ira - ira vs Camphor - Apoorv Bhardwaj": {
+      "wins": 0,
+      "losses": 4,
+      "draws": 19,
+      "net_payoff": 19
+    },
+    "Bot_Cooperator vs TitaniumReborn - Prayatshu Misra": {
+      "wins": 0,
+      "losses": 9,
+      "draws": 15,
+      "net_payoff": 45
+    },
+    "TitaniumReborn - Prayatshu Misra vs Bot_Cooperator": {
+      "wins": 9,
+      "losses": 0,
+      "draws": 15,
+      "net_payoff": 90
+    },
+    "Captain AniRoXX - Animesh Kumar vs Hello - Arnav Tripathi": {
+      "wins": 0,
+      "losses": 5,
+      "draws": 18,
+      "net_payoff": 54
+    },
+    "Hello - Arnav Tripathi vs Captain AniRoXX - Animesh Kumar": {
+      "wins": 5,
+      "losses": 0,
+      "draws": 18,
+      "net_payoff": 79
+    },
+    "ICPP - Atharv upadhyaya vs lawkdin - Sarthak Kaushik": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 16,
+      "net_payoff": 44
+    },
+    "lawkdin - Sarthak Kaushik vs ICPP - Atharv upadhyaya": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 16,
+      "net_payoff": 44
+    },
+    "Bot_GrimTrigger vs Bot_Opportunist": {
+      "wins": 5,
+      "losses": 3,
+      "draws": 14,
+      "net_payoff": 39
+    },
+    "Bot_Opportunist vs Bot_GrimTrigger": {
+      "wins": 3,
+      "losses": 5,
+      "draws": 14,
+      "net_payoff": 29
+    },
+    "Apex- Shaurya vs meowls - Isha": {
+      "wins": 12,
+      "losses": 0,
+      "draws": 7,
+      "net_payoff": 71
+    },
+    "meowls - Isha vs Apex- Shaurya": {
+      "wins": 0,
+      "losses": 12,
+      "draws": 7,
+      "net_payoff": 11
+    },
+    "Bot_Random vs lawkdin - Sarthak Kaushik": {
+      "wins": 7,
+      "losses": 2,
+      "draws": 9,
+      "net_payoff": 58
+    },
+    "lawkdin - Sarthak Kaushik vs Bot_Random": {
+      "wins": 2,
+      "losses": 7,
+      "draws": 9,
+      "net_payoff": 33
+    },
+    "ACN - Armaan Chris Noronha (Chris-Cross) vs Bot_TitForTat": {
+      "wins": 1,
+      "losses": 1,
+      "draws": 18,
+      "net_payoff": 53
+    },
+    "Bot_TitForTat vs ACN - Armaan Chris Noronha (Chris-Cross)": {
+      "wins": 1,
+      "losses": 1,
+      "draws": 18,
+      "net_payoff": 53
+    },
+    "Camphor - Apoorv Bhardwaj vs raptor_updated - Shreshth Kabra": {
+      "wins": 3,
+      "losses": 2,
+      "draws": 18,
+      "net_payoff": 67
+    },
+    "raptor_updated - Shreshth Kabra vs Camphor - Apoorv Bhardwaj": {
+      "wins": 2,
+      "losses": 3,
+      "draws": 18,
+      "net_payoff": 62
+    },
+    "Blaze - Shlok Verma vs Bot_SuspiciousTFT": {
+      "wins": 1,
+      "losses": 0,
+      "draws": 23,
+      "net_payoff": 62
+    },
+    "Bot_SuspiciousTFT vs Blaze - Shlok Verma": {
+      "wins": 0,
+      "losses": 1,
+      "draws": 23,
+      "net_payoff": 57
+    },
+    "Krishna Nohwal - Krishna Nohwal vs ira - ira": {
+      "wins": 1,
+      "losses": 1,
+      "draws": 15,
+      "net_payoff": 34
+    },
+    "ira - ira vs Krishna Nohwal - Krishna Nohwal": {
+      "wins": 1,
+      "losses": 1,
+      "draws": 15,
+      "net_payoff": 34
+    },
+    "ICPP - Atharv upadhyaya vs syntax - Aman": {
+      "wins": 1,
+      "losses": 0,
+      "draws": 22,
+      "net_payoff": 67
+    },
+    "syntax - Aman vs ICPP - Atharv upadhyaya": {
+      "wins": 0,
+      "losses": 1,
+      "draws": 22,
+      "net_payoff": 62
+    },
+    "Bot_Cooperator vs K_Saketh_V4 - K Saketh": {
+      "wins": 0,
+      "losses": 7,
+      "draws": 4,
+      "net_payoff": 12
+    },
+    "K_Saketh_V4 - K Saketh vs Bot_Cooperator": {
+      "wins": 7,
+      "losses": 0,
+      "draws": 4,
+      "net_payoff": 47
+    },
+    "Hello - Arnav Tripathi vs Magniquick - Navon John Lukose": {
+      "wins": 7,
+      "losses": 1,
+      "draws": 12,
+      "net_payoff": 65
+    },
+    "Magniquick - Navon John Lukose vs Hello - Arnav Tripathi": {
+      "wins": 1,
+      "losses": 7,
+      "draws": 12,
+      "net_payoff": 35
+    },
+    "TBD - Ishan Singh vs TitaniumReborn - Prayatshu Misra": {
+      "wins": 3,
+      "losses": 0,
+      "draws": 17,
+      "net_payoff": 32
+    },
+    "TitaniumReborn - Prayatshu Misra vs TBD - Ishan Singh": {
+      "wins": 0,
+      "losses": 3,
+      "draws": 17,
+      "net_payoff": 17
+    },
+    "ACN - Armaan Chris Noronha (Chris-Cross) vs Krishna Nohwal - Krishna Nohwal": {
+      "wins": 1,
+      "losses": 1,
+      "draws": 17,
+      "net_payoff": 50
+    },
+    "Krishna Nohwal - Krishna Nohwal vs ACN - Armaan Chris Noronha (Chris-Cross)": {
+      "wins": 1,
+      "losses": 1,
+      "draws": 17,
+      "net_payoff": 50
+    },
+    "Bot_SuspiciousTFT vs ICPP - Atharv upadhyaya": {
+      "wins": 0,
+      "losses": 2,
+      "draws": 21,
+      "net_payoff": 59
+    },
+    "ICPP - Atharv upadhyaya vs Bot_SuspiciousTFT": {
+      "wins": 2,
+      "losses": 0,
+      "draws": 21,
+      "net_payoff": 69
+    },
+    "Bot_Cooperator vs meowls - Isha": {
+      "wins": 0,
+      "losses": 11,
+      "draws": 3,
+      "net_payoff": 9
+    },
+    "meowls - Isha vs Bot_Cooperator": {
+      "wins": 11,
+      "losses": 0,
+      "draws": 3,
+      "net_payoff": 64
+    },
+    "Bot_Opportunist vs Bot_Random": {
+      "wins": 4,
+      "losses": 7,
+      "draws": 13,
+      "net_payoff": 47
+    },
+    "Bot_Random vs Bot_Opportunist": {
+      "wins": 7,
+      "losses": 4,
+      "draws": 13,
+      "net_payoff": 62
+    },
+    "Bot_Pavlov vs lawkdin - Sarthak Kaushik": {
+      "wins": 0,
+      "losses": 2,
+      "draws": 15,
+      "net_payoff": 43
+    },
+    "lawkdin - Sarthak Kaushik vs Bot_Pavlov": {
+      "wins": 2,
+      "losses": 0,
+      "draws": 15,
+      "net_payoff": 53
+    },
+    "Bot_TitForTwoTats vs Camphor - Apoorv Bhardwaj": {
+      "wins": 1,
+      "losses": 5,
+      "draws": 11,
+      "net_payoff": 20
+    },
+    "Camphor - Apoorv Bhardwaj vs Bot_TitForTwoTats": {
+      "wins": 5,
+      "losses": 1,
+      "draws": 11,
+      "net_payoff": 40
+    },
+    "Blaze - Shlok Verma vs Bot_GrimTrigger": {
+      "wins": 0,
+      "losses": 1,
+      "draws": 18,
+      "net_payoff": 52
+    },
+    "Bot_GrimTrigger vs Blaze - Shlok Verma": {
+      "wins": 1,
+      "losses": 0,
+      "draws": 18,
+      "net_payoff": 57
+    },
+    "Bot_GenerousTFT vs Hello - Arnav Tripathi": {
+      "wins": 1,
+      "losses": 5,
+      "draws": 14,
+      "net_payoff": 39
+    },
+    "Hello - Arnav Tripathi vs Bot_GenerousTFT": {
+      "wins": 5,
+      "losses": 1,
+      "draws": 14,
+      "net_payoff": 59
+    },
+    "Apex- Shaurya vs Bot_Aggressor": {
+      "wins": 0,
+      "losses": 3,
+      "draws": 16,
+      "net_payoff": 16
+    },
+    "Bot_Aggressor vs Apex- Shaurya": {
+      "wins": 3,
+      "losses": 0,
+      "draws": 16,
+      "net_payoff": 31
+    },
+    "1234 - Mitul Agrawal vs TBD - Ishan Singh": {
+      "wins": 5,
+      "losses": 2,
+      "draws": 13,
+      "net_payoff": 60
+    },
+    "TBD - Ishan Singh vs 1234 - Mitul Agrawal": {
+      "wins": 2,
+      "losses": 5,
+      "draws": 13,
+      "net_payoff": 45
+    },
+    "Magniquick - Navon John Lukose vs raptor_updated - Shreshth Kabra": {
+      "wins": 1,
+      "losses": 0,
+      "draws": 17,
+      "net_payoff": 50
+    },
+    "raptor_updated - Shreshth Kabra vs Magniquick - Navon John Lukose": {
+      "wins": 0,
+      "losses": 1,
+      "draws": 17,
+      "net_payoff": 45
+    },
+    "Bot_TitForTat vs TitaniumReborn - Prayatshu Misra": {
+      "wins": 2,
+      "losses": 0,
+      "draws": 14,
+      "net_payoff": 24
+    },
+    "TitaniumReborn - Prayatshu Misra vs Bot_TitForTat": {
+      "wins": 0,
+      "losses": 2,
+      "draws": 14,
+      "net_payoff": 14
+    },
+    "Krishna Nohwal - Krishna Nohwal vs raptor_updated - Shreshth Kabra": {
+      "wins": 0,
+      "losses": 1,
+      "draws": 14,
+      "net_payoff": 36
+    },
+    "raptor_updated - Shreshth Kabra vs Krishna Nohwal - Krishna Nohwal": {
+      "wins": 1,
+      "losses": 0,
+      "draws": 14,
+      "net_payoff": 41
+    },
+    "Hello - Arnav Tripathi vs TitaniumReborn - Prayatshu Misra": {
+      "wins": 3,
+      "losses": 1,
+      "draws": 9,
+      "net_payoff": 28
+    },
+    "TitaniumReborn - Prayatshu Misra vs Hello - Arnav Tripathi": {
+      "wins": 1,
+      "losses": 3,
+      "draws": 9,
+      "net_payoff": 18
+    },
+    "Blaze - Shlok Verma vs syntax - Aman": {
+      "wins": 1,
+      "losses": 0,
+      "draws": 17,
+      "net_payoff": 52
+    },
+    "syntax - Aman vs Blaze - Shlok Verma": {
+      "wins": 0,
+      "losses": 1,
+      "draws": 17,
+      "net_payoff": 47
+    },
+    "1234 - Mitul Agrawal vs Bot_Pavlov": {
+      "wins": 1,
+      "losses": 3,
+      "draws": 16,
+      "net_payoff": 47
+    },
+    "Bot_Pavlov vs 1234 - Mitul Agrawal": {
+      "wins": 3,
+      "losses": 1,
+      "draws": 16,
+      "net_payoff": 57
+    },
+    "Bot_GrimTrigger vs TBD - Ishan Singh": {
+      "wins": 0,
+      "losses": 3,
+      "draws": 22,
+      "net_payoff": 22
+    },
+    "TBD - Ishan Singh vs Bot_GrimTrigger": {
+      "wins": 3,
+      "losses": 0,
+      "draws": 22,
+      "net_payoff": 37
+    },
+    "Bot_GenerousTFT vs Captain AniRoXX - Animesh Kumar": {
+      "wins": 5,
+      "losses": 0,
+      "draws": 12,
+      "net_payoff": 61
+    },
+    "Captain AniRoXX - Animesh Kumar vs Bot_GenerousTFT": {
+      "wins": 0,
+      "losses": 5,
+      "draws": 12,
+      "net_payoff": 36
+    },
+    "ICPP - Atharv upadhyaya vs K_Saketh_V4 - K Saketh": {
+      "wins": 0,
+      "losses": 2,
+      "draws": 16,
+      "net_payoff": 42
+    },
+    "K_Saketh_V4 - K Saketh vs ICPP - Atharv upadhyaya": {
+      "wins": 2,
+      "losses": 0,
+      "draws": 16,
+      "net_payoff": 52
+    },
+    "Bot_Cooperator vs ira - ira": {
+      "wins": 0,
+      "losses": 3,
+      "draws": 18,
+      "net_payoff": 54
+    },
+    "ira - ira vs Bot_Cooperator": {
+      "wins": 3,
+      "losses": 0,
+      "draws": 18,
+      "net_payoff": 69
+    },
+    "ACN - Armaan Chris Noronha (Chris-Cross) vs Bot_Opportunist": {
+      "wins": 1,
+      "losses": 4,
+      "draws": 11,
+      "net_payoff": 36
+    },
+    "Bot_Opportunist vs ACN - Armaan Chris Noronha (Chris-Cross)": {
+      "wins": 4,
+      "losses": 1,
+      "draws": 11,
+      "net_payoff": 51
+    },
+    "Bot_SuspiciousTFT vs Bot_TitForTat": {
+      "wins": 1,
+      "losses": 4,
+      "draws": 15,
+      "net_payoff": 44
+    },
+    "Bot_TitForTat vs Bot_SuspiciousTFT": {
+      "wins": 4,
+      "losses": 1,
+      "draws": 15,
+      "net_payoff": 59
+    },
+    "Apex- Shaurya vs Magniquick - Navon John Lukose": {
+      "wins": 3,
+      "losses": 1,
+      "draws": 15,
+      "net_payoff": 54
+    },
+    "Magniquick - Navon John Lukose vs Apex- Shaurya": {
+      "wins": 1,
+      "losses": 3,
+      "draws": 15,
+      "net_payoff": 44
+    },
+    "ACN - Armaan Chris Noronha (Chris-Cross) vs Bot_Cooperator": {
+      "wins": 4,
+      "losses": 0,
+      "draws": 16,
+      "net_payoff": 68
+    },
+    "Bot_Cooperator vs ACN - Armaan Chris Noronha (Chris-Cross)": {
+      "wins": 0,
+      "losses": 4,
+      "draws": 16,
+      "net_payoff": 48
+    },
+    "Bot_Random vs Camphor - Apoorv Bhardwaj": {
+      "wins": 0,
+      "losses": 9,
+      "draws": 4,
+      "net_payoff": 4
+    },
+    "Camphor - Apoorv Bhardwaj vs Bot_Random": {
+      "wins": 9,
+      "losses": 0,
+      "draws": 4,
+      "net_payoff": 49
+    },
+    "Apex- Shaurya vs Captain AniRoXX - Animesh Kumar": {
+      "wins": 3,
+      "losses": 0,
+      "draws": 10,
+      "net_payoff": 45
+    },
+    "Captain AniRoXX - Animesh Kumar vs Apex- Shaurya": {
+      "wins": 0,
+      "losses": 3,
+      "draws": 10,
+      "net_payoff": 30
+    },
+    "meowls - Isha vs raptor_updated - Shreshth Kabra": {
+      "wins": 2,
+      "losses": 2,
+      "draws": 15,
+      "net_payoff": 47
+    },
+    "raptor_updated - Shreshth Kabra vs meowls - Isha": {
+      "wins": 2,
+      "losses": 2,
+      "draws": 15,
+      "net_payoff": 47
+    },
+    "K_Saketh_V4 - K Saketh vs syntax - Aman": {
+      "wins": 0,
+      "losses": 12,
+      "draws": 14,
+      "net_payoff": 28
+    },
+    "syntax - Aman vs K_Saketh_V4 - K Saketh": {
+      "wins": 12,
+      "losses": 0,
+      "draws": 14,
+      "net_payoff": 88
+    },
+    "Bot_TitForTat vs Magniquick - Navon John Lukose": {
+      "wins": 2,
+      "losses": 2,
+      "draws": 16,
+      "net_payoff": 44
+    },
+    "Magniquick - Navon John Lukose vs Bot_TitForTat": {
+      "wins": 2,
+      "losses": 2,
+      "draws": 16,
+      "net_payoff": 44
+    },
+    "Bot_GenerousTFT vs Bot_SuspiciousTFT": {
+      "wins": 3,
+      "losses": 9,
+      "draws": 11,
+      "net_payoff": 40
+    },
+    "Bot_SuspiciousTFT vs Bot_GenerousTFT": {
+      "wins": 9,
+      "losses": 3,
+      "draws": 11,
+      "net_payoff": 70
+    },
+    "Apex- Shaurya vs Bot_Pavlov": {
+      "wins": 0,
+      "losses": 4,
+      "draws": 20,
+      "net_payoff": 52
+    },
+    "Bot_Pavlov vs Apex- Shaurya": {
+      "wins": 4,
+      "losses": 0,
+      "draws": 20,
+      "net_payoff": 72
+    },
+    "Bot_Cooperator vs Magniquick - Navon John Lukose": {
+      "wins": 0,
+      "losses": 6,
+      "draws": 15,
+      "net_payoff": 45
+    },
+    "Magniquick - Navon John Lukose vs Bot_Cooperator": {
+      "wins": 6,
+      "losses": 0,
+      "draws": 15,
+      "net_payoff": 75
+    },
+    "TBD - Ishan Singh vs meowls - Isha": {
+      "wins": 2,
+      "losses": 0,
+      "draws": 15,
+      "net_payoff": 25
+    },
+    "meowls - Isha vs TBD - Ishan Singh": {
+      "wins": 0,
+      "losses": 2,
+      "draws": 15,
+      "net_payoff": 15
+    },
+    "Bot_Random vs Captain AniRoXX - Animesh Kumar": {
+      "wins": 11,
+      "losses": 0,
+      "draws": 9,
+      "net_payoff": 82
+    },
+    "Captain AniRoXX - Animesh Kumar vs Bot_Random": {
+      "wins": 0,
+      "losses": 11,
+      "draws": 9,
+      "net_payoff": 27
+    },
+    "Bot_TitForTat vs syntax - Aman": {
+      "wins": 1,
+      "losses": 8,
+      "draws": 13,
+      "net_payoff": 36
+    },
+    "syntax - Aman vs Bot_TitForTat": {
+      "wins": 8,
+      "losses": 1,
+      "draws": 13,
+      "net_payoff": 71
+    },
+    "Bot_GenerousTFT vs K_Saketh_V4 - K Saketh": {
+      "wins": 5,
+      "losses": 7,
+      "draws": 8,
+      "net_payoff": 41
+    },
+    "K_Saketh_V4 - K Saketh vs Bot_GenerousTFT": {
+      "wins": 7,
+      "losses": 5,
+      "draws": 8,
+      "net_payoff": 51
+    },
+    "Bot_TitForTat vs lawkdin - Sarthak Kaushik": {
+      "wins": 0,
+      "losses": 3,
+      "draws": 18,
+      "net_payoff": 48
+    },
+    "lawkdin - Sarthak Kaushik vs Bot_TitForTat": {
+      "wins": 3,
+      "losses": 0,
+      "draws": 18,
+      "net_payoff": 63
+    },
+    "Bot_Cooperator vs Hello - Arnav Tripathi": {
+      "wins": 0,
+      "losses": 1,
+      "draws": 23,
+      "net_payoff": 69
+    },
+    "Hello - Arnav Tripathi vs Bot_Cooperator": {
+      "wins": 1,
+      "losses": 0,
+      "draws": 23,
+      "net_payoff": 74
+    },
+    "Blaze - Shlok Verma vs TitaniumReborn - Prayatshu Misra": {
+      "wins": 1,
+      "losses": 5,
+      "draws": 11,
+      "net_payoff": 34
+    },
+    "TitaniumReborn - Prayatshu Misra vs Blaze - Shlok Verma": {
+      "wins": 5,
+      "losses": 1,
+      "draws": 11,
+      "net_payoff": 54
+    },
+    "Bot_Pavlov vs syntax - Aman": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 12,
+      "net_payoff": 36
+    },
+    "syntax - Aman vs Bot_Pavlov": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 12,
+      "net_payoff": 36
+    },
+    "Bot_TitForTwoTats vs Captain AniRoXX - Animesh Kumar": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 15,
+      "net_payoff": 45
+    },
+    "Captain AniRoXX - Animesh Kumar vs Bot_TitForTwoTats": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 15,
+      "net_payoff": 45
+    },
+    "K_Saketh_V4 - K Saketh vs TBD - Ishan Singh": {
+      "wins": 2,
+      "losses": 2,
+      "draws": 17,
+      "net_payoff": 37
+    },
+    "TBD - Ishan Singh vs K_Saketh_V4 - K Saketh": {
+      "wins": 2,
+      "losses": 2,
+      "draws": 17,
+      "net_payoff": 37
+    },
+    "Apex- Shaurya vs Bot_SuspiciousTFT": {
+      "wins": 3,
+      "losses": 3,
+      "draws": 16,
+      "net_payoff": 53
+    },
+    "Bot_SuspiciousTFT vs Apex- Shaurya": {
+      "wins": 3,
+      "losses": 3,
+      "draws": 16,
+      "net_payoff": 53
+    },
+    "1234 - Mitul Agrawal vs Bot_Opportunist": {
+      "wins": 3,
+      "losses": 4,
+      "draws": 12,
+      "net_payoff": 47
+    },
+    "Bot_Opportunist vs 1234 - Mitul Agrawal": {
+      "wins": 4,
+      "losses": 3,
+      "draws": 12,
+      "net_payoff": 52
+    },
+    "Bot_TitForTat vs Krishna Nohwal - Krishna Nohwal": {
+      "wins": 1,
+      "losses": 1,
+      "draws": 18,
+      "net_payoff": 49
+    },
+    "Krishna Nohwal - Krishna Nohwal vs Bot_TitForTat": {
+      "wins": 1,
+      "losses": 1,
+      "draws": 18,
+      "net_payoff": 49
+    },
+    "1234 - Mitul Agrawal vs Bot_Cooperator": {
+      "wins": 4,
+      "losses": 0,
+      "draws": 15,
+      "net_payoff": 65
+    },
+    "Bot_Cooperator vs 1234 - Mitul Agrawal": {
+      "wins": 0,
+      "losses": 4,
+      "draws": 15,
+      "net_payoff": 45
+    },
+    "Bot_Pavlov vs K_Saketh_V4 - K Saketh": {
+      "wins": 7,
+      "losses": 1,
+      "draws": 15,
+      "net_payoff": 64
+    },
+    "K_Saketh_V4 - K Saketh vs Bot_Pavlov": {
+      "wins": 1,
+      "losses": 7,
+      "draws": 15,
+      "net_payoff": 34
+    },
+    "Captain AniRoXX - Animesh Kumar vs meowls - Isha": {
+      "wins": 0,
+      "losses": 18,
+      "draws": 5,
+      "net_payoff": 15
+    },
+    "meowls - Isha vs Captain AniRoXX - Animesh Kumar": {
+      "wins": 18,
+      "losses": 0,
+      "draws": 5,
+      "net_payoff": 105
+    },
+    "Bot_GrimTrigger vs lawkdin - Sarthak Kaushik": {
+      "wins": 2,
+      "losses": 1,
+      "draws": 20,
+      "net_payoff": 66
+    },
+    "lawkdin - Sarthak Kaushik vs Bot_GrimTrigger": {
+      "wins": 1,
+      "losses": 2,
+      "draws": 20,
+      "net_payoff": 61
+    },
+    "Bot_Aggressor vs TitaniumReborn - Prayatshu Misra": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 21,
+      "net_payoff": 21
+    },
+    "TitaniumReborn - Prayatshu Misra vs Bot_Aggressor": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 21,
+      "net_payoff": 21
+    },
+    "Hello - Arnav Tripathi vs syntax - Aman": {
+      "wins": 5,
+      "losses": 5,
+      "draws": 14,
+      "net_payoff": 59
+    },
+    "syntax - Aman vs Hello - Arnav Tripathi": {
+      "wins": 5,
+      "losses": 5,
+      "draws": 14,
+      "net_payoff": 59
+    },
+    "Bot_GenerousTFT vs Bot_Opportunist": {
+      "wins": 1,
+      "losses": 3,
+      "draws": 12,
+      "net_payoff": 25
+    },
+    "Bot_Opportunist vs Bot_GenerousTFT": {
+      "wins": 3,
+      "losses": 1,
+      "draws": 12,
+      "net_payoff": 35
+    },
+    "Bot_SuspiciousTFT vs raptor_updated - Shreshth Kabra": {
+      "wins": 0,
+      "losses": 1,
+      "draws": 25,
+      "net_payoff": 69
+    },
+    "raptor_updated - Shreshth Kabra vs Bot_SuspiciousTFT": {
+      "wins": 1,
+      "losses": 0,
+      "draws": 25,
+      "net_payoff": 74
+    },
+    "Magniquick - Navon John Lukose vs TBD - Ishan Singh": {
+      "wins": 2,
+      "losses": 7,
+      "draws": 16,
+      "net_payoff": 44
+    },
+    "TBD - Ishan Singh vs Magniquick - Navon John Lukose": {
+      "wins": 7,
+      "losses": 2,
+      "draws": 16,
+      "net_payoff": 69
+    },
+    "Bot_Random vs Bot_TitForTwoTats": {
+      "wins": 7,
+      "losses": 0,
+      "draws": 11,
+      "net_payoff": 58
+    },
+    "Bot_TitForTwoTats vs Bot_Random": {
+      "wins": 0,
+      "losses": 7,
+      "draws": 11,
+      "net_payoff": 23
+    },
+    "Camphor - Apoorv Bhardwaj vs TBD - Ishan Singh": {
+      "wins": 0,
+      "losses": 1,
+      "draws": 10,
+      "net_payoff": 10
+    },
+    "TBD - Ishan Singh vs Camphor - Apoorv Bhardwaj": {
+      "wins": 1,
+      "losses": 0,
+      "draws": 10,
+      "net_payoff": 15
+    },
+    "Bot_GenerousTFT vs raptor_updated - Shreshth Kabra": {
+      "wins": 7,
+      "losses": 0,
+      "draws": 12,
+      "net_payoff": 69
+    },
+    "raptor_updated - Shreshth Kabra vs Bot_GenerousTFT": {
+      "wins": 0,
+      "losses": 7,
+      "draws": 12,
+      "net_payoff": 34
+    },
+    "meowls - Isha vs syntax - Aman": {
+      "wins": 0,
+      "losses": 8,
+      "draws": 8,
+      "net_payoff": 16
+    },
+    "syntax - Aman vs meowls - Isha": {
+      "wins": 8,
+      "losses": 0,
+      "draws": 8,
+      "net_payoff": 56
+    },
+    "Bot_Random vs TitaniumReborn - Prayatshu Misra": {
+      "wins": 0,
+      "losses": 9,
+      "draws": 9,
+      "net_payoff": 11
+    },
+    "TitaniumReborn - Prayatshu Misra vs Bot_Random": {
+      "wins": 9,
+      "losses": 0,
+      "draws": 9,
+      "net_payoff": 56
+    },
+    "1234 - Mitul Agrawal vs Captain AniRoXX - Animesh Kumar": {
+      "wins": 1,
+      "losses": 0,
+      "draws": 14,
+      "net_payoff": 47
+    },
+    "Captain AniRoXX - Animesh Kumar vs 1234 - Mitul Agrawal": {
+      "wins": 0,
+      "losses": 1,
+      "draws": 14,
+      "net_payoff": 42
+    },
+    "Bot_TitForTwoTats vs K_Saketh_V4 - K Saketh": {
+      "wins": 4,
+      "losses": 9,
+      "draws": 14,
+      "net_payoff": 54
+    },
+    "K_Saketh_V4 - K Saketh vs Bot_TitForTwoTats": {
+      "wins": 9,
+      "losses": 4,
+      "draws": 14,
+      "net_payoff": 79
+    },
+    "Bot_Cooperator vs Bot_GenerousTFT": {
+      "wins": 0,
+      "losses": 4,
+      "draws": 10,
+      "net_payoff": 30
+    },
+    "Bot_GenerousTFT vs Bot_Cooperator": {
+      "wins": 4,
+      "losses": 0,
+      "draws": 10,
+      "net_payoff": 50
+    },
+    "Bot_Pavlov vs Bot_Random": {
+      "wins": 7,
+      "losses": 3,
+      "draws": 13,
+      "net_payoff": 62
+    },
+    "Bot_Random vs Bot_Pavlov": {
+      "wins": 3,
+      "losses": 7,
+      "draws": 13,
+      "net_payoff": 42
+    },
+    "Bot_Opportunist vs Bot_TitForTwoTats": {
+      "wins": 4,
+      "losses": 2,
+      "draws": 10,
+      "net_payoff": 40
+    },
+    "Bot_TitForTwoTats vs Bot_Opportunist": {
+      "wins": 2,
+      "losses": 4,
+      "draws": 10,
+      "net_payoff": 30
+    },
+    "1234 - Mitul Agrawal vs ACN - Armaan Chris Noronha (Chris-Cross)": {
+      "wins": 1,
+      "losses": 0,
+      "draws": 15,
+      "net_payoff": 44
+    },
+    "ACN - Armaan Chris Noronha (Chris-Cross) vs 1234 - Mitul Agrawal": {
+      "wins": 0,
+      "losses": 1,
+      "draws": 15,
+      "net_payoff": 39
+    },
+    "Blaze - Shlok Verma vs Bot_TitForTat": {
+      "wins": 0,
+      "losses": 2,
+      "draws": 9,
+      "net_payoff": 23
+    },
+    "Bot_TitForTat vs Blaze - Shlok Verma": {
+      "wins": 2,
+      "losses": 0,
+      "draws": 9,
+      "net_payoff": 33
+    },
+    "Camphor - Apoorv Bhardwaj vs lawkdin - Sarthak Kaushik": {
+      "wins": 4,
+      "losses": 1,
+      "draws": 15,
+      "net_payoff": 63
+    },
+    "lawkdin - Sarthak Kaushik vs Camphor - Apoorv Bhardwaj": {
+      "wins": 1,
+      "losses": 4,
+      "draws": 15,
+      "net_payoff": 48
+    },
+    "Hello - Arnav Tripathi vs Krishna Nohwal - Krishna Nohwal": {
+      "wins": 1,
+      "losses": 1,
+      "draws": 20,
+      "net_payoff": 61
+    },
+    "Krishna Nohwal - Krishna Nohwal vs Hello - Arnav Tripathi": {
+      "wins": 1,
+      "losses": 1,
+      "draws": 20,
+      "net_payoff": 61
+    },
+    "Bot_SuspiciousTFT vs meowls - Isha": {
+      "wins": 2,
+      "losses": 3,
+      "draws": 14,
+      "net_payoff": 26
+    },
+    "meowls - Isha vs Bot_SuspiciousTFT": {
+      "wins": 3,
+      "losses": 2,
+      "draws": 14,
+      "net_payoff": 31
+    },
+    "Bot_GrimTrigger vs raptor_updated - Shreshth Kabra": {
+      "wins": 3,
+      "losses": 4,
+      "draws": 12,
+      "net_payoff": 45
+    },
+    "raptor_updated - Shreshth Kabra vs Bot_GrimTrigger": {
+      "wins": 4,
+      "losses": 3,
+      "draws": 12,
+      "net_payoff": 50
+    },
+    "Apex- Shaurya vs ira - ira": {
+      "wins": 3,
+      "losses": 2,
+      "draws": 16,
+      "net_payoff": 49
+    },
+    "ira - ira vs Apex- Shaurya": {
+      "wins": 2,
+      "losses": 3,
+      "draws": 16,
+      "net_payoff": 44
+    },
+    "Bot_GrimTrigger vs K_Saketh_V4 - K Saketh": {
+      "wins": 1,
+      "losses": 0,
+      "draws": 16,
+      "net_payoff": 21
+    },
+    "K_Saketh_V4 - K Saketh vs Bot_GrimTrigger": {
+      "wins": 0,
+      "losses": 1,
+      "draws": 16,
+      "net_payoff": 16
+    },
+    "1234 - Mitul Agrawal vs ICPP - Atharv upadhyaya": {
+      "wins": 0,
+      "losses": 1,
+      "draws": 23,
+      "net_payoff": 59
+    },
+    "ICPP - Atharv upadhyaya vs 1234 - Mitul Agrawal": {
+      "wins": 1,
+      "losses": 0,
+      "draws": 23,
+      "net_payoff": 64
+    },
+    "Blaze - Shlok Verma vs Camphor - Apoorv Bhardwaj": {
+      "wins": 1,
+      "losses": 5,
+      "draws": 24,
+      "net_payoff": 67
+    },
+    "Camphor - Apoorv Bhardwaj vs Blaze - Shlok Verma": {
+      "wins": 5,
+      "losses": 1,
+      "draws": 24,
+      "net_payoff": 87
+    },
+    "Bot_Cooperator vs Bot_TitForTwoTats": {
+      "wins": 0,
+      "losses": 2,
+      "draws": 16,
+      "net_payoff": 48
+    },
+    "Bot_TitForTwoTats vs Bot_Cooperator": {
+      "wins": 2,
+      "losses": 0,
+      "draws": 16,
+      "net_payoff": 58
+    },
+    "Bot_GenerousTFT vs Magniquick - Navon John Lukose": {
+      "wins": 4,
+      "losses": 10,
+      "draws": 9,
+      "net_payoff": 39
+    },
+    "Magniquick - Navon John Lukose vs Bot_GenerousTFT": {
+      "wins": 10,
+      "losses": 4,
+      "draws": 9,
+      "net_payoff": 69
+    },
+    "Krishna Nohwal - Krishna Nohwal vs meowls - Isha": {
+      "wins": 7,
+      "losses": 5,
+      "draws": 12,
+      "net_payoff": 65
+    },
+    "meowls - Isha vs Krishna Nohwal - Krishna Nohwal": {
+      "wins": 5,
+      "losses": 7,
+      "draws": 12,
+      "net_payoff": 55
+    },
+    "Bot_SuspiciousTFT vs TBD - Ishan Singh": {
+      "wins": 3,
+      "losses": 2,
+      "draws": 9,
+      "net_payoff": 36
+    },
+    "TBD - Ishan Singh vs Bot_SuspiciousTFT": {
+      "wins": 2,
+      "losses": 3,
+      "draws": 9,
+      "net_payoff": 31
+    },
+    "Bot_Pavlov vs Captain AniRoXX - Animesh Kumar": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 21,
+      "net_payoff": 63
+    },
+    "Captain AniRoXX - Animesh Kumar vs Bot_Pavlov": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 21,
+      "net_payoff": 63
+    },
+    "Magniquick - Navon John Lukose vs syntax - Aman": {
+      "wins": 1,
+      "losses": 7,
+      "draws": 18,
+      "net_payoff": 49
+    },
+    "syntax - Aman vs Magniquick - Navon John Lukose": {
+      "wins": 7,
+      "losses": 1,
+      "draws": 18,
+      "net_payoff": 79
+    },
+    "Hello - Arnav Tripathi vs raptor_updated - Shreshth Kabra": {
+      "wins": 0,
+      "losses": 1,
+      "draws": 17,
+      "net_payoff": 49
+    },
+    "raptor_updated - Shreshth Kabra vs Hello - Arnav Tripathi": {
+      "wins": 1,
+      "losses": 0,
+      "draws": 17,
+      "net_payoff": 54
+    },
+    "Bot_Aggressor vs Bot_SuspiciousTFT": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 25,
+      "net_payoff": 25
+    },
+    "Bot_SuspiciousTFT vs Bot_Aggressor": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 25,
+      "net_payoff": 25
+    },
+    "Apex- Shaurya vs Bot_GenerousTFT": {
+      "wins": 10,
+      "losses": 1,
+      "draws": 15,
+      "net_payoff": 79
+    },
+    "Bot_GenerousTFT vs Apex- Shaurya": {
+      "wins": 1,
+      "losses": 10,
+      "draws": 15,
+      "net_payoff": 34
+    },
+    "Bot_Opportunist vs meowls - Isha": {
+      "wins": 7,
+      "losses": 8,
+      "draws": 7,
+      "net_payoff": 42
+    },
+    "meowls - Isha vs Bot_Opportunist": {
+      "wins": 8,
+      "losses": 7,
+      "draws": 7,
+      "net_payoff": 47
+    },
+    "Bot_SuspiciousTFT vs Magniquick - Navon John Lukose": {
+      "wins": 2,
+      "losses": 1,
+      "draws": 13,
+      "net_payoff": 45
+    },
+    "Magniquick - Navon John Lukose vs Bot_SuspiciousTFT": {
+      "wins": 1,
+      "losses": 2,
+      "draws": 13,
+      "net_payoff": 40
+    },
+    "Bot_GenerousTFT vs ira - ira": {
+      "wins": 4,
+      "losses": 3,
+      "draws": 12,
+      "net_payoff": 42
+    },
+    "ira - ira vs Bot_GenerousTFT": {
+      "wins": 3,
+      "losses": 4,
+      "draws": 12,
+      "net_payoff": 37
+    },
+    "Bot_Aggressor vs Bot_Random": {
+      "wins": 12,
+      "losses": 0,
+      "draws": 13,
+      "net_payoff": 73
+    },
+    "Bot_Random vs Bot_Aggressor": {
+      "wins": 0,
+      "losses": 12,
+      "draws": 13,
+      "net_payoff": 13
+    },
+    "Bot_TitForTat vs Camphor - Apoorv Bhardwaj": {
+      "wins": 2,
+      "losses": 0,
+      "draws": 27,
+      "net_payoff": 37
+    },
+    "Camphor - Apoorv Bhardwaj vs Bot_TitForTat": {
+      "wins": 0,
+      "losses": 2,
+      "draws": 27,
+      "net_payoff": 27
+    },
+    "Hello - Arnav Tripathi vs K_Saketh_V4 - K Saketh": {
+      "wins": 9,
+      "losses": 0,
+      "draws": 13,
+      "net_payoff": 60
+    },
+    "K_Saketh_V4 - K Saketh vs Hello - Arnav Tripathi": {
+      "wins": 0,
+      "losses": 9,
+      "draws": 13,
+      "net_payoff": 15
+    },
+    "Blaze - Shlok Verma vs Krishna Nohwal - Krishna Nohwal": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 15,
+      "net_payoff": 43
+    },
+    "Krishna Nohwal - Krishna Nohwal vs Blaze - Shlok Verma": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 15,
+      "net_payoff": 43
+    },
+    "ICPP - Atharv upadhyaya vs meowls - Isha": {
+      "wins": 1,
+      "losses": 6,
+      "draws": 14,
+      "net_payoff": 45
+    },
+    "meowls - Isha vs ICPP - Atharv upadhyaya": {
+      "wins": 6,
+      "losses": 1,
+      "draws": 14,
+      "net_payoff": 70
+    },
+    "Apex- Shaurya vs lawkdin - Sarthak Kaushik": {
+      "wins": 1,
+      "losses": 1,
+      "draws": 16,
+      "net_payoff": 45
+    },
+    "lawkdin - Sarthak Kaushik vs Apex- Shaurya": {
+      "wins": 1,
+      "losses": 1,
+      "draws": 16,
+      "net_payoff": 45
+    },
+    "TBD - Ishan Singh vs ira - ira": {
+      "wins": 5,
+      "losses": 1,
+      "draws": 14,
+      "net_payoff": 49
+    },
+    "ira - ira vs TBD - Ishan Singh": {
+      "wins": 1,
+      "losses": 5,
+      "draws": 14,
+      "net_payoff": 29
+    },
+    "K_Saketh_V4 - K Saketh vs lawkdin - Sarthak Kaushik": {
+      "wins": 6,
+      "losses": 0,
+      "draws": 13,
+      "net_payoff": 63
+    },
+    "lawkdin - Sarthak Kaushik vs K_Saketh_V4 - K Saketh": {
+      "wins": 0,
+      "losses": 6,
+      "draws": 13,
+      "net_payoff": 33
+    },
+    "Bot_TitForTwoTats vs raptor_updated - Shreshth Kabra": {
+      "wins": 4,
+      "losses": 4,
+      "draws": 14,
+      "net_payoff": 58
+    },
+    "raptor_updated - Shreshth Kabra vs Bot_TitForTwoTats": {
+      "wins": 4,
+      "losses": 4,
+      "draws": 14,
+      "net_payoff": 58
+    },
+    "Bot_SuspiciousTFT vs Hello - Arnav Tripathi": {
+      "wins": 1,
+      "losses": 5,
+      "draws": 6,
+      "net_payoff": 19
+    },
+    "Hello - Arnav Tripathi vs Bot_SuspiciousTFT": {
+      "wins": 5,
+      "losses": 1,
+      "draws": 6,
+      "net_payoff": 39
+    },
+    "Bot_Pavlov vs TitaniumReborn - Prayatshu Misra": {
+      "wins": 5,
+      "losses": 1,
+      "draws": 13,
+      "net_payoff": 42
+    },
+    "TitaniumReborn - Prayatshu Misra vs Bot_Pavlov": {
+      "wins": 1,
+      "losses": 5,
+      "draws": 13,
+      "net_payoff": 22
+    },
+    "Bot_TitForTat vs meowls - Isha": {
+      "wins": 9,
+      "losses": 0,
+      "draws": 19,
+      "net_payoff": 64
+    },
+    "meowls - Isha vs Bot_TitForTat": {
+      "wins": 0,
+      "losses": 9,
+      "draws": 19,
+      "net_payoff": 19
+    },
+    "Bot_GrimTrigger vs ICPP - Atharv upadhyaya": {
+      "wins": 3,
+      "losses": 2,
+      "draws": 13,
+      "net_payoff": 54
+    },
+    "ICPP - Atharv upadhyaya vs Bot_GrimTrigger": {
+      "wins": 2,
+      "losses": 3,
+      "draws": 13,
+      "net_payoff": 49
+    },
+    "Krishna Nohwal - Krishna Nohwal vs TBD - Ishan Singh": {
+      "wins": 2,
+      "losses": 0,
+      "draws": 14,
+      "net_payoff": 44
+    },
+    "TBD - Ishan Singh vs Krishna Nohwal - Krishna Nohwal": {
+      "wins": 0,
+      "losses": 2,
+      "draws": 14,
+      "net_payoff": 34
+    },
+    "ACN - Armaan Chris Noronha (Chris-Cross) vs lawkdin - Sarthak Kaushik": {
+      "wins": 0,
+      "losses": 1,
+      "draws": 14,
+      "net_payoff": 38
+    },
+    "lawkdin - Sarthak Kaushik vs ACN - Armaan Chris Noronha (Chris-Cross)": {
+      "wins": 1,
+      "losses": 0,
+      "draws": 14,
+      "net_payoff": 43
+    },
+    "Apex- Shaurya vs raptor_updated - Shreshth Kabra": {
+      "wins": 2,
+      "losses": 1,
+      "draws": 16,
+      "net_payoff": 54
+    },
+    "raptor_updated - Shreshth Kabra vs Apex- Shaurya": {
+      "wins": 1,
+      "losses": 2,
+      "draws": 16,
+      "net_payoff": 49
+    },
+    "Bot_GrimTrigger vs Hello - Arnav Tripathi": {
+      "wins": 3,
+      "losses": 2,
+      "draws": 10,
+      "net_payoff": 25
+    },
+    "Hello - Arnav Tripathi vs Bot_GrimTrigger": {
+      "wins": 2,
+      "losses": 3,
+      "draws": 10,
+      "net_payoff": 20
+    },
+    "Bot_Aggressor vs syntax - Aman": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 22,
+      "net_payoff": 22
+    },
+    "syntax - Aman vs Bot_Aggressor": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 22,
+      "net_payoff": 22
+    },
+    "ICPP - Atharv upadhyaya vs TBD - Ishan Singh": {
+      "wins": 2,
+      "losses": 0,
+      "draws": 27,
+      "net_payoff": 71
+    },
+    "TBD - Ishan Singh vs ICPP - Atharv upadhyaya": {
+      "wins": 0,
+      "losses": 2,
+      "draws": 27,
+      "net_payoff": 61
+    },
+    "Bot_Cooperator vs syntax - Aman": {
+      "wins": 0,
+      "losses": 2,
+      "draws": 24,
+      "net_payoff": 72
+    },
+    "syntax - Aman vs Bot_Cooperator": {
+      "wins": 2,
+      "losses": 0,
+      "draws": 24,
+      "net_payoff": 82
+    },
+    "1234 - Mitul Agrawal vs Bot_Random": {
+      "wins": 8,
+      "losses": 9,
+      "draws": 9,
+      "net_payoff": 57
+    },
+    "Bot_Random vs 1234 - Mitul Agrawal": {
+      "wins": 9,
+      "losses": 8,
+      "draws": 9,
+      "net_payoff": 62
+    },
+    "Bot_Pavlov vs Bot_TitForTat": {
+      "wins": 7,
+      "losses": 0,
+      "draws": 13,
+      "net_payoff": 66
+    },
+    "Bot_TitForTat vs Bot_Pavlov": {
+      "wins": 0,
+      "losses": 7,
+      "draws": 13,
+      "net_payoff": 31
+    },
+    "ICPP - Atharv upadhyaya vs TitaniumReborn - Prayatshu Misra": {
+      "wins": 1,
+      "losses": 4,
+      "draws": 12,
+      "net_payoff": 33
+    },
+    "TitaniumReborn - Prayatshu Misra vs ICPP - Atharv upadhyaya": {
+      "wins": 4,
+      "losses": 1,
+      "draws": 12,
+      "net_payoff": 48
+    },
+    "Apex- Shaurya vs K_Saketh_V4 - K Saketh": {
+      "wins": 4,
+      "losses": 1,
+      "draws": 14,
+      "net_payoff": 50
+    },
+    "K_Saketh_V4 - K Saketh vs Apex- Shaurya": {
+      "wins": 1,
+      "losses": 4,
+      "draws": 14,
+      "net_payoff": 35
+    },
+    "Captain AniRoXX - Animesh Kumar vs lawkdin - Sarthak Kaushik": {
+      "wins": 0,
+      "losses": 3,
+      "draws": 14,
+      "net_payoff": 42
+    },
+    "lawkdin - Sarthak Kaushik vs Captain AniRoXX - Animesh Kumar": {
+      "wins": 3,
+      "losses": 0,
+      "draws": 14,
+      "net_payoff": 57
+    },
+    "Bot_Aggressor vs K_Saketh_V4 - K Saketh": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 21,
+      "net_payoff": 21
+    },
+    "K_Saketh_V4 - K Saketh vs Bot_Aggressor": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 21,
+      "net_payoff": 21
+    },
+    "1234 - Mitul Agrawal vs ira - ira": {
+      "wins": 2,
+      "losses": 2,
+      "draws": 14,
+      "net_payoff": 50
+    },
+    "ira - ira vs 1234 - Mitul Agrawal": {
+      "wins": 2,
+      "losses": 2,
+      "draws": 14,
+      "net_payoff": 50
+    },
+    "Bot_Random vs Krishna Nohwal - Krishna Nohwal": {
+      "wins": 4,
+      "losses": 5,
+      "draws": 10,
+      "net_payoff": 46
+    },
+    "Krishna Nohwal - Krishna Nohwal vs Bot_Random": {
+      "wins": 5,
+      "losses": 4,
+      "draws": 10,
+      "net_payoff": 51
+    },
+    "Blaze - Shlok Verma vs ICPP - Atharv upadhyaya": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 16,
+      "net_payoff": 42
+    },
+    "ICPP - Atharv upadhyaya vs Blaze - Shlok Verma": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 16,
+      "net_payoff": 42
+    },
+    "Bot_GenerousTFT vs lawkdin - Sarthak Kaushik": {
+      "wins": 3,
+      "losses": 3,
+      "draws": 15,
+      "net_payoff": 56
+    },
+    "lawkdin - Sarthak Kaushik vs Bot_GenerousTFT": {
+      "wins": 3,
+      "losses": 3,
+      "draws": 15,
+      "net_payoff": 56
+    },
+    "Bot_TitForTwoTats vs ira - ira": {
+      "wins": 2,
+      "losses": 7,
+      "draws": 13,
+      "net_payoff": 45
+    },
+    "ira - ira vs Bot_TitForTwoTats": {
+      "wins": 7,
+      "losses": 2,
+      "draws": 13,
+      "net_payoff": 70
+    },
+    "TitaniumReborn - Prayatshu Misra vs raptor_updated - Shreshth Kabra": {
+      "wins": 3,
+      "losses": 0,
+      "draws": 14,
+      "net_payoff": 55
+    },
+    "raptor_updated - Shreshth Kabra vs TitaniumReborn - Prayatshu Misra": {
+      "wins": 0,
+      "losses": 3,
+      "draws": 14,
+      "net_payoff": 40
+    },
+    "Bot_Cooperator vs Krishna Nohwal - Krishna Nohwal": {
+      "wins": 0,
+      "losses": 8,
+      "draws": 22,
+      "net_payoff": 66
+    },
+    "Krishna Nohwal - Krishna Nohwal vs Bot_Cooperator": {
+      "wins": 8,
+      "losses": 0,
+      "draws": 22,
+      "net_payoff": 106
+    },
+    "1234 - Mitul Agrawal vs Bot_GenerousTFT": {
+      "wins": 6,
+      "losses": 5,
+      "draws": 11,
+      "net_payoff": 61
+    },
+    "Bot_GenerousTFT vs 1234 - Mitul Agrawal": {
+      "wins": 5,
+      "losses": 6,
+      "draws": 11,
+      "net_payoff": 56
+    },
+    "Camphor - Apoorv Bhardwaj vs K_Saketh_V4 - K Saketh": {
+      "wins": 0,
+      "losses": 4,
+      "draws": 21,
+      "net_payoff": 21
+    },
+    "K_Saketh_V4 - K Saketh vs Camphor - Apoorv Bhardwaj": {
+      "wins": 4,
+      "losses": 0,
+      "draws": 21,
+      "net_payoff": 41
+    },
+    "Bot_Cooperator vs Bot_Opportunist": {
+      "wins": 0,
+      "losses": 3,
+      "draws": 15,
+      "net_payoff": 45
+    },
+    "Bot_Opportunist vs Bot_Cooperator": {
+      "wins": 3,
+      "losses": 0,
+      "draws": 15,
+      "net_payoff": 60
+    },
+    "ACN - Armaan Chris Noronha (Chris-Cross) vs Magniquick - Navon John Lukose": {
+      "wins": 1,
+      "losses": 2,
+      "draws": 12,
+      "net_payoff": 37
+    },
+    "Magniquick - Navon John Lukose vs ACN - Armaan Chris Noronha (Chris-Cross)": {
+      "wins": 2,
+      "losses": 1,
+      "draws": 12,
+      "net_payoff": 42
+    },
+    "Bot_SuspiciousTFT vs TitaniumReborn - Prayatshu Misra": {
+      "wins": 5,
+      "losses": 0,
+      "draws": 18,
+      "net_payoff": 45
+    },
+    "TitaniumReborn - Prayatshu Misra vs Bot_SuspiciousTFT": {
+      "wins": 0,
+      "losses": 5,
+      "draws": 18,
+      "net_payoff": 20
+    },
+    "Bot_TitForTat vs ira - ira": {
+      "wins": 2,
+      "losses": 3,
+      "draws": 14,
+      "net_payoff": 40
+    },
+    "ira - ira vs Bot_TitForTat": {
+      "wins": 3,
+      "losses": 2,
+      "draws": 14,
+      "net_payoff": 45
+    },
+    "Bot_Random vs raptor_updated - Shreshth Kabra": {
+      "wins": 4,
+      "losses": 4,
+      "draws": 7,
+      "net_payoff": 39
+    },
+    "raptor_updated - Shreshth Kabra vs Bot_Random": {
+      "wins": 4,
+      "losses": 4,
+      "draws": 7,
+      "net_payoff": 39
+    },
+    "1234 - Mitul Agrawal vs syntax - Aman": {
+      "wins": 1,
+      "losses": 1,
+      "draws": 15,
+      "net_payoff": 42
+    },
+    "syntax - Aman vs 1234 - Mitul Agrawal": {
+      "wins": 1,
+      "losses": 1,
+      "draws": 15,
+      "net_payoff": 42
+    },
+    "Hello - Arnav Tripathi vs ICPP - Atharv upadhyaya": {
+      "wins": 0,
+      "losses": 3,
+      "draws": 21,
+      "net_payoff": 63
+    },
+    "ICPP - Atharv upadhyaya vs Hello - Arnav Tripathi": {
+      "wins": 3,
+      "losses": 0,
+      "draws": 21,
+      "net_payoff": 78
+    },
+    "1234 - Mitul Agrawal vs Blaze - Shlok Verma": {
+      "wins": 0,
+      "losses": 3,
+      "draws": 15,
+      "net_payoff": 43
+    },
+    "Blaze - Shlok Verma vs 1234 - Mitul Agrawal": {
+      "wins": 3,
+      "losses": 0,
+      "draws": 15,
+      "net_payoff": 58
+    },
+    "Bot_Opportunist vs ira - ira": {
+      "wins": 1,
+      "losses": 3,
+      "draws": 9,
+      "net_payoff": 28
+    },
+    "ira - ira vs Bot_Opportunist": {
+      "wins": 3,
+      "losses": 1,
+      "draws": 9,
+      "net_payoff": 38
+    },
+    "ACN - Armaan Chris Noronha (Chris-Cross) vs TitaniumReborn - Prayatshu Misra": {
+      "wins": 1,
+      "losses": 8,
+      "draws": 20,
+      "net_payoff": 63
+    },
+    "TitaniumReborn - Prayatshu Misra vs ACN - Armaan Chris Noronha (Chris-Cross)": {
+      "wins": 8,
+      "losses": 1,
+      "draws": 20,
+      "net_payoff": 98
+    },
+    "Bot_GrimTrigger vs syntax - Aman": {
+      "wins": 8,
+      "losses": 6,
+      "draws": 10,
+      "net_payoff": 52
+    },
+    "syntax - Aman vs Bot_GrimTrigger": {
+      "wins": 6,
+      "losses": 8,
+      "draws": 10,
+      "net_payoff": 42
+    },
+    "Bot_Aggressor vs Bot_Cooperator": {
+      "wins": 14,
+      "losses": 0,
+      "draws": 0,
+      "net_payoff": 70
+    },
+    "Bot_Cooperator vs Bot_Aggressor": {
+      "wins": 0,
+      "losses": 14,
+      "draws": 0,
+      "net_payoff": 0
+    },
+    "Apex- Shaurya vs ICPP - Atharv upadhyaya": {
+      "wins": 1,
+      "losses": 1,
+      "draws": 15,
+      "net_payoff": 46
+    },
+    "ICPP - Atharv upadhyaya vs Apex- Shaurya": {
+      "wins": 1,
+      "losses": 1,
+      "draws": 15,
+      "net_payoff": 46
+    },
+    "Bot_Pavlov vs Bot_TitForTwoTats": {
+      "wins": 4,
+      "losses": 2,
+      "draws": 14,
+      "net_payoff": 58
+    },
+    "Bot_TitForTwoTats vs Bot_Pavlov": {
+      "wins": 2,
+      "losses": 4,
+      "draws": 14,
+      "net_payoff": 48
+    },
+    "ira - ira vs lawkdin - Sarthak Kaushik": {
+      "wins": 1,
+      "losses": 1,
+      "draws": 18,
+      "net_payoff": 55
+    },
+    "lawkdin - Sarthak Kaushik vs ira - ira": {
+      "wins": 1,
+      "losses": 1,
+      "draws": 18,
+      "net_payoff": 55
+    },
+    "Apex- Shaurya vs TitaniumReborn - Prayatshu Misra": {
+      "wins": 1,
+      "losses": 0,
+      "draws": 22,
+      "net_payoff": 29
+    },
+    "TitaniumReborn - Prayatshu Misra vs Apex- Shaurya": {
+      "wins": 0,
+      "losses": 1,
+      "draws": 22,
+      "net_payoff": 24
+    },
+    "ACN - Armaan Chris Noronha (Chris-Cross) vs Bot_GenerousTFT": {
+      "wins": 3,
+      "losses": 4,
+      "draws": 11,
+      "net_payoff": 44
+    },
+    "Bot_GenerousTFT vs ACN - Armaan Chris Noronha (Chris-Cross)": {
+      "wins": 4,
+      "losses": 3,
+      "draws": 11,
+      "net_payoff": 49
+    },
+    "Krishna Nohwal - Krishna Nohwal vs Magniquick - Navon John Lukose": {
+      "wins": 3,
+      "losses": 1,
+      "draws": 14,
+      "net_payoff": 45
+    },
+    "Magniquick - Navon John Lukose vs Krishna Nohwal - Krishna Nohwal": {
+      "wins": 1,
+      "losses": 3,
+      "draws": 14,
+      "net_payoff": 35
+    },
+    "1234 - Mitul Agrawal vs TitaniumReborn - Prayatshu Misra": {
+      "wins": 7,
+      "losses": 3,
+      "draws": 11,
+      "net_payoff": 50
+    },
+    "TitaniumReborn - Prayatshu Misra vs 1234 - Mitul Agrawal": {
+      "wins": 3,
+      "losses": 7,
+      "draws": 11,
+      "net_payoff": 30
+    },
+    "ACN - Armaan Chris Noronha (Chris-Cross) vs Bot_GrimTrigger": {
+      "wins": 0,
+      "losses": 1,
+      "draws": 9,
+      "net_payoff": 25
+    },
+    "Bot_GrimTrigger vs ACN - Armaan Chris Noronha (Chris-Cross)": {
+      "wins": 1,
+      "losses": 0,
+      "draws": 9,
+      "net_payoff": 30
+    },
+    "Hello - Arnav Tripathi vs TBD - Ishan Singh": {
+      "wins": 4,
+      "losses": 0,
+      "draws": 9,
+      "net_payoff": 37
+    },
+    "TBD - Ishan Singh vs Hello - Arnav Tripathi": {
+      "wins": 0,
+      "losses": 4,
+      "draws": 9,
+      "net_payoff": 17
+    },
+    "ACN - Armaan Chris Noronha (Chris-Cross) vs meowls - Isha": {
+      "wins": 2,
+      "losses": 10,
+      "draws": 17,
+      "net_payoff": 51
+    },
+    "meowls - Isha vs ACN - Armaan Chris Noronha (Chris-Cross)": {
+      "wins": 10,
+      "losses": 2,
+      "draws": 17,
+      "net_payoff": 91
+    },
+    "Bot_Aggressor vs Bot_Opportunist": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 9,
+      "net_payoff": 9
+    },
+    "Bot_Opportunist vs Bot_Aggressor": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 9,
+      "net_payoff": 9
+    },
+    "Bot_TitForTwoTats vs ICPP - Atharv upadhyaya": {
+      "wins": 3,
+      "losses": 2,
+      "draws": 10,
+      "net_payoff": 43
+    },
+    "ICPP - Atharv upadhyaya vs Bot_TitForTwoTats": {
+      "wins": 2,
+      "losses": 3,
+      "draws": 10,
+      "net_payoff": 38
+    },
+    "Bot_Aggressor vs Camphor - Apoorv Bhardwaj": {
+      "wins": 1,
+      "losses": 0,
+      "draws": 19,
+      "net_payoff": 24
+    },
+    "Camphor - Apoorv Bhardwaj vs Bot_Aggressor": {
+      "wins": 0,
+      "losses": 1,
+      "draws": 19,
+      "net_payoff": 19
+    },
+    "Bot_GrimTrigger vs Magniquick - Navon John Lukose": {
+      "wins": 3,
+      "losses": 2,
+      "draws": 17,
+      "net_payoff": 32
+    },
+    "Magniquick - Navon John Lukose vs Bot_GrimTrigger": {
+      "wins": 2,
+      "losses": 3,
+      "draws": 17,
+      "net_payoff": 27
+    },
+    "Bot_Pavlov vs TBD - Ishan Singh": {
+      "wins": 5,
+      "losses": 0,
+      "draws": 18,
+      "net_payoff": 65
+    },
+    "TBD - Ishan Singh vs Bot_Pavlov": {
+      "wins": 0,
+      "losses": 5,
+      "draws": 18,
+      "net_payoff": 40
+    },
+    "Camphor - Apoorv Bhardwaj vs Krishna Nohwal - Krishna Nohwal": {
+      "wins": 5,
+      "losses": 2,
+      "draws": 17,
+      "net_payoff": 54
+    },
+    "Krishna Nohwal - Krishna Nohwal vs Camphor - Apoorv Bhardwaj": {
+      "wins": 2,
+      "losses": 5,
+      "draws": 17,
+      "net_payoff": 39
+    },
+    "Captain AniRoXX - Animesh Kumar vs ICPP - Atharv upadhyaya": {
+      "wins": 0,
+      "losses": 1,
+      "draws": 15,
+      "net_payoff": 45
+    },
+    "ICPP - Atharv upadhyaya vs Captain AniRoXX - Animesh Kumar": {
+      "wins": 1,
+      "losses": 0,
+      "draws": 15,
+      "net_payoff": 50
+    },
+    "1234 - Mitul Agrawal vs Apex- Shaurya": {
+      "wins": 2,
+      "losses": 2,
+      "draws": 20,
+      "net_payoff": 62
+    },
+    "Apex- Shaurya vs 1234 - Mitul Agrawal": {
+      "wins": 2,
+      "losses": 2,
+      "draws": 20,
+      "net_payoff": 62
+    },
+    "Bot_SuspiciousTFT vs ira - ira": {
+      "wins": 1,
+      "losses": 4,
+      "draws": 11,
+      "net_payoff": 26
+    },
+    "ira - ira vs Bot_SuspiciousTFT": {
+      "wins": 4,
+      "losses": 1,
+      "draws": 11,
+      "net_payoff": 41
+    },
+    "Bot_Opportunist vs lawkdin - Sarthak Kaushik": {
+      "wins": 6,
+      "losses": 2,
+      "draws": 14,
+      "net_payoff": 66
+    },
+    "lawkdin - Sarthak Kaushik vs Bot_Opportunist": {
+      "wins": 2,
+      "losses": 6,
+      "draws": 14,
+      "net_payoff": 46
+    },
+    "TitaniumReborn - Prayatshu Misra vs meowls - Isha": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 14,
+      "net_payoff": 14
+    },
+    "meowls - Isha vs TitaniumReborn - Prayatshu Misra": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 14,
+      "net_payoff": 14
+    },
+    "K_Saketh_V4 - K Saketh vs Magniquick - Navon John Lukose": {
+      "wins": 5,
+      "losses": 2,
+      "draws": 10,
+      "net_payoff": 53
+    },
+    "Magniquick - Navon John Lukose vs K_Saketh_V4 - K Saketh": {
+      "wins": 2,
+      "losses": 5,
+      "draws": 10,
+      "net_payoff": 38
+    },
+    "Bot_Pavlov vs ira - ira": {
+      "wins": 2,
+      "losses": 3,
+      "draws": 21,
+      "net_payoff": 63
+    },
+    "ira - ira vs Bot_Pavlov": {
+      "wins": 3,
+      "losses": 2,
+      "draws": 21,
+      "net_payoff": 68
+    },
+    "ACN - Armaan Chris Noronha (Chris-Cross) vs K_Saketh_V4 - K Saketh": {
+      "wins": 0,
+      "losses": 4,
+      "draws": 12,
+      "net_payoff": 28
+    },
+    "K_Saketh_V4 - K Saketh vs ACN - Armaan Chris Noronha (Chris-Cross)": {
+      "wins": 4,
+      "losses": 0,
+      "draws": 12,
+      "net_payoff": 48
+    },
+    "Blaze - Shlok Verma vs Bot_Aggressor": {
+      "wins": 0,
+      "losses": 4,
+      "draws": 16,
+      "net_payoff": 16
+    },
+    "Bot_Aggressor vs Blaze - Shlok Verma": {
+      "wins": 4,
+      "losses": 0,
+      "draws": 16,
+      "net_payoff": 36
+    },
+    "Bot_Cooperator vs Captain AniRoXX - Animesh Kumar": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 15,
+      "net_payoff": 45
+    },
+    "Captain AniRoXX - Animesh Kumar vs Bot_Cooperator": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 15,
+      "net_payoff": 45
+    },
+    "Bot_Opportunist vs raptor_updated - Shreshth Kabra": {
+      "wins": 1,
+      "losses": 1,
+      "draws": 12,
+      "net_payoff": 33
+    },
+    "raptor_updated - Shreshth Kabra vs Bot_Opportunist": {
+      "wins": 1,
+      "losses": 1,
+      "draws": 12,
+      "net_payoff": 33
+    },
+    "Bot_TitForTat vs ICPP - Atharv upadhyaya": {
+      "wins": 0,
+      "losses": 1,
+      "draws": 16,
+      "net_payoff": 40
+    },
+    "ICPP - Atharv upadhyaya vs Bot_TitForTat": {
+      "wins": 1,
+      "losses": 0,
+      "draws": 16,
+      "net_payoff": 45
+    },
+    "Bot_Aggressor vs ira - ira": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 17,
+      "net_payoff": 17
+    },
+    "ira - ira vs Bot_Aggressor": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 17,
+      "net_payoff": 17
+    },
+    "Bot_GrimTrigger vs Bot_TitForTat": {
+      "wins": 1,
+      "losses": 1,
+      "draws": 15,
+      "net_payoff": 20
+    },
+    "Bot_TitForTat vs Bot_GrimTrigger": {
+      "wins": 1,
+      "losses": 1,
+      "draws": 15,
+      "net_payoff": 20
+    },
+    "Bot_SuspiciousTFT vs Krishna Nohwal - Krishna Nohwal": {
+      "wins": 0,
+      "losses": 1,
+      "draws": 12,
+      "net_payoff": 28
+    },
+    "Krishna Nohwal - Krishna Nohwal vs Bot_SuspiciousTFT": {
+      "wins": 1,
+      "losses": 0,
+      "draws": 12,
+      "net_payoff": 33
+    },
+    "Bot_Pavlov vs Magniquick - Navon John Lukose": {
+      "wins": 2,
+      "losses": 1,
+      "draws": 14,
+      "net_payoff": 48
+    },
+    "Magniquick - Navon John Lukose vs Bot_Pavlov": {
+      "wins": 1,
+      "losses": 2,
+      "draws": 14,
+      "net_payoff": 43
+    },
+    "Bot_GenerousTFT vs TBD - Ishan Singh": {
+      "wins": 0,
+      "losses": 5,
+      "draws": 9,
+      "net_payoff": 21
+    },
+    "TBD - Ishan Singh vs Bot_GenerousTFT": {
+      "wins": 5,
+      "losses": 0,
+      "draws": 9,
+      "net_payoff": 46
+    },
+    "ACN - Armaan Chris Noronha (Chris-Cross) vs raptor_updated - Shreshth Kabra": {
+      "wins": 1,
+      "losses": 1,
+      "draws": 20,
+      "net_payoff": 53
+    },
+    "raptor_updated - Shreshth Kabra vs ACN - Armaan Chris Noronha (Chris-Cross)": {
+      "wins": 1,
+      "losses": 1,
+      "draws": 20,
+      "net_payoff": 53
+    },
+    "TitaniumReborn - Prayatshu Misra vs lawkdin - Sarthak Kaushik": {
+      "wins": 2,
+      "losses": 3,
+      "draws": 13,
+      "net_payoff": 31
+    },
+    "lawkdin - Sarthak Kaushik vs TitaniumReborn - Prayatshu Misra": {
+      "wins": 3,
+      "losses": 2,
+      "draws": 13,
+      "net_payoff": 36
+    },
+    "Bot_Cooperator vs Bot_Random": {
+      "wins": 0,
+      "losses": 14,
+      "draws": 8,
+      "net_payoff": 24
+    },
+    "Bot_Random vs Bot_Cooperator": {
+      "wins": 14,
+      "losses": 0,
+      "draws": 8,
+      "net_payoff": 94
+    },
+    "Bot_Opportunist vs TBD - Ishan Singh": {
+      "wins": 3,
+      "losses": 8,
+      "draws": 17,
+      "net_payoff": 60
+    },
+    "TBD - Ishan Singh vs Bot_Opportunist": {
+      "wins": 8,
+      "losses": 3,
+      "draws": 17,
+      "net_payoff": 85
+    },
+    "Camphor - Apoorv Bhardwaj vs Captain AniRoXX - Animesh Kumar": {
+      "wins": 2,
+      "losses": 0,
+      "draws": 14,
+      "net_payoff": 52
+    },
+    "Captain AniRoXX - Animesh Kumar vs Camphor - Apoorv Bhardwaj": {
+      "wins": 0,
+      "losses": 2,
+      "draws": 14,
+      "net_payoff": 42
+    },
+    "Bot_Aggressor vs Bot_GrimTrigger": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 24,
+      "net_payoff": 24
+    },
+    "Bot_GrimTrigger vs Bot_Aggressor": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 24,
+      "net_payoff": 24
+    },
+    "1234 - Mitul Agrawal vs lawkdin - Sarthak Kaushik": {
+      "wins": 0,
+      "losses": 1,
+      "draws": 19,
+      "net_payoff": 49
+    },
+    "lawkdin - Sarthak Kaushik vs 1234 - Mitul Agrawal": {
+      "wins": 1,
+      "losses": 0,
+      "draws": 19,
+      "net_payoff": 54
+    },
+    "Bot_GrimTrigger vs Bot_Pavlov": {
+      "wins": 1,
+      "losses": 5,
+      "draws": 19,
+      "net_payoff": 24
+    },
+    "Bot_Pavlov vs Bot_GrimTrigger": {
+      "wins": 5,
+      "losses": 1,
+      "draws": 19,
+      "net_payoff": 44
+    },
+    "Bot_Aggressor vs Bot_TitForTat": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 20,
+      "net_payoff": 20
+    },
+    "Bot_TitForTat vs Bot_Aggressor": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 20,
+      "net_payoff": 20
+    },
+    "Bot_Opportunist vs ICPP - Atharv upadhyaya": {
+      "wins": 8,
+      "losses": 0,
+      "draws": 14,
+      "net_payoff": 72
+    },
+    "ICPP - Atharv upadhyaya vs Bot_Opportunist": {
+      "wins": 0,
+      "losses": 8,
+      "draws": 14,
+      "net_payoff": 32
+    },
+    "lawkdin - Sarthak Kaushik vs syntax - Aman": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 17,
+      "net_payoff": 43
+    },
+    "syntax - Aman vs lawkdin - Sarthak Kaushik": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 17,
+      "net_payoff": 43
+    },
+    "Bot_Opportunist vs Camphor - Apoorv Bhardwaj": {
+      "wins": 2,
+      "losses": 7,
+      "draws": 17,
+      "net_payoff": 33
+    },
+    "Camphor - Apoorv Bhardwaj vs Bot_Opportunist": {
+      "wins": 7,
+      "losses": 2,
+      "draws": 17,
+      "net_payoff": 58
+    },
+    "1234 - Mitul Agrawal vs Camphor - Apoorv Bhardwaj": {
+      "wins": 3,
+      "losses": 2,
+      "draws": 12,
+      "net_payoff": 31
+    },
+    "Camphor - Apoorv Bhardwaj vs 1234 - Mitul Agrawal": {
+      "wins": 2,
+      "losses": 3,
+      "draws": 12,
+      "net_payoff": 26
+    },
+    "Bot_Random vs meowls - Isha": {
+      "wins": 1,
+      "losses": 5,
+      "draws": 6,
+      "net_payoff": 11
+    },
+    "meowls - Isha vs Bot_Random": {
+      "wins": 5,
+      "losses": 1,
+      "draws": 6,
+      "net_payoff": 31
+    },
+    "Bot_Opportunist vs Bot_Pavlov": {
+      "wins": 3,
+      "losses": 4,
+      "draws": 12,
+      "net_payoff": 47
+    },
+    "Bot_Pavlov vs Bot_Opportunist": {
+      "wins": 4,
+      "losses": 3,
+      "draws": 12,
+      "net_payoff": 52
+    },
+    "Bot_GenerousTFT vs Bot_TitForTwoTats": {
+      "wins": 4,
+      "losses": 2,
+      "draws": 14,
+      "net_payoff": 56
+    },
+    "Bot_TitForTwoTats vs Bot_GenerousTFT": {
+      "wins": 2,
+      "losses": 4,
+      "draws": 14,
+      "net_payoff": 46
+    },
+    "Bot_TitForTat vs Bot_TitForTwoTats": {
+      "wins": 3,
+      "losses": 2,
+      "draws": 13,
+      "net_payoff": 48
+    },
+    "Bot_TitForTwoTats vs Bot_TitForTat": {
+      "wins": 2,
+      "losses": 3,
+      "draws": 13,
+      "net_payoff": 43
+    },
+    "ira - ira vs raptor_updated - Shreshth Kabra": {
+      "wins": 3,
+      "losses": 0,
+      "draws": 15,
+      "net_payoff": 56
+    },
+    "raptor_updated - Shreshth Kabra vs ira - ira": {
+      "wins": 0,
+      "losses": 3,
+      "draws": 15,
+      "net_payoff": 41
+    },
+    "Bot_GenerousTFT vs Bot_GrimTrigger": {
+      "wins": 3,
+      "losses": 6,
+      "draws": 13,
+      "net_payoff": 30
+    },
+    "Bot_GrimTrigger vs Bot_GenerousTFT": {
+      "wins": 6,
+      "losses": 3,
+      "draws": 13,
+      "net_payoff": 45
+    },
+    "Bot_Random vs Magniquick - Navon John Lukose": {
+      "wins": 7,
+      "losses": 3,
+      "draws": 9,
+      "net_payoff": 54
+    },
+    "Magniquick - Navon John Lukose vs Bot_Random": {
+      "wins": 3,
+      "losses": 7,
+      "draws": 9,
+      "net_payoff": 34
+    },
+    "Bot_Aggressor vs lawkdin - Sarthak Kaushik": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 18,
+      "net_payoff": 18
+    },
+    "lawkdin - Sarthak Kaushik vs Bot_Aggressor": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 18,
+      "net_payoff": 18
+    },
+    "Captain AniRoXX - Animesh Kumar vs ira - ira": {
+      "wins": 0,
+      "losses": 2,
+      "draws": 17,
+      "net_payoff": 51
+    },
+    "ira - ira vs Captain AniRoXX - Animesh Kumar": {
+      "wins": 2,
+      "losses": 0,
+      "draws": 17,
+      "net_payoff": 61
+    },
+    "Bot_TitForTwoTats vs Krishna Nohwal - Krishna Nohwal": {
+      "wins": 2,
+      "losses": 6,
+      "draws": 20,
+      "net_payoff": 62
+    },
+    "Krishna Nohwal - Krishna Nohwal vs Bot_TitForTwoTats": {
+      "wins": 6,
+      "losses": 2,
+      "draws": 20,
+      "net_payoff": 82
+    },
+    "Camphor - Apoorv Bhardwaj vs Hello - Arnav Tripathi": {
+      "wins": 1,
+      "losses": 0,
+      "draws": 16,
+      "net_payoff": 23
+    },
+    "Hello - Arnav Tripathi vs Camphor - Apoorv Bhardwaj": {
+      "wins": 0,
+      "losses": 1,
+      "draws": 16,
+      "net_payoff": 18
+    },
+    "Apex- Shaurya vs Camphor - Apoorv Bhardwaj": {
+      "wins": 1,
+      "losses": 0,
+      "draws": 20,
+      "net_payoff": 25
+    },
+    "Camphor - Apoorv Bhardwaj vs Apex- Shaurya": {
+      "wins": 0,
+      "losses": 1,
+      "draws": 20,
+      "net_payoff": 20
+    },
+    "ACN - Armaan Chris Noronha (Chris-Cross) vs Bot_Random": {
+      "wins": 0,
+      "losses": 4,
+      "draws": 10,
+      "net_payoff": 24
+    },
+    "Bot_Random vs ACN - Armaan Chris Noronha (Chris-Cross)": {
+      "wins": 4,
+      "losses": 0,
+      "draws": 10,
+      "net_payoff": 44
+    },
+    "Krishna Nohwal - Krishna Nohwal vs syntax - Aman": {
+      "wins": 0,
+      "losses": 3,
+      "draws": 17,
+      "net_payoff": 43
+    },
+    "syntax - Aman vs Krishna Nohwal - Krishna Nohwal": {
+      "wins": 3,
+      "losses": 0,
+      "draws": 17,
+      "net_payoff": 58
+    },
+    "Blaze - Shlok Verma vs Magniquick - Navon John Lukose": {
+      "wins": 0,
+      "losses": 3,
+      "draws": 13,
+      "net_payoff": 37
+    },
+    "Magniquick - Navon John Lukose vs Blaze - Shlok Verma": {
+      "wins": 3,
+      "losses": 0,
+      "draws": 13,
+      "net_payoff": 52
+    },
+    "Bot_Opportunist vs K_Saketh_V4 - K Saketh": {
+      "wins": 4,
+      "losses": 5,
+      "draws": 10,
+      "net_payoff": 44
+    },
+    "K_Saketh_V4 - K Saketh vs Bot_Opportunist": {
+      "wins": 5,
+      "losses": 4,
+      "draws": 10,
+      "net_payoff": 49
+    },
+    "ACN - Armaan Chris Noronha (Chris-Cross) vs TBD - Ishan Singh": {
+      "wins": 2,
+      "losses": 0,
+      "draws": 18,
+      "net_payoff": 54
+    },
+    "TBD - Ishan Singh vs ACN - Armaan Chris Noronha (Chris-Cross)": {
+      "wins": 0,
+      "losses": 2,
+      "draws": 18,
+      "net_payoff": 44
+    },
+    "ira - ira vs meowls - Isha": {
+      "wins": 5,
+      "losses": 3,
+      "draws": 16,
+      "net_payoff": 45
+    },
+    "meowls - Isha vs ira - ira": {
+      "wins": 3,
+      "losses": 5,
+      "draws": 16,
+      "net_payoff": 35
+    },
+    "Blaze - Shlok Verma vs Bot_TitForTwoTats": {
+      "wins": 2,
+      "losses": 4,
+      "draws": 10,
+      "net_payoff": 40
+    },
+    "Bot_TitForTwoTats vs Blaze - Shlok Verma": {
+      "wins": 4,
+      "losses": 2,
+      "draws": 10,
+      "net_payoff": 50
+    },
+    "Blaze - Shlok Verma vs Captain AniRoXX - Animesh Kumar": {
+      "wins": 3,
+      "losses": 0,
+      "draws": 10,
+      "net_payoff": 45
+    },
+    "Captain AniRoXX - Animesh Kumar vs Blaze - Shlok Verma": {
+      "wins": 0,
+      "losses": 3,
+      "draws": 10,
+      "net_payoff": 30
+    },
+    "Bot_Aggressor vs Hello - Arnav Tripathi": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 13,
+      "net_payoff": 13
+    },
+    "Hello - Arnav Tripathi vs Bot_Aggressor": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 13,
+      "net_payoff": 13
+    },
+    "Bot_SuspiciousTFT vs syntax - Aman": {
+      "wins": 0,
+      "losses": 2,
+      "draws": 16,
+      "net_payoff": 40
+    },
+    "syntax - Aman vs Bot_SuspiciousTFT": {
+      "wins": 2,
+      "losses": 0,
+      "draws": 16,
+      "net_payoff": 50
+    },
+    "Apex- Shaurya vs TBD - Ishan Singh": {
+      "wins": 6,
+      "losses": 0,
+      "draws": 14,
+      "net_payoff": 58
+    },
+    "TBD - Ishan Singh vs Apex- Shaurya": {
+      "wins": 0,
+      "losses": 6,
+      "draws": 14,
+      "net_payoff": 28
+    },
+    "Bot_Cooperator vs Camphor - Apoorv Bhardwaj": {
+      "wins": 0,
+      "losses": 5,
+      "draws": 11,
+      "net_payoff": 33
+    },
+    "Camphor - Apoorv Bhardwaj vs Bot_Cooperator": {
+      "wins": 5,
+      "losses": 0,
+      "draws": 11,
+      "net_payoff": 58
+    },
+    "Blaze - Shlok Verma vs Hello - Arnav Tripathi": {
+      "wins": 2,
+      "losses": 0,
+      "draws": 14,
+      "net_payoff": 48
+    },
+    "Hello - Arnav Tripathi vs Blaze - Shlok Verma": {
+      "wins": 0,
+      "losses": 2,
+      "draws": 14,
+      "net_payoff": 38
+    },
+    "Bot_GenerousTFT vs Camphor - Apoorv Bhardwaj": {
+      "wins": 0,
+      "losses": 13,
+      "draws": 4,
+      "net_payoff": 6
+    },
+    "Camphor - Apoorv Bhardwaj vs Bot_GenerousTFT": {
+      "wins": 13,
+      "losses": 0,
+      "draws": 4,
+      "net_payoff": 71
+    },
+    "Captain AniRoXX - Animesh Kumar vs Krishna Nohwal - Krishna Nohwal": {
+      "wins": 0,
+      "losses": 7,
+      "draws": 10,
+      "net_payoff": 30
+    },
+    "Krishna Nohwal - Krishna Nohwal vs Captain AniRoXX - Animesh Kumar": {
+      "wins": 7,
+      "losses": 0,
+      "draws": 10,
+      "net_payoff": 65
+    },
+    "ACN - Armaan Chris Noronha (Chris-Cross) vs syntax - Aman": {
+      "wins": 1,
+      "losses": 0,
+      "draws": 15,
+      "net_payoff": 48
+    },
+    "syntax - Aman vs ACN - Armaan Chris Noronha (Chris-Cross)": {
+      "wins": 0,
+      "losses": 1,
+      "draws": 15,
+      "net_payoff": 43
+    },
+    "Bot_Aggressor vs Bot_Pavlov": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 16,
+      "net_payoff": 16
+    },
+    "Bot_Pavlov vs Bot_Aggressor": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 16,
+      "net_payoff": 16
+    },
+    "Bot_Random vs Hello - Arnav Tripathi": {
+      "wins": 2,
+      "losses": 11,
+      "draws": 10,
+      "net_payoff": 26
+    },
+    "Hello - Arnav Tripathi vs Bot_Random": {
+      "wins": 11,
+      "losses": 2,
+      "draws": 10,
+      "net_payoff": 71
+    },
+    "Bot_SuspiciousTFT vs Captain AniRoXX - Animesh Kumar": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 24,
+      "net_payoff": 72
+    },
+    "Captain AniRoXX - Animesh Kumar vs Bot_SuspiciousTFT": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 24,
+      "net_payoff": 72
+    },
+    "Bot_TitForTwoTats vs TBD - Ishan Singh": {
+      "wins": 5,
+      "losses": 3,
+      "draws": 12,
+      "net_payoff": 53
+    },
+    "TBD - Ishan Singh vs Bot_TitForTwoTats": {
+      "wins": 3,
+      "losses": 5,
+      "draws": 12,
+      "net_payoff": 43
+    },
+    "Bot_TitForTat vs Hello - Arnav Tripathi": {
+      "wins": 1,
+      "losses": 14,
+      "draws": 10,
+      "net_payoff": 29
+    },
+    "Hello - Arnav Tripathi vs Bot_TitForTat": {
+      "wins": 14,
+      "losses": 1,
+      "draws": 10,
+      "net_payoff": 94
+    },
+    "Hello - Arnav Tripathi vs meowls - Isha": {
+      "wins": 9,
+      "losses": 0,
+      "draws": 7,
+      "net_payoff": 54
+    },
+    "meowls - Isha vs Hello - Arnav Tripathi": {
+      "wins": 0,
+      "losses": 9,
+      "draws": 7,
+      "net_payoff": 9
+    },
+    "TitaniumReborn - Prayatshu Misra vs syntax - Aman": {
+      "wins": 5,
+      "losses": 1,
+      "draws": 17,
+      "net_payoff": 42
+    },
+    "syntax - Aman vs TitaniumReborn - Prayatshu Misra": {
+      "wins": 1,
+      "losses": 5,
+      "draws": 17,
+      "net_payoff": 22
+    },
+    "Apex- Shaurya vs Krishna Nohwal - Krishna Nohwal": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 19,
+      "net_payoff": 41
+    },
+    "Krishna Nohwal - Krishna Nohwal vs Apex- Shaurya": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 19,
+      "net_payoff": 41
+    },
+    "Apex- Shaurya vs Bot_Random": {
+      "wins": 6,
+      "losses": 4,
+      "draws": 8,
+      "net_payoff": 38
+    },
+    "Bot_Random vs Apex- Shaurya": {
+      "wins": 4,
+      "losses": 6,
+      "draws": 8,
+      "net_payoff": 28
+    },
+    "Bot_Cooperator vs Bot_Pavlov": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 19,
+      "net_payoff": 57
+    },
+    "Bot_Pavlov vs Bot_Cooperator": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 19,
+      "net_payoff": 57
+    },
+    "Bot_TitForTwoTats vs TitaniumReborn - Prayatshu Misra": {
+      "wins": 2,
+      "losses": 8,
+      "draws": 9,
+      "net_payoff": 27
+    },
+    "TitaniumReborn - Prayatshu Misra vs Bot_TitForTwoTats": {
+      "wins": 8,
+      "losses": 2,
+      "draws": 9,
+      "net_payoff": 57
+    },
+    "Bot_Aggressor vs ICPP - Atharv upadhyaya": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 10,
+      "net_payoff": 10
+    },
+    "ICPP - Atharv upadhyaya vs Bot_Aggressor": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 10,
+      "net_payoff": 10
+    },
+    "Blaze - Shlok Verma vs TBD - Ishan Singh": {
+      "wins": 0,
+      "losses": 1,
+      "draws": 12,
+      "net_payoff": 32
+    },
+    "TBD - Ishan Singh vs Blaze - Shlok Verma": {
+      "wins": 1,
+      "losses": 0,
+      "draws": 12,
+      "net_payoff": 37
+    },
+    "Bot_GrimTrigger vs meowls - Isha": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 16,
+      "net_payoff": 16
+    },
+    "meowls - Isha vs Bot_GrimTrigger": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 16,
+      "net_payoff": 16
+    },
+    "1234 - Mitul Agrawal vs meowls - Isha": {
+      "wins": 12,
+      "losses": 1,
+      "draws": 14,
+      "net_payoff": 82
+    },
+    "meowls - Isha vs 1234 - Mitul Agrawal": {
+      "wins": 1,
+      "losses": 12,
+      "draws": 14,
+      "net_payoff": 27
+    },
+    "Magniquick - Navon John Lukose vs lawkdin - Sarthak Kaushik": {
+      "wins": 4,
+      "losses": 0,
+      "draws": 11,
+      "net_payoff": 47
+    },
+    "lawkdin - Sarthak Kaushik vs Magniquick - Navon John Lukose": {
+      "wins": 0,
+      "losses": 4,
+      "draws": 11,
+      "net_payoff": 27
+    },
+    "Bot_GenerousTFT vs ICPP - Atharv upadhyaya": {
+      "wins": 4,
+      "losses": 0,
+      "draws": 17,
+      "net_payoff": 65
+    },
+    "ICPP - Atharv upadhyaya vs Bot_GenerousTFT": {
+      "wins": 0,
+      "losses": 4,
+      "draws": 17,
+      "net_payoff": 45
+    },
+    "ACN - Armaan Chris Noronha (Chris-Cross) vs Bot_Aggressor": {
+      "wins": 0,
+      "losses": 12,
+      "draws": 9,
+      "net_payoff": 9
+    },
+    "Bot_Aggressor vs ACN - Armaan Chris Noronha (Chris-Cross)": {
+      "wins": 12,
+      "losses": 0,
+      "draws": 9,
+      "net_payoff": 69
+    },
+    "Bot_Pavlov vs Bot_SuspiciousTFT": {
+      "wins": 3,
+      "losses": 2,
+      "draws": 13,
+      "net_payoff": 54
+    },
+    "Bot_SuspiciousTFT vs Bot_Pavlov": {
+      "wins": 2,
+      "losses": 3,
+      "draws": 13,
+      "net_payoff": 49
+    },
+    "Captain AniRoXX - Animesh Kumar vs Magniquick - Navon John Lukose": {
+      "wins": 0,
+      "losses": 5,
+      "draws": 14,
+      "net_payoff": 42
+    },
+    "Magniquick - Navon John Lukose vs Captain AniRoXX - Animesh Kumar": {
+      "wins": 5,
+      "losses": 0,
+      "draws": 14,
+      "net_payoff": 67
+    },
+    "Bot_Cooperator vs Bot_GrimTrigger": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 24,
+      "net_payoff": 72
+    },
+    "Bot_GrimTrigger vs Bot_Cooperator": {
+      "wins": 0,
+      "losses": 0,
+      "draws": 24,
+      "net_payoff": 72
+    },
+    "Bot_Random vs Bot_TitForTat": {
+      "wins": 3,
+      "losses": 4,
+      "draws": 8,
+      "net_payoff": 29
+    },
+    "Bot_TitForTat vs Bot_Random": {
+      "wins": 4,
+      "losses": 3,
+      "draws": 8,
+      "net_payoff": 34
+    },
+    "Bot_GenerousTFT vs Bot_TitForTat": {
+      "wins": 3,
+      "losses": 5,
+      "draws": 9,
+      "net_payoff": 36
+    },
+    "Bot_TitForTat vs Bot_GenerousTFT": {
+      "wins": 5,
+      "losses": 3,
+      "draws": 9,
+      "net_payoff": 46
+    },
+    "Blaze - Shlok Verma vs K_Saketh_V4 - K Saketh": {
+      "wins": 0,
+      "losses": 10,
+      "draws": 9,
+      "net_payoff": 21
+    },
+    "K_Saketh_V4 - K Saketh vs Blaze - Shlok Verma": {
+      "wins": 10,
+      "losses": 0,
+      "draws": 9,
+      "net_payoff": 71
+    },
+    "Bot_Cooperator vs raptor_updated - Shreshth Kabra": {
+      "wins": 0,
+      "losses": 4,
+      "draws": 16,
+      "net_payoff": 48
+    },
+    "raptor_updated - Shreshth Kabra vs Bot_Cooperator": {
+      "wins": 4,
+      "losses": 0,
+      "draws": 16,
+      "net_payoff": 68
+    },
+    "Apex- Shaurya vs Bot_GrimTrigger": {
+      "wins": 2,
+      "losses": 0,
+      "draws": 12,
+      "net_payoff": 22
+    },
+    "Bot_GrimTrigger vs Apex- Shaurya": {
+      "wins": 0,
+      "losses": 2,
+      "draws": 12,
+      "net_payoff": 12
+    },
+    "ACN - Armaan Chris Noronha (Chris-Cross) vs Apex- Shaurya": {
+      "wins": 0,
+      "losses": 2,
+      "draws": 12,
+      "net_payoff": 36
+    },
+    "Apex- Shaurya vs ACN - Armaan Chris Noronha (Chris-Cross)": {
+      "wins": 2,
+      "losses": 0,
+      "draws": 12,
+      "net_payoff": 46
+    },
+    "Bot_Opportunist vs Captain AniRoXX - Animesh Kumar": {
+      "wins": 6,
+      "losses": 0,
+      "draws": 20,
+      "net_payoff": 90
+    },
+    "Captain AniRoXX - Animesh Kumar vs Bot_Opportunist": {
+      "wins": 0,
+      "losses": 6,
+      "draws": 20,
+      "net_payoff": 60
+    },
+    "lawkdin - Sarthak Kaushik vs meowls - Isha": {
+      "wins": 0,
+      "losses": 5,
+      "draws": 11,
+      "net_payoff": 27
+    },
+    "meowls - Isha vs lawkdin - Sarthak Kaushik": {
+      "wins": 5,
+      "losses": 0,
+      "draws": 11,
+      "net_payoff": 52
+    },
+    "K_Saketh_V4 - K Saketh vs Krishna Nohwal - Krishna Nohwal": {
+      "wins": 0,
+      "losses": 1,
+      "draws": 12,
+      "net_payoff": 28
+    },
+    "Krishna Nohwal - Krishna Nohwal vs K_Saketh_V4 - K Saketh": {
+      "wins": 1,
+      "losses": 0,
+      "draws": 12,
+      "net_payoff": 33
+    },
+    "Blaze - Shlok Verma vs Bot_Cooperator": {
+      "wins": 5,
+      "losses": 0,
+      "draws": 19,
+      "net_payoff": 82
+    },
+    "Bot_Cooperator vs Blaze - Shlok Verma": {
+      "wins": 0,
+      "losses": 5,
+      "draws": 19,
+      "net_payoff": 57
+    },
+    "Krishna Nohwal - Krishna Nohwal vs TitaniumReborn - Prayatshu Misra": {
+      "wins": 1,
+      "losses": 2,
+      "draws": 9,
+      "net_payoff": 20
+    },
+    "TitaniumReborn - Prayatshu Misra vs Krishna Nohwal - Krishna Nohwal": {
+      "wins": 2,
+      "losses": 1,
+      "draws": 9,
+      "net_payoff": 25
+    }
+  }
+}

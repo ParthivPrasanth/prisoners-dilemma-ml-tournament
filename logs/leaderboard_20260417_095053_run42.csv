@@ -1,0 +1,29 @@
+agent_id,identity,current_strategy,is_bot,score,elo,reputation,adaptability
+raptor_updated - Shreshth Kabra,Participant,Participant,False,1419,1312.38,0.74,0.00
+syntax - Aman,Participant,Participant,False,1412,1258.46,0.57,0.00
+Bot_TitForTwoTats,TitForTwoTats,TitForTwoTats,True,1385,1100.94,0.68,0.00
+Blaze - Shlok Verma,Participant,Participant,False,1344,1296.75,0.84,0.00
+ICPP - Atharv upadhyaya,Participant,Participant,False,1315,1303.21,0.73,0.00
+Krishna Nohwal - Krishna Nohwal,Participant,Participant,False,1246,1267.35,0.51,0.00
+Bot_Cooperator,Cooperator,Cooperator,True,1230,961.88,1.00,0.00
+lawkdin - Sarthak Kaushik,Participant,Participant,False,1209,1300.84,0.62,0.00
+Captain AniRoXX - Animesh Kumar,Participant,Participant,False,1185,964.33,1.00,0.00
+Apex- Shaurya,Participant,Participant,False,1132,1267.67,0.31,0.00
+Bot_Opportunist,Opportunist,Cooperator,True,1090,1000.84,1.00,-94.00
+Bot_Random,Random,Random,True,1087,1120.48,0.52,0.00
+meowls - Isha,Participant,Participant,False,1056,1255.65,0.21,0.00
+Bot_GenerousTFT,GenerousTFT,GenerousTFT,True,1048,1103.88,0.53,0.00
+TitaniumReborn - Prayatshu Misra,Participant,Participant,False,1048,1285.25,0.24,0.00
+ACN - Armaan Chris Noronha (Chris-Cross),Participant,Participant,False,1037,1203.73,0.55,0.00
+Bot_SuspiciousTFT,SuspiciousTFT,SuspiciousTFT,True,1029,1225.14,0.36,0.00
+Hello - Arnav Tripathi,Participant,Participant,False,1020,1244.27,0.31,0.00
+Magniquick - Navon John Lukose,Participant,Participant,False,1020,1273.63,0.31,0.00
+Camphor - Apoorv Bhardwaj,Participant,Participant,False,1007,1274.45,0.22,0.00
+K_Saketh_V4 - K Saketh,Participant,Participant,False,1001,1268.26,0.18,0.00
+TBD - Ishan Singh,Participant,Participant,False,995,1283.57,0.27,0.00
+ira - ira,Participant,Participant,False,992,1276.63,0.29,0.00
+Bot_GrimTrigger,GrimTrigger,GrimTrigger,True,976,1166.88,0.22,0.00
+1234 - Mitul Agrawal,Participant,Participant,False,963,1245.66,0.28,0.00
+Bot_Pavlov,Pavlov,TitForTat,True,934,1225.21,0.31,-136.00
+Bot_Aggressor,Aggressor,Cooperator,True,932,958.79,1.00,-2.00
+Bot_TitForTat,TitForTat,TitForTat,True,926,1153.89,0.31,0.00

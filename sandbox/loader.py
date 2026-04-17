@@ -6,11 +6,23 @@ def validate_directory(path: str, max_dir_size: int, max_file_size: int, allowed
     """
     Validates a directory returning (is_valid, error_reason).
     Checks total size, individual file sizes, and file extensions.
+    Ignores __pycache__ and compiled/temporary artifacts.
     """
     total_size = 0
-    for dirpath, _, filenames in os.walk(path):
+    ignored_patterns = ["__pycache__", ".pytest_cache", ".git", ".ipynb_checkpoints"]
+    ignored_exts = {".pyc", ".pyo", ".pyd"}
+
+    for dirpath, dirnames, filenames in os.walk(path):
+        # Prune ignored directories in-place to prevent os.walk from entering them
+        dirnames[:] = [d for d in dirnames if d not in ignored_patterns]
+        
         for f in filenames:
             ext = os.path.splitext(f)[1].lower()
+            
+            # Skip compiled artifacts or temporary files
+            if ext in ignored_exts or f.startswith("."):
+                continue
+
             if ext not in allowed_exts:
                 return False, f"Disallowed file type: {f}"
                 

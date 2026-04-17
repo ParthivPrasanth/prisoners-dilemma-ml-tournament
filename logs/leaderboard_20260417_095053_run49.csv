@@ -1,0 +1,29 @@
+agent_id,identity,current_strategy,is_bot,score,elo,reputation,adaptability
+Bot_GenerousTFT,GenerousTFT,GenerousTFT,True,1421,1126.60,0.72,0.00
+1234 - Mitul Agrawal,Participant,Participant,False,1415,1201.99,0.61,0.00
+lawkdin - Sarthak Kaushik,Participant,Participant,False,1392,1261.20,0.75,0.00
+ICPP - Atharv upadhyaya,Participant,Participant,False,1356,1287.40,0.71,0.00
+ACN - Armaan Chris Noronha (Chris-Cross),Participant,Participant,False,1350,1276.66,0.77,0.00
+raptor_updated - Shreshth Kabra,Participant,Participant,False,1335,1294.05,0.74,0.00
+Krishna Nohwal - Krishna Nohwal,Participant,Participant,False,1333,1244.03,0.62,0.00
+Bot_TitForTwoTats,TitForTwoTats,TitForTwoTats,True,1329,1113.14,0.80,0.00
+Blaze - Shlok Verma,Participant,Participant,False,1292,1281.12,0.83,0.00
+Bot_Pavlov,Pavlov,TitForTat,True,1228,1196.37,0.33,-476.00
+Apex- Shaurya,Participant,Participant,False,1225,1241.53,0.47,0.00
+ira - ira,Participant,Participant,False,1198,1253.29,0.45,0.00
+TBD - Ishan Singh,Participant,Participant,False,1188,1234.82,0.47,0.00
+Bot_TitForTat,TitForTat,GrimTrigger,True,1185,1142.11,0.32,-421.00
+Bot_SuspiciousTFT,SuspiciousTFT,SuspiciousTFT,True,1182,1175.75,0.54,0.00
+Magniquick - Navon John Lukose,Participant,Participant,False,1176,1242.32,0.54,0.00
+Bot_Cooperator,Cooperator,Cooperator,True,1173,955.20,1.00,0.00
+Captain AniRoXX - Animesh Kumar,Participant,Participant,False,1170,951.22,1.00,0.00
+syntax - Aman,Participant,Participant,False,1152,1224.71,0.48,0.00
+Hello - Arnav Tripathi,Participant,Participant,False,1145,1235.47,0.42,0.00
+Bot_Random,Random,Random,True,1080,1049.17,0.47,0.00
+Bot_Opportunist,Opportunist,Aggressor,True,1075,1229.53,0.00,-373.00
+meowls - Isha,Participant,Participant,False,1062,1239.94,0.33,0.00
+K_Saketh_V4 - K Saketh,Participant,Participant,False,1052,1218.16,0.39,0.00
+TitaniumReborn - Prayatshu Misra,Participant,Participant,False,1010,1256.11,0.27,0.00
+Camphor - Apoorv Bhardwaj,Participant,Participant,False,969,1260.67,0.26,0.00
+Bot_GrimTrigger,GrimTrigger,GrimTrigger,True,936,1164.71,0.29,0.00
+Bot_Aggressor,Aggressor,Aggressor,True,885,1242.72,0.00,0.00

@@ -2,6 +2,7 @@ import time
 import os
 import random
 import argparse
+import json
 from core.engine import TournamentEngine
 from bots.strategies import BUILT_IN_BOTS
 from sandbox.loader import load_agent_filepaths
@@ -26,12 +27,14 @@ def main():
     parser.add_argument("--grace-period", type=int, default=50,
                         help="Rounds before timeout strikes start counting (default 50). "
                              "Early-round variance shouldn't perma-ban agents.")
+    parser.add_argument("--no-drift", action="store_true",
+                        help="Disable the randomized mid-game strategy drift event.")
     args = parser.parse_args()
 
     # Randomize total rounds ±50 around the base (done BEFORE seeding so it's truly
     # random each run, not deterministic from seed 42). Prevents end-game timing exploits
     # where a bot knows exactly when the tournament will end.
-    max_rounds = random.randint(args.rounds - 50, args.rounds + 50)
+    max_rounds = max(10, random.randint(args.rounds - 50, args.rounds + 50))
     print(f"  [Config] Tournament length: {max_rounds} rounds (base {args.rounds} \u00b150)")
 
     # SECTION 6: FAIRNESS — deterministic engine shuffle seed
@@ -50,7 +53,8 @@ def main():
             leaderboard_data = [
                 {
                     "agent_id": a.agent_id,
-                    "strategy_type": a.strategy_type,
+                    "original_strategy": a.original_strategy,
+                    "current_logic": a.strategy_type,
                     "score": a.resource_score,
                     "elo": a.elo_rating,
                 }
@@ -74,10 +78,10 @@ def main():
     start_server_thread(port=5000)
     time.sleep(1)
 
-    aggregate_scores = {}
-    aggregate_elo = {}
+    aggregate_data = {} # agent_id -> {total_score, total_elo, count, identity, is_bot}
 
     for run in range(1, args.runs + 1):
+        logger.set_run(run)
         print(f"\n--- TOURNAMENT RUN {run}/{args.runs} ---")
 
         # FIX 14: Only warmup on the first run — saves O(agents × subprocess) per run
@@ -87,6 +91,8 @@ def main():
             max_rounds=max_rounds,
             on_round_end=handle_round_end,
             on_event=handle_event,
+            no_drift=args.no_drift,
+            logger=logger
         )
 
         for name, bot_class in BUILT_IN_BOTS.items():
@@ -164,32 +170,91 @@ def main():
         emit_event(f"Tournament Run {run} Completed Successfully!")
 
         logger.export_leaderboard(engine.state)
-        if run == args.runs:
-            logger.export_summary(engine.state)
+        logger.export_summary(engine.state)
 
         for a_id, a in engine.state.agents.items():
-            aggregate_scores[a_id] = aggregate_scores.get(a_id, 0) + a.resource_score
-            aggregate_elo[a_id] = aggregate_elo.get(a_id, 0) + a.elo_rating
+            if a_id not in aggregate_data:
+                aggregate_data[a_id] = {
+                    "total_score": 0, "total_elo": 0, "count": 0,
+                    "identity": a.original_strategy,
+                    "is_bot": a.is_bot,
+                    "scores": [],
+                    "total_coops": 0,
+                    "total_actions": 0
+                }
+            aggregate_data[a_id]["total_score"] += a.resource_score
+            aggregate_data[a_id]["total_elo"] += a.elo_rating
+            aggregate_data[a_id]["count"] += 1
+            aggregate_data[a_id]["scores"].append(a.resource_score)
+            aggregate_data[a_id]["total_coops"] += getattr(a, "_coop_count", 0)
+            aggregate_data[a_id]["total_actions"] += getattr(a, "_total_count", 0)
             
         # Clean up processes for this run
         for p_runner in persistent_runners:
             p_runner.close()
 
     print("\n Tournament Complete!")
-    if args.runs > 1:
-        print("\n=== MULTI-RUN AVERAGE RESULTS ===")
-        avg_list = []
-        for a_id in aggregate_scores:
-            s = aggregate_scores[a_id] / args.runs
-            e = aggregate_elo[a_id] / args.runs
-            avg_list.append((a_id, s, e))
-        avg_list.sort(key=lambda x: x[1], reverse=True)
-        for rank, (a, s, e) in enumerate(avg_list, start=1):
-            print(f"{rank}. {a} | Avg Score: {s:.1f} | Avg Elo: {e:.1f}")
+    
+    # After All Runs: Compute and Emit Master Leaderboard
+    if args.runs > 0:
+        master_list = []
+        for a_id, d in aggregate_data.items():
+            avg_s = d["total_score"] / d["count"]
+            avg_e = d["total_elo"] / d["count"]
+            
+            # Coop Rate Calculation
+            coop_pct = (d["total_coops"] / d["total_actions"] * 100) if d["total_actions"] > 0 else 0
+            
+            # Stability Calculation: 100 - ((Swing / AvgScore) * 100)
+            if len(d["scores"]) > 1:
+                swing = max(d["scores"]) - min(d["scores"])
+                stability = max(0, 100.0 - ((swing / max(avg_s, 1)) * 100.0))
+            else:
+                stability = 100.0
+                
+            master_list.append({
+                "agent_id": a_id,
+                "original_strategy": d["identity"],
+                "score": avg_s,
+                "elo": avg_e,
+                "is_bot": d["is_bot"],
+                "coop_pct": round(coop_pct, 1),
+                "stability": round(stability, 1)
+            })
+        
+        master_list.sort(key=lambda x: x["score"], reverse=True)
+        
+        # Save a Grand Master Summary
+        master_summary = {
+            "total_runs": args.runs,
+            "timestamp": logger.timestamp,
+            "rankings": master_list
+        }
+        with open(os.path.join(logger.log_dir, f"master_summary_{logger.timestamp}.json"), "w") as f:
+            json.dump(master_summary, f, indent=2)
+
+        emit_event("🏆 TOURNAMENT COMPLETE! Calculating Master Rankings...")
+        from server.app import emit_master_results
+        emit_master_results(master_list)
+        time.sleep(0.5) # allow websocket to flush before shutting down UI logic
+        
+        print("\n=== MASTER LEADERBOARD (AVERAGED) ===")
+        for i, entry in enumerate(master_list, 1):
+            print(f"{i}. {entry['agent_id']} | Avg Score: {entry['score']:.1f} | Avg Elo: {entry['elo']:.1f}")
 
     print("Logs exported successfully.")
-    print("Pushing final data to browser and gracefully spinning down server...")
-    time.sleep(2.0)
+    print("Pushing final data to browser...")
+    try:
+        print("\n" + "="*50)
+        print("TOURNAMENT DASHBOARD IS LIVE AT: http://localhost:5000")
+        print("Press Ctrl+C to shut down the server and exit.")
+        print("="*50 + "\n")
+        # Keep the main thread alive so the daemonized Flask server can serve the UI and API
+        while True:
+            time.sleep(1)
+    except KeyboardInterrupt:
+        print("\nShutting down server gracefully...")
+        
     print("Engine Shutdown Complete. Port 5000 formally released.")
 
 

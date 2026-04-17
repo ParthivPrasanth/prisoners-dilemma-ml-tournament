@@ -1,0 +1,29 @@
+agent_id,identity,current_strategy,is_bot,score,elo,reputation,adaptability
+Hello - Arnav Tripathi,Participant,Participant,False,1435,1271.51,0.60,0.00
+Bot_Pavlov,Pavlov,Pavlov,True,1429,1213.54,0.70,0.00
+Krishna Nohwal - Krishna Nohwal,Participant,Participant,False,1410,1295.69,0.69,0.00
+Magniquick - Navon John Lukose,Participant,Participant,False,1398,1251.28,0.67,0.00
+Apex- Shaurya,Participant,Participant,False,1396,1252.38,0.60,0.00
+TBD - Ishan Singh,Participant,Participant,False,1379,1268.85,0.66,0.00
+raptor_updated - Shreshth Kabra,Participant,Participant,False,1374,1261.68,0.74,0.00
+Bot_SuspiciousTFT,SuspiciousTFT,SuspiciousTFT,True,1367,1199.34,0.65,0.00
+Bot_GenerousTFT,GenerousTFT,SuspiciousTFT,True,1358,1212.86,0.58,-140.00
+1234 - Mitul Agrawal,Participant,Participant,False,1354,1219.50,0.78,0.00
+syntax - Aman,Participant,Participant,False,1352,1258.99,0.61,0.00
+Bot_TitForTat,TitForTat,TitForTat,True,1348,1200.24,0.65,0.00
+ICPP - Atharv upadhyaya,Participant,Participant,False,1340,1266.43,0.74,0.00
+ACN - Armaan Chris Noronha (Chris-Cross),Participant,Participant,False,1338,1207.52,0.81,0.00
+meowls - Isha,Participant,Participant,False,1335,1293.39,0.50,0.00
+Blaze - Shlok Verma,Participant,Participant,False,1331,1246.23,0.80,0.00
+lawkdin - Sarthak Kaushik,Participant,Participant,False,1331,1274.02,0.71,0.00
+ira - ira,Participant,Participant,False,1322,1266.16,0.57,0.00
+Bot_TitForTwoTats,TitForTwoTats,Random,True,1293,1128.73,0.48,-167.00
+K_Saketh_V4 - K Saketh,Participant,Participant,False,1290,1257.56,0.52,0.00
+Captain AniRoXX - Animesh Kumar,Participant,Participant,False,1224,932.13,1.00,0.00
+Bot_Cooperator,Cooperator,Cooperator,True,1170,937.61,1.00,0.00
+Bot_Random,Random,Random,True,1161,1099.21,0.50,0.00
+Bot_Opportunist,Opportunist,Opportunist,True,1082,1041.90,0.53,0.00
+Camphor - Apoorv Bhardwaj,Participant,Participant,False,1066,1267.05,0.33,0.00
+TitaniumReborn - Prayatshu Misra,Participant,Participant,False,1058,1253.17,0.30,0.00
+Bot_Aggressor,Aggressor,Opportunist,True,1034,1037.59,0.62,136.00
+Bot_GrimTrigger,GrimTrigger,GrimTrigger,True,1034,1185.45,0.36,0.00

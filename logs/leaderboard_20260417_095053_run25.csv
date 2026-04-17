@@ -1,0 +1,29 @@
+agent_id,identity,current_strategy,is_bot,score,elo,reputation,adaptability
+Bot_GenerousTFT,GenerousTFT,GenerousTFT,True,1439,1167.05,0.63,0.00
+Bot_TitForTwoTats,TitForTwoTats,TitForTwoTats,True,1398,1097.67,0.80,0.00
+Krishna Nohwal - Krishna Nohwal,Participant,Participant,False,1380,1270.17,0.62,0.00
+raptor_updated - Shreshth Kabra,Participant,Participant,False,1378,1242.81,0.74,0.00
+lawkdin - Sarthak Kaushik,Participant,Participant,False,1347,1279.01,0.78,0.00
+ICPP - Atharv upadhyaya,Participant,Participant,False,1344,1265.81,0.75,0.00
+syntax - Aman,Participant,Participant,False,1344,1213.37,0.55,0.00
+Blaze - Shlok Verma,Participant,Participant,False,1292,1256.82,0.84,0.00
+ACN - Armaan Chris Noronha (Chris-Cross),Participant,Participant,False,1258,1244.71,0.73,0.00
+1234 - Mitul Agrawal,Participant,Participant,False,1244,1226.57,0.54,0.00
+Captain AniRoXX - Animesh Kumar,Participant,Participant,False,1233,970.23,1.00,0.00
+Bot_Cooperator,Cooperator,TitForTat,True,1213,1193.16,0.40,-215.00
+Apex- Shaurya,Participant,Participant,False,1171,1253.94,0.43,0.00
+Bot_Pavlov,Pavlov,Pavlov,True,1160,1189.40,0.51,0.00
+Magniquick - Navon John Lukose,Participant,Participant,False,1155,1227.78,0.51,0.00
+Bot_Opportunist,Opportunist,Opportunist,True,1147,1053.52,0.63,0.00
+Bot_GrimTrigger,GrimTrigger,Random,True,1130,1136.40,0.52,-26.00
+TBD - Ishan Singh,Participant,Participant,False,1124,1239.72,0.41,0.00
+Bot_TitForTat,TitForTat,TitForTat,True,1123,1186.52,0.48,0.00
+Bot_SuspiciousTFT,SuspiciousTFT,SuspiciousTFT,True,1108,1189.66,0.46,0.00
+Hello - Arnav Tripathi,Participant,Participant,False,1066,1227.01,0.35,0.00
+Bot_Random,Random,Random,True,1044,1109.38,0.48,0.00
+ira - ira,Participant,Participant,False,1044,1229.69,0.40,0.00
+K_Saketh_V4 - K Saketh,Participant,Participant,False,1043,1223.75,0.32,0.00
+TitaniumReborn - Prayatshu Misra,Participant,Participant,False,1025,1239.53,0.26,0.00
+meowls - Isha,Participant,Participant,False,1022,1241.19,0.25,0.00
+Camphor - Apoorv Bhardwaj,Participant,Participant,False,1001,1241.07,0.23,0.00
+Bot_Aggressor,Aggressor,Pavlov,True,930,1184.08,0.44,-24.00

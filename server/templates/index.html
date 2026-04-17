@@ -3,90 +3,573 @@
 <head>
     <meta charset="UTF-8">
     <title>Tournament Dashboard</title>
+    <!-- Import Google Fonts for a modern look -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #fafafa; margin: 20px; color: #333; }
-        h1 { text-align: center; }
-        .container { display: flex; gap: 20px; max-width: 1200px; margin: 0 auto; }
-        .box { background: white; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); padding: 20px; flex: 1; height: 80vh; overflow-y: auto; }
-        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-        th, td { border-bottom: 1px solid #eee; padding: 10px; text-align: left; }
-        th { background: #f0f0f0; }
-        ul { list-style-type: none; padding: 0; }
-        li { padding: 10px; border-bottom: 1px solid #eee; }
-        .event-time { color: #888; font-size: 0.85em; margin-right: 10px; }
+        :root {
+            --bg-color: #0b1120;
+            --panel-bg: rgba(15, 23, 42, 0.7);
+            --border-color: rgba(94, 234, 212, 0.2);
+            --border-glow: rgba(94, 234, 212, 0.5);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-glow: rgba(56, 189, 248, 0.6);
+            --coop-color: #10b981;
+            --defect-color: #ef4444;
+            --ignore-color: #f59e0b;
+        }
+
+        body { 
+            font-family: 'Outfit', sans-serif; 
+            margin: 0; 
+            padding: 20px; 
+            color: var(--text-main); 
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #020617 100%);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        h1 { 
+            text-align: center; 
+            font-weight: 800;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 2.5em;
+            background: linear-gradient(to right, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+        }
+        
+        .container { 
+            display: flex; 
+            gap: 25px; 
+            max-width: 1400px; 
+            margin: 0 auto; 
+        }
+        
+        /* Glassmorphism Panels */
+        .box { 
+            background: var(--panel-bg); 
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            border-radius: 20px; 
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4), inset 0 0 20px rgba(94, 234, 212, 0.05);
+            padding: 28px; 
+            flex: 1; 
+            height: 80vh; 
+            overflow-y: auto; 
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        
+        .box:hover {
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5), inset 0 0 30px rgba(94, 234, 212, 0.1);
+            border-color: rgba(94, 234, 212, 0.4);
+        }
+
+        h2 {
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 10px;
+            margin-top: 0;
+            display: inline-block;
+            text-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        /* Leaderboard table */
+        table { 
+            width: 100%; 
+            border-collapse: separate; 
+            border-spacing: 0;
+            margin-top: 15px; 
+        }
+        
+        th, td { 
+            padding: 16px 12px; 
+            text-align: left; 
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        th { 
+            color: var(--accent);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85em;
+            letter-spacing: 2px;
+            position: sticky;
+            top: 0;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(5px);
+            z-index: 10;
+        }
+
+        tbody tr {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            border-radius: 8px;
+        }
+        
+        tbody tr:hover {
+            background: rgba(56, 189, 248, 0.1);
+            transform: scale(1.01) translateX(4px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        td {
+            transition: color 0.2s;
+        }
+        
+        tbody tr:hover td {
+            color: #fff;
+        }
+
+        /* Events List */
+        ul { list-style-type: none; padding: 0; margin: 0; }
+        li { 
+            padding: 16px 12px; 
+            border-bottom: 1px solid rgba(255,255,255,0.05); 
+            animation: slideInBounce 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+        
+        li:hover {
+            background: rgba(255,255,255,0.03);
+        }
+        
+        .event-time { 
+            color: var(--accent); 
+            font-size: 0.85em; 
+            margin-right: 12px; 
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* Badges */
+        .badge {
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.2);
+        }
+
+        .rank-1 { color: #fbbf24; font-weight: 800; font-size: 1.4em; text-shadow: 0 0 15px rgba(251, 191, 36, 0.8); }
+        .rank-2 { color: #cbd5e1; font-weight: 700; font-size: 1.2em; text-shadow: 0 0 10px rgba(203, 213, 225, 0.6); }
+        .rank-3 { color: #d97706; font-weight: 700; font-size: 1.2em; text-shadow: 0 0 10px rgba(217, 119, 6, 0.6); }
+
+        @keyframes slideInBounce {
+            0% { opacity: 0; transform: translateX(-30px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 10px; height: 10px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.3); border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(56, 189, 248, 0.6); }
+
+        /* Modal Overlay */
+        #modalOverlay {
+            display: none;
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(2, 6, 23, 0.8);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid var(--accent);
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 0 60px rgba(56, 189, 248, 0.3), inset 0 0 20px rgba(56, 189, 248, 0.1);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 25px; right: 25px;
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-muted);
+            font-size: 1.5em;
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex; justify-content: center; align-items: center;
+        }
+        .close-btn:hover { color: white; background: rgba(239, 68, 68, 0.8); border-color: transparent; box-shadow: 0 0 15px rgba(239, 68, 68, 0.5); transform: rotate(90deg); }
+
+        .modal-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255,255,255,0.1);
+        }
+        
+        .stat-value { font-size: 2.2em; font-weight: 800; color: var(--coop-color); text-shadow: 0 0 15px rgba(16, 185, 129, 0.4); }
+        .stat-label { font-size: 0.9em; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; margin-top: 5px; }
+
+        /* Timeline Sparkline */
+        .timeline-container {
+            margin-top: 20px;
+            background: rgba(0,0,0,0.2);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        #chartBox {
+            min-height: 340px;
+        }
+        .timeline-blocks {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-top: 12px;
+            padding-bottom: 4px;
+            overflow: hidden;
+        }
+        .t-block {
+            width: 18px; height: 30px;
+            border-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            transition: transform 0.1s;
+            cursor: default;
+            position: relative;
+        }
+        .t-block:hover { transform: scaleY(1.3); z-index: 2; }
+        .timeline-legend {
+            display: flex; gap: 16px; margin-top: 10px; font-size: 0.8em; color: var(--text-muted);
+        }
+        .timeline-legend span { display: flex; align-items: center; gap: 5px; }
+        .legend-dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+        
+        .b-coop { background: var(--coop-color); color: var(--coop-color); }
+        .b-defect { background: var(--defect-color); color: var(--defect-color); }
+        .b-ignore { background: var(--ignore-color); color: var(--ignore-color); }
+
+        .loader {
+            text-align: center; color: var(--accent); display: none; margin-top: 40px; font-size: 1.2em; font-weight: 600; letter-spacing: 2px; animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; text-shadow: 0 0 15px var(--accent); }
+            100% { opacity: 0.5; }
+        }
     </style>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.5.4/socket.io.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-    <h1>Prisoner's Dilemma Tournament</h1>
+    <h1>Tournament Dashboard</h1>
     <div class="container">
-        <div class="box">
-            <h2>Leaderboard</h2>
+        <div class="box" style="flex: 2;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                <h2 id="leaderboard_title" style="margin:0;">Live Leaderboard</h2>
+                <div id="globalRunSelector" style="background:rgba(255,255,255,0.05); padding:8px 15px; border-radius:12px; border:1px solid rgba(255,255,255,0.1); display:flex; align-items:center; gap:10px;">
+                    <label for="mainRunSelect" style="font-size:0.8em; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px; font-weight:600;">Tournament View</label>
+                    <select id="mainRunSelect" onchange="switchRun(this.value)" style="background:#0f172a; color:var(--accent); border:1px solid var(--accent); border-radius:6px; padding:4px 10px; font-weight:bold; cursor:pointer; outline:none; transition:all 0.2s;">
+                        <option value="live">📡 Current Run</option>
+                        {% for rid in runs %}
+                        <option value="{{ rid }}">🚀 Run {{ rid }}</option>
+                        {% endfor %}
+                        {% if has_master %}
+                        <option value="avg">🏆 Final Average</option>
+                        {% endif %}
+                    </select>
+                    <span id="avgHelpTip" style="font-size:0.7em; color:var(--text-muted); display:none;">🏆 Final Avg unlocks after all runs complete</span>
+                </div>
+            </div>
+            <p style="color: var(--text-muted); font-size: 0.9em; margin-top:-10px;">Click any agent for deep interaction analytics.</p>
             <table id="leaderboard_table">
-                <thead>
+                <thead id="leaderboard_head">
                     <tr>
                         <th>Rank</th>
                         <th>Agent</th>
-                        <th>Type</th>
-                        <th>Score</th>
-                        <th>Elo</th>
+                        <th>Strategy</th>
+                        <th id="scoreHeader">Score</th>
+                        <th id="eloHeader">Elo</th>
                     </tr>
                 </thead>
                 <tbody></tbody>
             </table>
         </div>
-        <div class="box">
-            <h2>Recent Events</h2>
+        <div class="box" style="flex: 1;">
+            <h2>Live Events</h2>
             <ul id="events_list"></ul>
         </div>
     </div>
 
+    <!-- Agent Drill-Down Modal -->
+    <div id="modalOverlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <h2 id="modalAgentName" style="margin-top:0; margin-bottom:0;">Agent Details</h2>
+            </div>
+            <div id="modalDriftWarning" style="display:none; background:rgba(234, 179, 8, 0.15); border:1px solid #eab308; color:#eab308; padding:10px 15px; border-radius:10px; margin-bottom:20px; font-weight:600; display:flex; align-items:center; gap:10px;">
+                <span style="font-size:1.4em;">⚠️</span>
+                <span id="driftMsg">Agent has mutated! Current strategy differs from original identity.</span>
+            </div>
+            <div id="modalLoader" class="loader">Loading historical logs...</div>
+            
+            <div id="modalDataContainer" style="display:none;">
+                <div class="modal-grid" style="grid-template-columns: repeat(4, 1fr);">
+                    <div class="stat-card" title="Mutual Peace: both you and your opponent cooperated (+3 pts).">
+                        <div class="stat-value" id="quadCC">0</div>
+                        <div class="stat-label">Mutual Peace<br>(C, C)</div>
+                    </div>
+                    <div class="stat-card" title="Backstab: you defected to exploit a cooperative opponent (+5 pts).">
+                        <div class="stat-value" id="quadDC" style="color: #60a5fa">0</div>
+                        <div class="stat-label">Backstabs<br>(D, C)</div>
+                    </div>
+                    <div class="stat-card" title="Sucker Punch: you cooperated but were exploited by a defecting opponent (0 pts).">
+                        <div class="stat-value" id="quadCD" style="color: #f59e0b">0</div>
+                        <div class="stat-label">Sucker Punches<br>(C, D)</div>
+                    </div>
+                    <div class="stat-card" title="Mutual War: both you and your opponent defected (+1 pt).">
+                        <div class="stat-value" id="quadDD">0</div>
+                        <div class="stat-label">Mutual War<br>(D, D)</div>
+                    </div>
+                    <div id="strategyInfoCard" class="stat-card" style="grid-column: span 4; background: rgba(56, 189, 248, 0.05); border: 1px dashed var(--accent); margin-top: 10px;">
+                        <div style="display: flex; justify-content: space-around; align-items: center; padding: 10px;">
+                            <div>
+                                <div class="stat-label">Initial Identity</div>
+                                <div id="mdlIdentity" style="font-size: 1.4em; font-weight: 700; color: white;">Unknown</div>
+                            </div>
+                            <div style="font-size: 1.5em; opacity: 0.5;">➔</div>
+                            <div>
+                                <div class="stat-label">Current Logic</div>
+                                <div id="mdlCurrentLogic" style="font-size: 1.4em; font-weight: 700; color: var(--accent);">Unknown</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="chartBox" class="timeline-container" style="display: flex; flex-direction: column;">
+                    <h3 style="margin-top: 0; margin-bottom: 10px;">Elo &amp; Score Trajectory</h3>
+                    <div style="flex-grow: 1; position: relative; min-height: 260px; padding-bottom: 20px;">
+                        <canvas id="eloChart"></canvas>
+                    </div>
+                </div>
+
+                <div id="timelineBox" class="timeline-container">
+                    <h3 style="margin-bottom: 2px; margin-top: 0;">Action Timeline</h3>
+                    <p style="font-size:0.8em; color:var(--text-muted); margin:0 0 8px 0;">One block per round. Hover for round details.</p>
+                    <div class="timeline-blocks" id="timelineBlocks"></div>
+                    <div class="timeline-legend">
+                        <span><span class="legend-dot" style="background:var(--coop-color);"></span> Cooperate</span>
+                        <span><span class="legend-dot" style="background:var(--defect-color);"></span> Defect</span>
+                    </div>
+                </div>
+
+                <div class="timeline-container">
+                    <h3>Head-to-Head Record</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Opponent</th>
+                                <th>Mutual Peace<br><span style="font-size:0.8em; opacity:0.8">(C, C)</span></th>
+                                <th>Backstabs<br><span style="font-size:0.8em; opacity:0.8">(D, C)</span></th>
+                                <th>Sucker Punches<br><span style="font-size:0.8em; opacity:0.8">(C, D)</span></th>
+                                <th>Mutual War<br><span style="font-size:0.8em; opacity:0.8">(D, D)</span></th>
+                                <th>Net Payoff</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pairwiseTbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script>
-        /* FIX 12: XSS prevention — always use textContent, never innerHTML for user data */
         function setText(el, text) {
             el.textContent = String(text);
         }
 
         const socket = io();
+        let currentView = 'live';
 
         socket.on('connect', () => {
             console.log("Connected to server");
         });
 
         socket.on('leaderboard_update', function(data) {
+            if (currentView !== 'live') return;
+            renderLeaderboard(data);
+        });
+
+        function renderLeaderboard(data) {
             const tbody = document.querySelector('#leaderboard_table tbody');
-            tbody.innerHTML = '';   // safe — no user data here, just clearing
+            tbody.innerHTML = '';
 
             data.forEach((agent, i) => {
                 const tr = document.createElement('tr');
+                tr.onclick = () => openAgentDetails(agent.agent_id);
 
                 const tdRank = document.createElement('td');
                 setText(tdRank, i + 1);
+                if (i === 0) tdRank.className = 'rank-1';
+                else if (i === 1) tdRank.className = 'rank-2';
+                else if (i === 2) tdRank.className = 'rank-3';
+                tr.appendChild(tdRank);
 
                 const tdAgent = document.createElement('td');
                 const strong = document.createElement('strong');
-                setText(strong, agent.agent_id);   // FIX 12: textContent, not innerHTML
+                setText(strong, agent.agent_id);
                 tdAgent.appendChild(strong);
-
-                const tdType = document.createElement('td');
-                setText(tdType, agent.strategy_type || 'Custom');  // FIX 12
-
-                const tdScore = document.createElement('td');
-                setText(tdScore, agent.score);  // FIX 12
-
-                const tdElo = document.createElement('td');
-                setText(tdElo, agent.elo.toFixed(1));  // FIX 12
-
-                tr.appendChild(tdRank);
                 tr.appendChild(tdAgent);
-                tr.appendChild(tdType);
-                tr.appendChild(tdScore);
-                tr.appendChild(tdElo);
+
+                if (currentView === 'avg') {
+                    // Order: Avg Score, Avg Elo, Coop Rate, Stability
+                    const tdScore = document.createElement('td');
+                    const s = document.createElement('span');
+                    s.style.color = '#10b981'; s.style.fontWeight = 'bold';
+                    setText(s, agent.score.toFixed(1));
+                    tdScore.appendChild(s);
+                    tr.appendChild(tdScore);
+
+                    const tdElo = document.createElement('td');
+                    setText(tdElo, agent.elo.toFixed(1));
+                    tr.appendChild(tdElo);
+
+                    const tdCoop = document.createElement('td');
+                    const b = document.createElement('span');
+                    b.className = 'badge';
+                    const cp = agent.coop_pct || 0;
+                    setText(b, cp.toFixed(1) + '%');
+                    if (cp >= 65) { b.style.color = '#10b981'; b.style.borderColor = '#10b981'; b.style.background = 'rgba(16,185,129,0.1)'; }
+                    else if (cp <= 35) { b.style.color = '#ef4444'; b.style.borderColor = '#ef4444'; b.style.background = 'rgba(239,68,68,0.1)'; }
+                    tdCoop.appendChild(b);
+                    tr.appendChild(tdCoop);
+
+                    const tdStab = document.createElement('td');
+                    const stab = agent.stability || 0;
+                    const stabColor = stab > 90 ? '#10b981' : (stab > 80 ? '#60a5fa' : '#f59e0b');
+                    tdStab.innerHTML = `<span style="color:${stabColor}; font-weight:700;">${stab.toFixed(1)}%</span>`;
+                    tr.appendChild(tdStab);
+                } else {
+                    // Order: Strategy, Score, Elo
+                    const tdType = document.createElement('td');
+                    const b = document.createElement('span');
+                    b.className = 'badge';
+                    let stype = agent.original_strategy || 'Custom';
+                    setText(b, stype);
+                    if (stype === 'Custom' || stype === 'Participant') {
+                        b.style.color = '#a855f7'; b.style.borderColor = '#a855f7'; b.style.background = 'rgba(168,85,247,0.1)';
+                    }
+                    tdType.appendChild(b);
+                    tr.appendChild(tdType);
+
+                    const tdScore = document.createElement('td');
+                    const s = document.createElement('span');
+                    s.style.color = '#10b981'; s.style.fontWeight = 'bold';
+                    setText(s, typeof agent.score === 'number' ? agent.score.toFixed(1) : agent.score);
+                    tdScore.appendChild(s);
+                    tr.appendChild(tdScore);
+
+                    const tdElo = document.createElement('td');
+                    setText(tdElo, agent.elo.toFixed(1));
+                    tr.appendChild(tdElo);
+                }
                 tbody.appendChild(tr);
             });
+        }
+
+        socket.on('master_leaderboard', function(data) {
+            const select = document.getElementById('mainRunSelect');
+            if(![...select.options].some(o => o.value === 'avg')) {
+                const opt = document.createElement('option');
+                opt.value = 'avg';
+                opt.textContent = '🏆 Final Average';
+                select.appendChild(opt);
+            }
+            // Hide the help tip now that Final Avg is available
+            document.getElementById('avgHelpTip').style.display = 'none';
+            
+            if (currentView === 'avg') {
+                switchRun('avg');
+            }
+            
+            if(!window.endAlertShown) {
+                alert('🏆 Tournament Complete! "Final Average" is now available in the dropdown.');
+                window.endAlertShown = true;
+            }
         });
 
         socket.on('new_event', function(data) {
+            if(data.message.includes('Run ') && data.message.includes('Completed')) {
+                const m = data.message.match(/Run (\d+)/);
+                if(m) {
+                    const runNum = m[1];
+                    const select = document.getElementById('mainRunSelect');
+                    if(![...select.options].some(o => o.value == runNum)) {
+                        const opt = document.createElement('option');
+                        opt.value = runNum;
+                        opt.textContent = '📁 Run ' + runNum + ' (Historical)';
+                        select.appendChild(opt);
+                    }
+                    // Show the help tip about Final Avg
+                    document.getElementById('avgHelpTip').style.display = 'inline';
+                }
+            }
+            if(data.message.includes('TOURNAMENT COMPLETE')) {
+                const select = document.getElementById('mainRunSelect');
+                if(![...select.options].some(o => o.value === 'avg')) {
+                    const opt = document.createElement('option');
+                    opt.value = 'avg';
+                    opt.textContent = '🏆 Final Average';
+                    select.appendChild(opt);
+                }
+                document.getElementById('avgHelpTip').style.display = 'none';
+            }
+            
             const ul = document.getElementById('events_list');
             const li = document.createElement('li');
             const now = new Date();
@@ -96,15 +579,229 @@
 
             const timeSpan = document.createElement('span');
             timeSpan.className = 'event-time';
-            setText(timeSpan, '[' + timeStr + ']');  // FIX 12
+            setText(timeSpan, '[' + timeStr + ']');
 
             const msgSpan = document.createElement('span');
-            setText(msgSpan, data.message);           // FIX 12
+            setText(msgSpan, data.message);
+
+            if (data.message.includes('Drift')) {
+                msgSpan.style.color = '#eab308';
+                msgSpan.style.fontWeight = 'bold';
+            }
 
             li.appendChild(timeSpan);
             li.appendChild(msgSpan);
             ul.insertBefore(li, ul.firstChild);
         });
+
+        const modal = document.getElementById('modalOverlay');
+        const mLoader = document.getElementById('modalLoader');
+        const mData = document.getElementById('modalDataContainer');
+        let currentAgentId = null;
+
+        async function switchRun(view) {
+            currentView = view;
+            const title = document.getElementById('leaderboard_title');
+            const thead = document.getElementById('leaderboard_head');
+
+            if (view === 'live') {
+                title.textContent = 'Live Leaderboard';
+                thead.innerHTML = '<tr><th>Rank</th><th>Agent</th><th>Strategy</th><th>Score</th><th>Elo</th></tr>';
+                return;
+            }
+
+            if (view === 'avg') {
+                title.innerHTML = '🏆 Master Rankings <span style="font-size:0.5em; opacity:0.7;">(AVERAGED)</span>';
+                thead.innerHTML = '<tr><th>Rank</th><th>Agent</th><th>Avg Score</th><th>Avg Elo</th><th>Coop Rate</th><th>Stability</th></tr>';
+            } else {
+                title.textContent = 'Run ' + view + ' Results';
+                thead.innerHTML = '<tr><th>Rank</th><th>Agent</th><th>Strategy</th><th>Score</th><th>Elo</th></tr>';
+            }
+
+            const res = await fetch('/api/leaderboard?run=' + view);
+            const data = await res.json();
+            if (data.error) {
+                alert(data.error);
+                return;
+            }
+            renderLeaderboard(data);
+        }
+
+        async function openAgentDetails(agentId) {
+            currentAgentId = agentId;
+            modal.style.display = 'flex';
+            mData.style.display = 'none';
+            mLoader.style.display = 'block';
+            setText(document.getElementById('modalAgentName'), `Agent: ${agentId}`);
+
+            try {
+                const res = await fetch(`/api/agent/${encodeURIComponent(agentId)}?run=${currentView}`);
+                if (!res.ok) {
+                    if (res.status === 404) {
+                        mLoader.style.display = 'none';
+                        mData.style.display = 'block';
+                        document.getElementById('strategyInfoCard').style.display = 'none';
+                        document.getElementById('modalDriftWarning').style.display = 'none';
+                        document.getElementById('chartBox').style.display = 'none';
+                        document.getElementById('timelineBox').style.display = 'none';
+                        document.getElementById('pairwiseTbody').innerHTML = '<tr><td colspan="6" style="text-align:center; padding:20px; color:var(--text-muted); font-weight:bold;">Interaction logs not generated yet.<br><span style="font-size:0.8em;opacity:0.7;">Waiting for first interactions to be stored...</span></td></tr>';
+                        return;
+                    }
+                    throw new Error('API Error: ' + res.status);
+                }
+                const data = await res.json();
+                if (data.error) throw new Error(data.error);
+
+                document.getElementById('strategyInfoCard').style.display = 'flex';
+                document.getElementById('chartBox').style.display = 'block';
+                document.getElementById('timelineBox').style.display = 'block';
+
+                setText(document.getElementById('quadCC'), data.quadrants.CC);
+                setText(document.getElementById('quadDC'), data.quadrants.DC);
+                setText(document.getElementById('quadCD'), data.quadrants.CD);
+                setText(document.getElementById('quadDD'), data.quadrants.DD);
+
+                const driftWarn = document.getElementById('modalDriftWarning');
+                const stratCard = document.getElementById('strategyInfoCard');
+                
+                if (currentView === 'avg') {
+                    stratCard.style.display = 'none';
+                    driftWarn.style.display = 'none';
+                } else {
+                    stratCard.style.display = 'flex';
+                    setText(document.getElementById('mdlIdentity'), data.original_strategy);
+                    setText(document.getElementById('mdlCurrentLogic'), data.current_strategy);
+                    if (data.original_strategy !== data.current_strategy && data.current_strategy !== 'Unknown') {
+                        driftWarn.style.display = 'flex';
+                        document.getElementById('driftMsg').textContent = `Strategy Mutation! This agent is now running ${data.current_strategy} logic.`;
+                    } else {
+                        driftWarn.style.display = 'none';
+                    }
+                }
+
+                const chartBox = document.getElementById('chartBox');
+                const timelineBox = document.getElementById('timelineBox');
+                
+                // Show charts/timeline for all views
+                chartBox.style.display = 'block';
+                timelineBox.style.display = 'block';
+
+                if (currentView === 'avg') {
+                    // Hide visuals for average mode as requested
+                    chartBox.style.display = 'none';
+                    timelineBox.style.display = 'none';
+                    setText(document.getElementById('mdlIdentity'), data.original_strategy);
+                    setText(document.getElementById('mdlCurrentLogic'), "Averaged across all runs");
+                    stratCard.style.display = 'flex';
+                    driftWarn.style.display = 'none';
+                } else {
+                    chartBox.style.display = 'block';
+                    timelineBox.style.display = 'block';
+                    stratCard.style.display = 'flex';
+                    setText(document.getElementById('mdlIdentity'), data.original_strategy);
+                    setText(document.getElementById('mdlCurrentLogic'), data.current_strategy);
+                    if (data.original_strategy !== data.current_strategy && data.current_strategy !== 'Unknown') {
+                        driftWarn.style.display = 'flex';
+                        document.getElementById('driftMsg').textContent = `Strategy Mutation! This agent is now running ${data.current_strategy} logic.`;
+                    } else {
+                        driftWarn.style.display = 'none';
+                    }
+                }
+
+                // Render Chart and Timeline (Only if not avg)
+                if (currentView !== 'avg') {
+                    if (window.myEloChart) window.myEloChart.destroy();
+                    const ctx = document.getElementById('eloChart').getContext('2d');
+                    window.myEloChart = new Chart(ctx, {
+                        type: 'line',
+                        data: {
+                            labels: data.timeline.map(t => t.round),
+                            datasets: [
+                                {
+                                    label: 'Elo Rating',
+                                    data: data.timeline.map(t => typeof t.elo === 'number' ? t.elo.toFixed(1) : t.elo),
+                                    borderColor: 'rgba(56, 189, 248, 1)',
+                                    backgroundColor: 'rgba(56, 189, 248, 0.1)',
+                                    borderWidth: 2,
+                                    yAxisID: 'y',
+                                    pointRadius: 2, tension: 0.2, fill: true
+                                },
+                                {
+                                    label: 'Score',
+                                    data: data.timeline.map(t => t.score),
+                                    borderColor: 'rgba(16, 185, 129, 1)',
+                                    backgroundColor: 'transparent',
+                                    borderWidth: 2,
+                                    yAxisID: 'y1',
+                                    pointRadius: 2, tension: 0.2
+                                }
+                            ]
+                        },
+                        options: {
+                            responsive: true, maintainAspectRatio: false,
+                            interaction: { mode: 'index', intersect: false },
+                            plugins: { legend: { labels: { color: '#94a3b8' } } },
+                            layout: { padding: { bottom: 10 } },
+                            scales: {
+                                x: { ticks: { color: '#94a3b8', maxRotation: 0, autoSkip: true, maxTicksLimit: 12 }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                                y: { type: 'linear', display: true, position: 'left', title: { display: true, text: 'Elo', color: '#38bdf8' }, ticks: { color: '#38bdf8' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                                y1: { type: 'linear', display: true, position: 'right', title: { display: true, text: 'Score', color: '#10b981' }, ticks: { color: '#10b981' }, grid: { drawOnChartArea: false } }
+                            }
+                        }
+                    });
+
+                    const tBlocks = document.getElementById('timelineBlocks');
+                    tBlocks.innerHTML = '';
+                    data.action_timeline.forEach((action, idx) => {
+                        const block = document.createElement('div');
+                        block.className = 't-block';
+                        if (action === 'COOPERATE') block.classList.add('b-coop');
+                        else if (action === 'DEFECT') block.classList.add('b-defect');
+                        else block.classList.add('b-ignore');
+                        block.title = `Round ${idx + 1}: ${action}`;
+                        tBlocks.appendChild(block);
+                    });
+                    // Show round count info
+                    const roundCount = data.action_timeline.length;
+                    document.querySelector('#timelineBox p').textContent = 
+                        `${roundCount} round${roundCount !== 1 ? 's' : ''} played. One block per round — hover for details.`;
+                }
+
+                const pBody = document.getElementById('pairwiseTbody');
+                pBody.innerHTML = '';
+                Object.keys(data.pairwise_stats).sort().forEach(opp => {
+                    if(opp === '__PHANTOM__') return;
+                    const stat = data.pairwise_stats[opp];
+                    const tr = document.createElement('tr');
+                    const tdOpp = document.createElement('td'); setText(tdOpp, opp);
+                    const tdCC = document.createElement('td'); setText(tdCC, stat.CC); tdCC.style.color = 'var(--coop-color)';
+                    const tdDC = document.createElement('td'); setText(tdDC, stat.DC); tdDC.style.color = '#60a5fa';
+                    const tdCD = document.createElement('td'); setText(tdCD, stat.CD); tdCD.style.color = '#f59e0b';
+                    const tdDD = document.createElement('td'); setText(tdDD, stat.DD); tdDD.style.color = 'var(--defect-color)';
+                    const tdP = document.createElement('td'); setText(tdP, stat.net_payoff); tdP.style.fontWeight = 'bold';
+                    tr.appendChild(tdOpp); tr.appendChild(tdCC); tr.appendChild(tdDC); tr.appendChild(tdCD); tr.appendChild(tdDD); tr.appendChild(tdP);
+                    pBody.appendChild(tr);
+                });
+
+                mLoader.style.display = 'none';
+                mData.style.display = 'block';
+            } catch (err) {
+                console.error(err);
+                alert("Error loading agent details: " + err.message);
+                closeModal();
+            }
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        // Close modal on outside click
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
     </script>
 </body>
 </html>

@@ -1,0 +1,29 @@
+agent_id,identity,current_strategy,is_bot,score,elo,reputation,adaptability
+Krishna Nohwal - Krishna Nohwal,Participant,Participant,False,1351,1316.46,0.61,0.00
+raptor_updated - Shreshth Kabra,Participant,Participant,False,1346,1299.11,0.75,0.00
+syntax - Aman,Participant,Participant,False,1306,1269.04,0.52,0.00
+lawkdin - Sarthak Kaushik,Participant,Participant,False,1287,1297.95,0.77,0.00
+Blaze - Shlok Verma,Participant,Participant,False,1285,1250.21,0.85,0.00
+ICPP - Atharv upadhyaya,Participant,Participant,False,1276,1282.70,0.75,0.00
+Bot_TitForTwoTats,TitForTwoTats,Random,True,1244,1097.28,0.50,-176.00
+Bot_GenerousTFT,GenerousTFT,GenerousTFT,True,1224,1102.62,0.57,0.00
+Bot_TitForTat,TitForTat,TitForTat,True,1195,1176.07,0.45,0.00
+Magniquick - Navon John Lukose,Participant,Participant,False,1184,1244.61,0.47,0.00
+Captain AniRoXX - Animesh Kumar,Participant,Participant,False,1167,930.13,1.00,0.00
+Bot_SuspiciousTFT,SuspiciousTFT,Pavlov,True,1166,1215.10,0.41,-36.00
+Bot_Cooperator,Cooperator,Cooperator,True,1164,906.12,1.00,0.00
+Hello - Arnav Tripathi,Participant,Participant,False,1151,1269.68,0.38,0.00
+Apex- Shaurya,Participant,Participant,False,1150,1251.46,0.38,0.00
+Bot_Opportunist,Opportunist,Opportunist,True,1149,1060.09,0.55,0.00
+TitaniumReborn - Prayatshu Misra,Participant,Participant,False,1092,1249.56,0.23,0.00
+1234 - Mitul Agrawal,Participant,Participant,False,1091,1252.89,0.42,0.00
+Bot_Random,Random,Random,True,1090,1128.85,0.49,0.00
+K_Saketh_V4 - K Saketh,Participant,Participant,False,1088,1261.37,0.26,0.00
+Bot_GrimTrigger,GrimTrigger,Cooperator,True,1077,936.31,1.00,39.00
+meowls - Isha,Participant,Participant,False,1072,1277.76,0.20,0.00
+TBD - Ishan Singh,Participant,Participant,False,1054,1269.28,0.32,0.00
+ACN - Armaan Chris Noronha (Chris-Cross),Participant,Participant,False,1045,1255.49,0.36,0.00
+Camphor - Apoorv Bhardwaj,Participant,Participant,False,1037,1254.71,0.24,0.00
+Bot_Pavlov,Pavlov,Pavlov,True,1024,1232.10,0.43,0.00
+ira - ira,Participant,Participant,False,1022,1267.99,0.35,0.00
+Bot_Aggressor,Aggressor,Aggressor,True,825,1245.05,0.00,0.00

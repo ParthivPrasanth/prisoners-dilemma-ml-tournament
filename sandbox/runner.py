@@ -47,15 +47,34 @@ class PersistentAgentRunner:
         self.calls_since_reset = 0
 
         try:
-            ready_line = self._read_with_timeout(self.timeout * 2.0)
-            if not ready_line or "READY" not in ready_line:
+            # Read lines until READY is found — agents may print() inside initialize()
+            # (e.g. model-loaded messages). Those lines are benign and must be skipped.
+            deadline = time.time() + self.timeout * 2.0
+            ready_found = False
+            last_line = ""
+            while time.time() < deadline:
+                remaining = deadline - time.time()
+                if remaining <= 0:
+                    break
+                line = self._read_with_timeout(remaining)
+                if not line:
+                    break  # process died or pipe closed
+                last_line = line
+                if "READY" in line:
+                    ready_found = True
+                    break
+
+            if not ready_found:
                 stdout_data, stderr_data = "", ""
                 try:
                     stdout_data, stderr_data = self.process.communicate(timeout=0.5)
                 except subprocess.TimeoutExpired:
                     self.process.kill()
                     stdout_data, stderr_data = self.process.communicate()
-                raise AgentLoadError(f"Agent '{self.agent_id}' failed to initialize. stdout: {ready_line} stderr: {stderr_data}")
+                raise AgentLoadError(
+                    f"Agent '{self.agent_id}' failed to initialize. "
+                    f"last_stdout: {last_line!r} stderr: {stderr_data}"
+                )
         except TimeoutError:
             self.close()
             raise AgentLoadError(f"Agent '{self.agent_id}' timed out during initialization.")

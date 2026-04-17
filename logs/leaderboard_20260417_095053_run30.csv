@@ -1,0 +1,29 @@
+agent_id,identity,current_strategy,is_bot,score,elo,reputation,adaptability
+Bot_GenerousTFT,GenerousTFT,GenerousTFT,True,1424,1108.98,0.73,0.00
+syntax - Aman,Participant,Participant,False,1424,1235.56,0.62,0.00
+lawkdin - Sarthak Kaushik,Participant,Participant,False,1390,1287.88,0.77,0.00
+Bot_TitForTwoTats,TitForTwoTats,GenerousTFT,True,1375,1076.59,0.77,169.00
+ACN - Armaan Chris Noronha (Chris-Cross),Participant,Participant,False,1374,1237.04,0.77,0.00
+1234 - Mitul Agrawal,Participant,Participant,False,1371,1261.21,0.63,0.00
+Krishna Nohwal - Krishna Nohwal,Participant,Participant,False,1337,1279.08,0.61,0.00
+Apex- Shaurya,Participant,Participant,False,1335,1263.32,0.48,0.00
+raptor_updated - Shreshth Kabra,Participant,Participant,False,1334,1267.53,0.74,0.00
+Bot_Random,Random,TitForTat,True,1325,1206.85,0.58,319.00
+Blaze - Shlok Verma,Participant,Participant,False,1321,1267.68,0.82,0.00
+Bot_Pavlov,Pavlov,Pavlov,True,1317,1212.84,0.59,0.00
+ICPP - Atharv upadhyaya,Participant,Participant,False,1310,1251.72,0.74,0.00
+Magniquick - Navon John Lukose,Participant,Participant,False,1289,1243.31,0.55,0.00
+Bot_Cooperator,Cooperator,Cooperator,True,1260,979.31,1.00,0.00
+Captain AniRoXX - Animesh Kumar,Participant,Participant,False,1209,974.74,1.00,0.00
+Bot_TitForTat,TitForTat,TitForTat,True,1192,1203.52,0.55,0.00
+ira - ira,Participant,Participant,False,1176,1237.19,0.51,0.00
+Bot_Opportunist,Opportunist,Opportunist,True,1152,1056.28,0.54,0.00
+Bot_SuspiciousTFT,SuspiciousTFT,SuspiciousTFT,True,1151,1215.64,0.55,0.00
+Bot_Aggressor,Aggressor,Opportunist,True,1134,1078.73,0.65,428.00
+TBD - Ishan Singh,Participant,Participant,False,1128,1251.49,0.46,0.00
+Hello - Arnav Tripathi,Participant,Participant,False,1112,1260.81,0.41,0.00
+Bot_GrimTrigger,GrimTrigger,GrimTrigger,True,1058,1201.29,0.29,0.00
+meowls - Isha,Participant,Participant,False,1047,1238.02,0.30,0.00
+TitaniumReborn - Prayatshu Misra,Participant,Participant,False,1018,1245.30,0.27,0.00
+Camphor - Apoorv Bhardwaj,Participant,Participant,False,950,1229.68,0.25,0.00
+K_Saketh_V4 - K Saketh,Participant,Participant,False,946,1228.43,0.39,0.00
