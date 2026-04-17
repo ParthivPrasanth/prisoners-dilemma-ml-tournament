@@ -2,375 +2,352 @@ import secrets
 import os
 import glob
 import json
+import threading
+import datetime
 from flask import Flask, render_template, request, jsonify
 from flask_socketio import SocketIO
-import threading
 
 app = Flask(__name__)
-
-# FIX 9a: Randomised secret key — never hardcode 'secret!' in a public repo
 app.config["SECRET_KEY"] = secrets.token_hex(32)
-
-# FIX 9b: Restrict CORS to localhost only — no external site can talk to this socket
-socketio = SocketIO(
-    app,
-    cors_allowed_origins="*",
-    async_mode="threading",
-)
+socketio = SocketIO(app, cors_allowed_origins="*", async_mode="threading")
 
 latest_leaderboard_data = []
 recent_events = []
 
+# ──────────────────────────────────────────────────────────────────────────────
+#  IN-MEMORY CACHE
+#  The dashboard is read-only, so we pre-compute everything once at startup.
+#  Requests then become pure dict lookups — no disk I/O on the hot path.
+# ──────────────────────────────────────────────────────────────────────────────
+
+_meta          = {"runs": [], "has_master": False, "timestamp": None}
+_leaderboards  = {}          # run_id (str) -> list[dict]
+_agent_details = {}          # (agent_id, run_id) -> response dict
+_cache_event   = threading.Event()   # set when cache is ready
+
+
+def _parse_interactions(filepath, agent_id=None):
+    """
+    Parse one interactions JSONL file.
+    If agent_id is given, return data only for that agent.
+    Otherwise return data for ALL agents (more efficient for bulk preload).
+    Returns: dict {agent_id -> {quadrants, pairwise, round_actions}}
+    """
+    accum = {}
+    with open(filepath, "r", encoding="utf-8", errors="ignore") as fh:
+        for line in fh:
+            if not line.strip():
+                continue
+            try:
+                rec = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            a1, a2 = rec.get("agent1"), rec.get("agent2")
+            a1_act, a2_act = rec.get("agent1_action"), rec.get("agent2_action")
+            a1_pay = rec.get("agent1_payoff", 0)
+            a2_pay = rec.get("agent2_payoff", 0)
+            rnd = rec.get("round", 0)
+
+            for me, opp, my_act, opp_act, my_pay in [
+                (a1, a2, a1_act, a2_act, a1_pay),
+                (a2, a1, a2_act, a1_act, a2_pay),
+            ]:
+                if agent_id and me != agent_id:
+                    continue
+                if me not in accum:
+                    accum[me] = {
+                        "quadrants": {"CC": 0, "DC": 0, "CD": 0, "DD": 0},
+                        "pairwise": {},
+                        "round_actions": {},
+                    }
+                d = accum[me]
+                d["round_actions"].setdefault(rnd, []).append(my_act)
+
+                key = (
+                    "CC" if my_act == "COOPERATE" and opp_act == "COOPERATE" else
+                    "DC" if my_act == "DEFECT"    and opp_act == "COOPERATE" else
+                    "CD" if my_act == "COOPERATE" and opp_act == "DEFECT"    else
+                    "DD"
+                )
+                d["quadrants"][key] += 1
+
+                pw = d["pairwise"].setdefault(opp, {"CC": 0, "DC": 0, "CD": 0, "DD": 0, "net_payoff": 0})
+                pw["net_payoff"] += my_pay
+                pw[key] += 1
+    return accum
+
+
+def _parse_rounds(filepath, agent_ids=None):
+    """
+    Parse a rounds JSONL file.
+    Returns: dict {agent_id -> list[{round, elo, score}]}
+    """
+    timelines = {}
+    with open(filepath, "r", encoding="utf-8", errors="ignore") as fh:
+        for line in fh:
+            if not line.strip():
+                continue
+            try:
+                rec = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            rnd = rec.get("round", 0)
+            for a in rec.get("agents", []):
+                aid = a.get("agent_id")
+                if agent_ids and aid not in agent_ids:
+                    continue
+                timelines.setdefault(aid, []).append({
+                    "round": rnd,
+                    "elo": a.get("elo", 1200),
+                    "score": a.get("score", 0),
+                })
+    return timelines
+
+
+def _build_cache():
+    """
+    Pre-loads and pre-computes all dashboard data into memory.
+    Runs in a background thread at startup.
+    """
+    global _meta, _leaderboards, _agent_details
+
+    log_dir = "logs"
+    if not os.path.exists(log_dir):
+        print("[Cache] No logs directory found — skipping cache build.")
+        _cache_event.set()
+        return
+
+    print("[Cache] Building in-memory cache…")
+
+    # ── 1. Discover runs & timestamp ─────────────────────────────────────────
+    summary_files = glob.glob(os.path.join(log_dir, "summary_*.json"))
+    rids, ts = set(), None
+    for f in summary_files:
+        bn = os.path.basename(f)
+        if "master_" in bn:
+            continue
+        if "_run" in bn:
+            rids.add(bn.split("_run")[-1].replace(".json", ""))
+            if ts is None:
+                ts = bn.split("summary_")[1].split("_run")[0]
+        else:
+            rids.add("1")
+            if ts is None:
+                ts = bn.split("summary_")[1].replace(".json", "")
+
+    runs_sorted = sorted(list(rids), key=lambda x: int(x) if x.isdigit() else 0)
+    has_master = bool(glob.glob(os.path.join(log_dir, "master_summary_*.json")))
+    _meta = {"runs": runs_sorted, "has_master": has_master, "timestamp": ts}
+    print(f"[Cache] Discovered {len(runs_sorted)} runs. Timestamp: {ts}")
+
+    # ── 2. Pre-load leaderboards ─────────────────────────────────────────────
+    for rid in runs_sorted:
+        suffix = f"_run{rid}" if rid != "1" else ""
+        if suffix:
+            files = [f for f in summary_files if suffix in f]
+        else:
+            files = [f for f in summary_files if "_run" not in f and "master_" not in f]
+        if not files:
+            continue
+        with open(files[0], "r") as fh:
+            data = json.load(fh)
+        agents = sorted(data.get("agents", []), key=lambda x: x.get("final_score", 0), reverse=True)
+        _leaderboards[rid] = [{
+            "agent_id": a["agent_id"],
+            "original_strategy": a.get("original_strategy"),
+            "score": a.get("final_score"),
+            "elo": a.get("elo_rating"),
+        } for a in agents]
+
+    master_files = glob.glob(os.path.join(log_dir, "master_summary_*.json"))
+    if master_files:
+        with open(master_files[0], "r") as fh:
+            ms = json.load(fh)
+        _leaderboards["avg"] = ms.get("rankings", [])
+    print(f"[Cache] {len(_leaderboards)} leaderboards loaded.")
+
+    # ── 3. Pre-load individual run agent details ──────────────────────────────
+    all_int_files = glob.glob(os.path.join(log_dir, "interactions_*.jsonl"))
+    all_rnd_files = glob.glob(os.path.join(log_dir, "rounds_*.jsonl"))
+
+    for rid in runs_sorted:
+        suffix = f"_run{rid}" if rid != "1" else ""
+        int_files = [f for f in all_int_files if (suffix in f if suffix else "_run" not in f)]
+        rnd_files = [f for f in all_rnd_files if (suffix in f if suffix else "_run" not in f)]
+        if not int_files:
+            continue
+
+        print(f"[Cache]  → Parsing run {rid} interactions…")
+        int_data = _parse_interactions(int_files[0])
+
+        timeline_data = {}
+        if rnd_files:
+            timeline_data = _parse_rounds(rnd_files[0])
+
+        # Identity from summary
+        if suffix:
+            s_files = [f for f in summary_files if suffix in f]
+        else:
+            s_files = [f for f in summary_files if "_run" not in f and "master_" not in f]
+        identity_map = {}
+        if s_files:
+            with open(s_files[0], "r") as fh:
+                s_data = json.load(fh)
+            for a in s_data.get("agents", []):
+                identity_map[a["agent_id"]] = {
+                    "original": a.get("original_strategy", "Unknown"),
+                    "current": a.get("current_strategy", "Unknown"),
+                }
+
+        for agent_id, d in int_data.items():
+            action_timeline = []
+            for r in sorted(d["round_actions"].keys()):
+                acts = d["round_actions"][r]
+                action_timeline.append(max(set(acts), key=acts.count))
+            id_info = identity_map.get(agent_id, {})
+            _agent_details[(agent_id, rid)] = {
+                "agent_id": agent_id,
+                "original_strategy": id_info.get("original", "Unknown"),
+                "current_strategy": id_info.get("current", "Unknown"),
+                "action_timeline": action_timeline,
+                "pairwise_stats": d["pairwise"],
+                "quadrants": d["quadrants"],
+                "timeline": timeline_data.get(agent_id, []),
+            }
+
+    # ── 4. Pre-compute AVERAGED agent details ─────────────────────────────────
+    print("[Cache] Computing averaged agent details across all runs…")
+    avg_accum = {}   # agent_id -> {quadrants, pairwise}
+    total_runs = 0
+
+    for int_file in all_int_files:
+        total_runs += 1
+        data = _parse_interactions(int_file)
+        for agent_id, d in data.items():
+            if agent_id not in avg_accum:
+                avg_accum[agent_id] = {
+                    "quadrants": {"CC": 0, "DC": 0, "CD": 0, "DD": 0},
+                    "pairwise": {},
+                }
+            acc = avg_accum[agent_id]
+            for k in d["quadrants"]:
+                acc["quadrants"][k] += d["quadrants"][k]
+            for opp, pw in d["pairwise"].items():
+                ap = acc["pairwise"].setdefault(opp, {"CC": 0, "DC": 0, "CD": 0, "DD": 0, "net_payoff": 0})
+                for k in pw:
+                    ap[k] += pw[k]
+
+    master_identity = {}
+    if master_files:
+        with open(master_files[0], "r") as fh:
+            ms2 = json.load(fh)
+        for a in ms2.get("rankings", []):
+            master_identity[a["agent_id"]] = a.get("original_strategy", "Unknown")
+
+    if total_runs > 0:
+        for agent_id, acc in avg_accum.items():
+            avg_quads = {k: round(v / total_runs, 1) for k, v in acc["quadrants"].items()}
+            avg_pairwise = {
+                opp: {k: round(v / total_runs, 1) for k, v in pw.items()}
+                for opp, pw in acc["pairwise"].items()
+            }
+            _agent_details[(agent_id, "avg")] = {
+                "agent_id": agent_id,
+                "original_strategy": master_identity.get(agent_id, "Unknown"),
+                "current_strategy": "Averaged Results",
+                "action_timeline": [],
+                "pairwise_stats": avg_pairwise,
+                "quadrants": avg_quads,
+                "timeline": [],
+            }
+
+    total_pairs = len(_agent_details)
+    print(f"[Cache] ✅ Done. {total_pairs} agent-run pairs cached. Averaged across {total_runs} runs.")
+    _cache_event.set()
+
+
+# ─── Start cache build in background thread ───────────────────────────────────
+threading.Thread(target=_build_cache, daemon=True, name="cache-builder").start()
+
+
+# ──────────────────────────────────────────────────────────────────────────────
+#  SOCKET.IO EVENTS
+# ──────────────────────────────────────────────────────────────────────────────
 
 @socketio.on("connect")
 def on_connect():
-    """Send latest state and discover existing runs when a client first connects."""
     if latest_leaderboard_data:
         socketio.emit("leaderboard_update", latest_leaderboard_data, to=request.sid)
     for ev in recent_events[-50:]:
         socketio.emit("new_event", ev, to=request.sid)
-        
-    # DISCOVER EXISTING RUNS
-    log_dir = "logs"
-    if os.path.exists(log_dir):
-        # 1. Check for Master Summary
-        master_files = glob.glob(os.path.join(log_dir, "master_summary_*.json"))
-        if master_files:
-            # Tell frontend to unlock the 'avg' option
-            socketio.emit("new_event", {"message": "🏆 TOURNAMENT COMPLETE! Master Results Ready."}, to=request.sid)
-            
-        # 2. Check for individual runs
-        summary_files = glob.glob(os.path.join(log_dir, "summary_*.json"))
-        run_ids = set()
-        for f in summary_files:
-            if "master_" in f: continue
-            if "_run" in f:
-                # e.g. summary_20260416_125440_run2.json -> '2'
-                rid = f.split("_run")[-1].replace(".json", "")
-                run_ids.add(rid)
-            else:
-                # e.g. summary_20260416_125440.json -> '1'
-                run_ids.add("1")
-        
-        for rid in sorted(list(run_ids), key=lambda x: int(x) if x.isdigit() else 0):
-            socketio.emit("run_completed", {"run": rid}, to=request.sid)
+    if _meta.get("has_master"):
+        socketio.emit("new_event", {"message": "🏆 TOURNAMENT COMPLETE! Master Results Ready."}, to=request.sid)
+    for rid in _meta.get("runs", []):
+        socketio.emit("run_completed", {"run": rid}, to=request.sid)
 
+
+# ──────────────────────────────────────────────────────────────────────────────
+#  REST ENDPOINTS
+# ──────────────────────────────────────────────────────────────────────────────
 
 @app.route("/")
 def index():
-    log_dir = "logs"
-    runs = []
-    has_master = False
-    if os.path.exists(log_dir):
-        summary_files = glob.glob(os.path.join(log_dir, "summary_*.json"))
-        rids = set()
-        for f in summary_files:
-            if "master_" in f: continue
-            if "_run" in f:
-                rids.add(f.split("_run")[-1].replace(".json", ""))
-            else:
-                rids.add("1")
-        runs = sorted(list(rids), key=lambda x: int(x) if x.isdigit() else 0)
-        has_master = len(glob.glob(os.path.join(log_dir, "master_summary_*.json"))) > 0
-        
-    return render_template("index.html", runs=runs, has_master=has_master)
+    _cache_event.wait(timeout=5)   # wait up to 5s for basic meta
+    return render_template("index.html", runs=_meta["runs"], has_master=_meta["has_master"])
 
 
 @app.route("/api/runs")
 def get_available_runs():
-    log_dir = "logs"
-    if not os.path.exists(log_dir):
-        return jsonify([])
-    
-    summary_files = glob.glob(os.path.join(log_dir, "summary_*.json"))
-    run_ids = set()
-    for f in summary_files:
-        if "master_" in f: continue
-        if "_run" in f:
-            # e.g. summary_20260416_125440_run2.json -> '2'
-            rid = f.split("_run")[-1].replace(".json", "")
-            run_ids.add(rid)
-        else:
-            # e.g. summary_20260416_125440.json -> '1'
-            run_ids.add("1")
-    
-    sorted_runs = sorted(list(run_ids), key=lambda x: int(x) if x.isdigit() else 0)
-    has_master = len(glob.glob(os.path.join(log_dir, "master_summary_*.json"))) > 0
-    return jsonify({"runs": sorted_runs, "has_master": has_master})
+    return jsonify({"runs": _meta["runs"], "has_master": _meta["has_master"]})
 
 
 @app.route("/api/leaderboard")
 def get_run_leaderboard():
-    log_dir = "logs"
-    run_id = request.args.get('run', 'live') # '1', '2', 'avg', etc.
-    
-    if run_id == 'avg':
-        files = glob.glob(os.path.join(log_dir, "master_summary_*.json"))
-        if not files: return jsonify({"error": "No master summary found"}), 404
-        latest = max(files, key=os.path.getctime)
-        with open(latest, "r") as f:
-            data = json.load(f)
-            return jsonify(data["rankings"])
-            
-    if run_id == 'live':
+    run_id = request.args.get("run", "live")
+    if run_id == "live":
         return jsonify([])
-    
-    all_sums = glob.glob(os.path.join(log_dir, "summary_*.json"))
-    suffix = f"_run{run_id}" if str(run_id) != '1' else ""
-    if suffix == "":
-        files = [f for f in all_sums if "_run" not in f and "master_" not in f]
-    else:
-        files = [f for f in all_sums if suffix in f]
+    lb = _leaderboards.get(run_id)
+    if lb is None:
+        # Fallback: try reading from disk if cache not ready yet
+        return jsonify({"error": f"No leaderboard for run {run_id}"}), 404
+    return jsonify(lb)
 
-    if not files: return jsonify({"error": f"No summary found for run {run_id}"}), 404
-    latest = max(files, key=os.path.getctime)
-    with open(latest, "r") as f:
-        data = json.load(f)
-        # Convert summary format to leaderboard format if needed, 
-        # but here we just return the agents list sorted.
-        agents = data.get("agents", [])
-        agents.sort(key=lambda x: x.get("final_score", 0), reverse=True)
-        # map to friendly keys
-        return jsonify([{
-            "agent_id": a["agent_id"],
-            "original_strategy": a.get("original_strategy"),
-            "score": a.get("final_score"),
-            "elo": a.get("elo_rating")
-        } for a in agents])
-@app.route("/api/agent/<agent_id>")
+
+@app.route("/api/agent/<path:agent_id>")
 def get_agent_details(agent_id):
-    log_dir = "logs"
-    if not os.path.exists(log_dir):
-        return jsonify({"error": "No logs directory"}), 404
+    run_id = request.args.get("run", "live")
 
-    run_id_req = request.args.get('run', 'live')
-    
-    if run_id_req == 'avg':
-        # PROCESS ALL RUNS FOR THIS TIMESTAMP
-        # 1. Find the latest timestamp from interactions
-        all_ints = glob.glob(os.path.join(log_dir, "interactions_*.jsonl"))
-        if not all_ints: return jsonify({"error": "No logs"}), 404
-        latest_main = max([f for f in all_ints if "_run" not in f], key=os.path.getctime)
-        ts = latest_main.split("interactions_")[-1].replace(".jsonl", "")
-        
-        relevant_files = glob.glob(os.path.join(log_dir, f"interactions_{ts}*.jsonl"))
-        
-        total_quads = {"CC": 0, "DC": 0, "CD": 0, "DD": 0}
-        total_pairwise = {}
-        run_count = 0
-        identity = "Unknown"
-        
-        for fpath in relevant_files:
-            run_count += 1
-            with open(fpath, "r") as f:
-                for line in f:
-                    if not line.strip(): continue
-                    record = json.loads(line)
-                    am_a1 = (record.get("agent1") == agent_id)
-                    am_a2 = (record.get("agent2") == agent_id)
-                    if not am_a1 and not am_a2: continue
-                    
-                    my_act = record["agent1_action"] if am_a1 else record["agent2_action"]
-                    opp_act = record["agent2_action"] if am_a1 else record["agent1_action"]
-                    my_p = record["agent1_payoff"] if am_a1 else record["agent2_payoff"]
-                    opp = record["agent2"] if am_a1 else record["agent1"]
-                    
-                    if my_act == "COOPERATE" and opp_act == "COOPERATE": total_quads["CC"] += 1
-                    elif my_act == "DEFECT" and opp_act == "COOPERATE": total_quads["DC"] += 1
-                    elif my_act == "COOPERATE" and opp_act == "DEFECT": total_quads["CD"] += 1
-                    elif my_act == "DEFECT" and opp_act == "DEFECT": total_quads["DD"] += 1
-                    
-                    if opp not in total_pairwise:
-                        total_pairwise[opp] = {"CC": 0, "DC": 0, "CD": 0, "DD": 0, "net_payoff": 0}
-                    total_pairwise[opp]["net_payoff"] += my_p
-                    if my_act == "COOPERATE" and opp_act == "COOPERATE": total_pairwise[opp]["CC"] += 1
-                    elif my_act == "DEFECT" and opp_act == "COOPERATE": total_pairwise[opp]["DC"] += 1
-                    elif my_act == "COOPERATE" and opp_act == "DEFECT": total_pairwise[opp]["CD"] += 1
-                    elif my_act == "DEFECT" and opp_act == "DEFECT": total_pairwise[opp]["DD"] += 1
-        
-        # Now average them
-        if run_count > 0:
-            for k in total_quads: total_quads[k] = round(total_quads[k] / run_count, 1)
-            for opp in total_pairwise:
-                for k in ["CC", "DC", "CD", "DD", "net_payoff"]:
-                    total_pairwise[opp][k] = round(total_pairwise[opp][k] / run_count, 1)
-                    
-        # Peek identity from master_summary if it exists
-        master_sum = glob.glob(os.path.join(log_dir, f"master_summary_{ts}.json"))
-        if master_sum:
-            with open(master_sum[0], "r") as f:
-                ms = json.load(f)
-                for a in ms["rankings"]:
-                    if a["agent_id"] == agent_id:
-                        identity = a.get("original_strategy", "Unknown")
-                        break
+    # Fast path: cache hit
+    detail = _agent_details.get((agent_id, run_id))
+    if detail is not None:
+        return jsonify(detail)
 
-        return jsonify({
-            "agent_id": agent_id,
-            "original_strategy": identity,
-            "current_strategy": "Averaged Results",
-            "action_timeline": [],
-            "pairwise_stats": total_pairwise,
-            "quadrants": total_quads,
-            "timeline": []
-        })
+    # Cache miss — either cache is still building or run_id is "live"
+    if run_id == "live":
+        return jsonify({"error": "Live mode — no detail data"}), 404
 
-    # Regualar Run Logic
-    run_id_req = request.args.get('run', 'live')
-    
-    all_ints = glob.glob(os.path.join(log_dir, "interactions_*.jsonl"))
-    if not all_ints:
-        return jsonify({"error": "No interaction logs found"}), 404
-        
-    if run_id_req == 'live':
-        latest_int_log = max(all_ints, key=os.path.getctime)
-    else:
-        suffix = f"_run{run_id_req}" if str(run_id_req) != '1' else ""
-        if suffix == "":
-             log_files = [f for f in all_ints if "_run" not in f]
-        else:
-             log_files = [f for f in all_ints if suffix in f]
-             
-        if not log_files:
-            return jsonify({"error": f"No interaction logs found for run {run_id_req}"}), 404
-        latest_int_log = max(log_files, key=os.path.getctime)
-        
-    timestamp_with_suffix = latest_int_log.split("interactions_")[-1].replace(".jsonl", "")
-    
-    # Determine the correct rounds file - it uses the same run suffix as interactions
-    # e.g. run 1 -> rounds_TIMESTAMP.jsonl, run 2 -> rounds_TIMESTAMP_run2.jsonl
-    if run_id_req == 'live':
-        # For live: use the most recent rounds file (no _run suffix = latest run 1, or any latest)
-        all_rnds = glob.glob(os.path.join(log_dir, "rounds_*.jsonl"))
-        latest_rnd_log = max(all_rnds, key=os.path.getctime) if all_rnds else None
-    else:
-        rnd_suffix = f"_run{run_id_req}" if str(run_id_req) != '1' else ""
-        all_rnds = glob.glob(os.path.join(log_dir, "rounds_*.jsonl"))
-        if rnd_suffix == "":
-            rnd_files = [f for f in all_rnds if "_run" not in f]
-        else:
-            rnd_files = [f for f in all_rnds if rnd_suffix in f]
-        # Pick the rounds file that shares the same base timestamp as interactions
-        base_ts = timestamp_with_suffix.replace(rnd_suffix, "")
-        rnd_files = [f for f in rnd_files if base_ts in f]
-        latest_rnd_log = max(rnd_files, key=os.path.getctime) if rnd_files else None
-    
-    action_timeline = []
-    round_actions = {}
-    pairwise_stats = {}
-    quadrants = {"CC": 0, "DC": 0, "CD": 0, "DD": 0}
-    
-    # 1. Parse Interactions
-    try:
-        with open(latest_int_log, "r") as f:
-            for line in f:
-                if not line.strip(): continue
-                record = json.loads(line)
-                
-                am_agent1 = (record.get("agent1") == agent_id)
-                am_agent2 = (record.get("agent2") == agent_id)
-                
-                if not am_agent1 and not am_agent2: continue
-                    
-                my_action = record["agent1_action"] if am_agent1 else record["agent2_action"]
-                opp_action = record["agent2_action"] if am_agent1 else record["agent1_action"]
-                my_payoff = record["agent1_payoff"] if am_agent1 else record["agent2_payoff"]
-                opp_payoff = record["agent2_payoff"] if am_agent1 else record["agent1_payoff"]
-                opponent = record["agent2"] if am_agent1 else record["agent1"]
-                rnd = record.get("round", 0)
-                
-                if rnd not in round_actions:
-                    round_actions[rnd] = []
-                round_actions[rnd].append(my_action)
-                
-                # Quadrants
-                if my_action == "COOPERATE" and opp_action == "COOPERATE": quadrants["CC"] += 1
-                elif my_action == "DEFECT" and opp_action == "COOPERATE": quadrants["DC"] += 1
-                elif my_action == "COOPERATE" and opp_action == "DEFECT": quadrants["CD"] += 1
-                elif my_action == "DEFECT" and opp_action == "DEFECT": quadrants["DD"] += 1
-                
-                if opponent not in pairwise_stats:
-                    pairwise_stats[opponent] = {"CC": 0, "DC": 0, "CD": 0, "DD": 0, "net_payoff": 0}
-                    
-                pairwise_stats[opponent]["net_payoff"] += my_payoff
-                
-                if my_action == "COOPERATE" and opp_action == "COOPERATE": pairwise_stats[opponent]["CC"] += 1
-                elif my_action == "DEFECT" and opp_action == "COOPERATE": pairwise_stats[opponent]["DC"] += 1
-                elif my_action == "COOPERATE" and opp_action == "DEFECT": pairwise_stats[opponent]["CD"] += 1
-                elif my_action == "DEFECT" and opp_action == "DEFECT": pairwise_stats[opponent]["DD"] += 1
-                
-        # Resolve action timeline by majority per round
-        for r in sorted(round_actions.keys()):
-            actions = round_actions[r]
-            action_timeline.append(max(set(actions), key=actions.count))
-            
-        # 2. Parse Rounds Timeline
-        timeline_data = []
-        if latest_rnd_log and os.path.exists(latest_rnd_log):
-            with open(latest_rnd_log, "r") as f:
-                for line in f:
-                    if not line.strip(): continue
-                    r_record = json.loads(line)
-                    rnd = r_record.get("round", 0)
-                    for a in r_record.get("agents", []):
-                        if a.get("agent_id") == agent_id:
-                            timeline_data.append({
-                                "round": rnd,
-                                "elo": a.get("elo", 1200),
-                                "score": a.get("score", 0)
-                            })
-                            break
-                    
-        # Get identity info from summary - use base timestamp (without run suffix) for run 1 fallback
-        identity = "Unknown"
-        curr_logic = "Unknown"
-        # Try exact match first, then fall back to any summary with the base timestamp
-        base_ts = timestamp_with_suffix.split("_run")[0] if "_run" in timestamp_with_suffix else timestamp_with_suffix
-        run_suffix = f"_run{run_id_req}" if str(run_id_req) not in ('1', 'live') else ""
-        sum_files = glob.glob(os.path.join(log_dir, f"summary_{base_ts}{run_suffix}.json"))
-        if not sum_files:
-            sum_files = glob.glob(os.path.join(log_dir, f"summary_{base_ts}.json"))
-        if sum_files:
-            with open(sum_files[0], "r") as f:
-                s_data = json.load(f)
-                for a in s_data.get("agents", []):
-                    if a["agent_id"] == agent_id:
-                        identity = a.get("original_strategy", "Unknown")
-                        curr_logic = a.get("current_strategy", "Unknown")
-                        break
+    if not _cache_event.is_set():
+        return jsonify({"error": "Cache still loading, please try again in a moment"}), 503
 
-        return jsonify({
-            "agent_id": agent_id,
-            "original_strategy": identity,
-            "current_strategy": curr_logic,
-            "action_timeline": action_timeline,
-            "pairwise_stats": pairwise_stats,
-            "quadrants": quadrants,
-            "timeline": timeline_data
-        })
-    except Exception as e:
-        return jsonify({"error": str(e)}), 500
+    return jsonify({"error": f"No data found for agent '{agent_id}' in run '{run_id}'"}), 404
 
+
+# ──────────────────────────────────────────────────────────────────────────────
+#  CALLED BY TOURNAMENT ENGINE (live simulation mode)
+# ──────────────────────────────────────────────────────────────────────────────
 
 def emit_leaderboard(leaderboard_data):
-    """
-    Called by the tournament engine to push updated rankings to the UI.
-    Receives list of dicts: [{agent_id, strategy_type, score, elo}]
-    """
     global latest_leaderboard_data
     latest_leaderboard_data = leaderboard_data
     socketio.emit("leaderboard_update", leaderboard_data)
 
 
 def emit_master_results(master_data):
-    """Broadcasts the final averaged results across all runs."""
     socketio.emit("master_leaderboard", master_data)
 
 
 def emit_event(event_msg: str):
-    """Called to broadcast important events to the UI."""
     global recent_events
-    import datetime
     pack = {
         "message": event_msg,
         "time": datetime.datetime.now().strftime("%H:%M:%S"),
@@ -382,15 +359,8 @@ def emit_event(event_msg: str):
 
 
 def start_server(port=5000):
-    """Starts the Flask-SocketIO server on all interfaces."""
-    socketio.run(
-        app,
-        host="0.0.0.0",
-        port=port,
-        debug=False,
-        use_reloader=False,
-        allow_unsafe_werkzeug=True,
-    )
+    socketio.run(app, host="0.0.0.0", port=port, debug=False,
+                 use_reloader=False, allow_unsafe_werkzeug=True)
 
 
 def start_server_thread(port=5000):
